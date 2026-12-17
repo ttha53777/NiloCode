@@ -3,7 +3,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { type M, T, useGT, useMessages } from "gt-react";
-import { PanelLeftCloseIcon, PanelLeftIcon } from "lucide-react";
+import { PanelLeftIcon } from "lucide-react";
 import * as React from "react";
 import { cn } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
@@ -467,7 +467,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       variant="ghost"
       {...props}
     >
-      {isOpen ? <PanelLeftCloseIcon className="size-4" /> : <PanelLeftIcon className="size-4" />}
+      <PanelLeftIcon className="size-3.75" strokeWidth={1.7} />
       <span className="sr-only">
         <T>Toggle Sidebar</T>
       </span>
@@ -617,8 +617,10 @@ function SidebarRail({
     let collapsePending = false;
     if (canCollapse) wrapper.dataset.sidebarDragState = "expanded";
     let width = clampSidebarWidth(sidebarContainer.getBoundingClientRect().width, options);
-    // Write width only to gap/container during drag; inherited --sidebar-width restyles the whole app, so
-    // update it at commit.
+    // Updating the wrapper's inherited width restyles the whole app. Only move the rail,
+    // gap and titlebar control until the drag commits.
+    const control =
+      side === "left" ? wrapper.querySelector<HTMLElement>("[data-sidebar-control]") : null;
     const widthTargets = [
       sidebarRoot.querySelector<HTMLElement>("[data-slot='sidebar-gap']"),
       sidebarContainer,
@@ -630,6 +632,7 @@ function SidebarRail({
           `${collapsePending && element !== sidebarContainer ? 0 : value}px`,
         );
       });
+      control?.style.setProperty("--sidebar-width", `${value}px`);
       // Match the offcanvas left offset so releasing a drag cannot restart the slide.
       if (canCollapse) sidebarContainer.style.left = collapsePending ? `${-value}px` : "0px";
     };
@@ -675,6 +678,7 @@ function SidebarRail({
           delete wrapper.dataset.sidebarDragState;
           sidebarContainer.style.removeProperty("left");
         }
+        control?.style.removeProperty("--sidebar-width");
         widthTargets.forEach((element) => {
           element.style.removeProperty("width");
           element.style.removeProperty("transition-duration");
@@ -766,7 +770,7 @@ function SidebarInput({ className, ...props }: Omit<InputProps, "unstyled" | "va
   return (
     <Input
       className={cn(
-        "[&_[data-slot=input]]:h-auto [&_[data-slot=input]]:p-0 [&_[data-slot=input]]:font-medium [&_[data-slot=input]]:text-sidebar-foreground [&_[data-slot=input]]:text-sm [&_[data-slot=input]]:leading-normal [&_[data-slot=input]]:placeholder:text-sidebar-muted-foreground",
+        "[&_[data-slot=input]]:h-auto [&_[data-slot=input]]:p-0 [&_[data-slot=input]]:font-normal [&_[data-slot=input]]:text-sidebar-foreground [&_[data-slot=input]]:text-thread-title [&_[data-slot=input]]:leading-normal [&_[data-slot=input]]:placeholder:text-sidebar-muted-foreground",
         className,
       )}
       unstyled
@@ -831,7 +835,7 @@ function SidebarContent({
         // Rows provide keyboard access; exclude the viewport from tab order to flatten VoiceOver's WebKit
         // interaction boundary.
         viewportTabIndex={-1}
-        className="h-auto min-h-0 flex-1 [&>[data-slot=scroll-area-viewport]]:[--fade-size:0.75rem]"
+        className="h-auto min-h-0 flex-1 [&>[data-slot=scroll-area-viewport]]:[--fade-size:0.625rem]"
       >
         {/* overflow-x-clip: touch hit areas (Button's 44px ::after) at the right edge must not give the list a sideways scroll. */}
         <div
@@ -897,6 +901,7 @@ const sidebarMenuButtonVariants = cva(
         default:
           "h-8 rounded-[var(--control-radius)] px-[var(--sidebar-row-content-inset)] py-1.5 text-sm",
         icon: "size-8 justify-center rounded-[var(--control-radius)] p-0",
+        utility: "size-7 justify-center rounded-[var(--control-radius)] p-0 [&>svg]:size-3.75",
         lg: "h-12 rounded-[var(--control-radius)] px-[var(--sidebar-row-content-inset)] py-2 text-sm group-data-[collapsible=icon]:p-0!",
         sm: "h-7 rounded-[var(--control-radius)] px-[var(--sidebar-row-content-inset)] py-2 text-xs",
       },

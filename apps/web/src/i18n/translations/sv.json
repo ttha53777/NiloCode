@@ -2755,8 +2755,6 @@
   "c987a6d0235cc6c4": "Den här enheten når inte T3 Connect",
   "8f820ec6dbabefd2": ["Den här enheten når inte tunneln för ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect kunde inte nå tunneln för ", ["host"]],
-  "64ceff4cbbc870c4": ["NiloCode på ", ["host"], " godtog inte den här enheten"],
-  "88d077627a7ad652": ["NiloCode på ", ["host"], " svarade inte"],
   "bb54c41bcdcd711b": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
@@ -3399,7 +3397,6 @@
   "bebcd316dae945d9": "Det här tar bara bort projektposterna, inte filerna på disken.",
   "35dbd4fa0d95b57e": "Andra poster i det här grupperade projektet påverkas inte.",
   "0e54bead1984a4c7": "Den här åtgärden kan inte ångras.",
-  "f2c3df0e017e058b": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna NiloCode igen.",
   "f35ed412353e4761": "Miljön svarade inte på PR-begäran.",
   "fbd8f6c6e68baa18": "Miljön togs bort.",
   "d08ccb18ce9f350f": "Miljöns HTTP-anslutning är inte klar.",
@@ -7873,6 +7870,7 @@
   "985e9f1dac7c604e": "Sök projekt",
   "c5411f9b4e5753a8": "Sök projekt...",
   "a39800db88f2d5c6": ["Projektinställningar för ", ["project"]],
+  "2a21182dfce0c442": ["Ta bort filtret ", ["name"]],
   "67869bdb794465ef": "Sökresultat för trådar",
   "234faf7d865dd9e7": "Kunde inte söka i trådmeddelanden",
   "783b07af89f80cc1": "Inga trådar hittades",
@@ -7898,6 +7896,7 @@
   "663f4b255cfd45d7": "Klara",
   "3fa8f2db539948b2": "Läser in",
   "b655b62eded46c1a": "Kunde inte läsa in äldre trådar. Försök igen",
+  "dbd3ef8b36ad1390": "Resultat",
   "08ff4b5e32bc46b8": "Inga matchande projekt.",
   "6392f9e0f61ae70c": "Inga projekt än",
   "19df05d390e2c3ae": "Visa alla projekt",
@@ -8322,7 +8321,11 @@
           [
             "term",
             "select",
-            { "cr": "ändringsbegäran", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "ändringsbegäran",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8331,7 +8334,11 @@
           [
             "term",
             "select",
-            { "cr": "ändringsbegäranden", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "ändringsbegäranden",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -10022,14 +10029,14 @@
       "v": "v"
     }
   ],
+  "ef79557204259e31": ["Stäng av ", ["server"], " för agenter i NiloCode"],
   "247271111f0b1553": ["Logga in på ", ["server"]],
   "44217ed844aab32e": ["Fråga inte igen om inloggning till ", ["server"]],
   "7833bb766b06f6d4": "Fråga inte igen",
-  "ef79557204259e31": ["Stäng av ", ["server"], " för agenter i NiloCode"],
   "34866ffe6c166212": "Stäng av",
   "f43fa890850a3e27": "Avstängd",
-  "ecbfbf7cb34a5485": ["Slå på ", ["server"], " igen för agenter i NiloCode"],
   "6e033e6754f40bdd": "Slå på",
+  "2fc70a384941ea4f": "Servrar från dina agenters egna konfigurationer. När du lägger till en kopieras den till NiloCode utan att ändra deras filer.",
   "03266c0790a8be16": ["Inloggad på ", ["server"]],
   "388c960781db3775": [["server"], " behöver en inloggning i NiloCode"],
   "40444c5493b45927": "Agenten behöver den här inloggningen för att använda servern. Du slutför den i webbläsaren.",
@@ -13193,7 +13200,6 @@
   ],
   "e91952ce5869d80c": "nu",
   "216ab7514aea1d61": "Starta utan agent",
-  "3ea437f214bc0c1d": "Tillbaka",
   "128a03d869e31d79": [
     "NiloCode samlar in pseudonyma produktanvändningsdata för att förbättra appen. Se",
     " ",
@@ -13204,6 +13210,7 @@
     },
     " för att välja bort det."
   ],
+  "3ea437f214bc0c1d": "Tillbaka",
   "b33f35083757b42c": [
     "Se",
     " ",
@@ -13535,7 +13542,17 @@
   "ec4bf0bce12d6b9c": "Länkar...",
   "3e42814d5a07cf27": "Länka",
   "2fa87a620c5db1e0": "Länka pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " vill merga in i ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " vill merga in i ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Kunde inte spara underhållaråtkomst",
   "0132728080519974": [
     "Kunde inte kopiera länken till ",
@@ -15186,7 +15203,14 @@
   "90084d8fffa782d8": "Länkad av dig",
   "d7ed527e069220cf": "Skapad från den här tråden",
   "8f6d43742110dd63": "Länkad av agenten",
-  "a3d03da7c8b9912e": ["länkad", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "länkad",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Hittad i stacken",
   "edd5611a96a67013": "Avfärdad",
   "3d6039f3e56f6448": "Väntar på värdens status",
@@ -15218,10 +15242,24 @@
   "5f029a6440de2840": "Länkade objekt är inte tillgängliga",
   "f4c3f09d10b451b3": "Trådens miljö är inte tillgänglig.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " länkad"], "other": [["count"], " länkade"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " länkad"],
+        "other": [["count"], " länkade"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " öppen"], "other": [["count"], " öppna"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " öppen"],
+        "other": [["count"], " öppna"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Bevakar: agenten vaknar när kontrollerna är klara, någon kommenterar eller grenen får konflikter",
   "15a560968264b0ed": "Öppna",
@@ -15900,7 +15938,16 @@
   "e05df18a60c4310e": "Delad policy",
   "1a242d5421628927": "Styr om bakgrundsarbete får köras efter att ett prenumererat intervall har utlösts.",
   "77fdf9a4e5c0285d": "Uppdatera status för fjärrgrenar i bakgrunden.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "sekund", "other": "sekunder" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "sekund",
+        "other": "sekunder"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall för leverantörshälsa",
   "bae66b38e31db722": "Uppdatera leverantörernas tillgänglighet, versioner och autentiseringsstatus. Uppdateringar av modellkatalogen följer leverantörens uppdateringskontroller.",
   "4105164e21ea3baf": "Strömövervakning av värd",
@@ -16649,6 +16696,7 @@
   "73dca59d0f6bef83": "misslyckades",
   "fb297f2e39e7f83f": "Ansluten eller redan tillgänglig lokalt i varje vald miljö.",
   "cbc8c349c33c0b8b": "Mer",
+  "b149fb469599d6d0": "Rensa markering",
   "53a7e2c8c19a08f3": "Ta bort",
   "a111e8475a8d7c76": "Lokala simulatorer",
   "636d82a780b3cda2": "Simulatorer och emulatorer installerade på varje miljös egen dator.",
@@ -17695,21 +17743,6 @@
   "9c44d877725e13a7": "Anslut till din server från din telefon eller surfplatta.",
   "a70037f5ab490816": ["Länk till ", ["store"]],
   "cdcdc54a444a3636": "Skanna med telefonens kamera.",
-  "63200cbe6e43fdc3": [
-    "Vi rekommenderar inte att du hanterar flera ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "-konton i NiloCode.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Mer info"
-    }
-  ],
-  "24dd3f970088611e": "Systemaviseringar när en tråd blir klar, misslyckas eller behöver indata eller godkännande. Gäller den här enheten medan NiloCode är öppen.",
   "8f3543ce0f2efc8f": "Aviseringar kräver en webbläsare som stöds via HTTPS, eller skrivbordsappen. Endast ljud är fortfarande tillgängligt.",
   "ef17f1556922239b": "Aviseringar är inte tillgängliga i den här webbläsaren. Endast ljud är fortfarande tillgängligt.",
   "9ee6f063bf6f5ed6": "Tillåt aviseringar i webbläsarens eller systemets inställningar och välj sedan det här alternativet igen. Endast ljud är fortfarande tillgängligt.",
@@ -18216,7 +18249,6 @@
   "e466d65f3252de93": ["Kunde inte uppdatera ", ["provider"]],
   "f3d22b20bb1626fd": "Leverantörens uppdateringskommando kunde inte startas.",
   "bf8dc75bfb03ff52": "Kunde inte uppdatera leverantörsinstansen",
-  "bc3e7eb3c1261616": "Den här inställningen finns inte längre i den NiloCode-version som den här miljön kör.",
   "32f37178a5bb1ba8": "Miljön stöder inte den här inställningen. Uppdatera NiloCode där.",
   "169deb753849aaea": ["Ta bort leverantörsinstansen ", ["provider"], "?"],
   "c7cbf68c5346e288": "Kunde inte ta bort leverantörsinstansen",
@@ -18285,6 +18317,7 @@
   "5970e844f127f37f": "Ta bort nedladdad körmiljö",
   "b539d9ac22f1d10e": "Försök hämta konfigurationsstatus igen",
   "47707c446d5d4f6b": "Hoppa över nu",
+  "ded16254216379cf": "Välkommen till NiloCode",
   "b745d481a18e6108": "Av",
   "66767f7dc1521327": "Läs PR",
   "37db37a785bc7fb1": "Läs och agera",
@@ -19109,6 +19142,7 @@
   "54eb3ed5fa2972b7": "Kloner hamnar i github.com/owner/repo under mappen ovan, som ghq.",
   "87925bc70e6eb4fb": "Återställ kloning till värdmappar till standard",
   "487cb8e319034ca3": "Snooza",
+  "c83302e59dd9c71f": "Markera som klar",
   "537b13fd9a0e132a": "Återuppta trådar automatiskt när deras användningsgränser återställs. Du kan avbryta automatisk återupptagning i varje tråd.",
   "a2311e0445c5d648": "Snooza trådar tills deras användningsgränser återställs. Aktivera automatisk återupptagning för att fortsätta agenten efter återställningen.",
   "c3f360650bc87130": "Markera som klar automatiskt",
@@ -19789,7 +19823,6 @@
   "2cc1ee6977e4b43a": "Godkänn appen på GitHub för att slutföra inloggningen.",
   "7979a498bb621ce5": "En mycket högre gräns för GitHub API än en personlig token eller gh login.",
   "f3884f4e29e50718": "Logga in med GitHub",
-  "ded16254216379cf": "Välkommen till NiloCode",
   "f932a5c20cca3fa7": "Logga in nedan för bästa upplevelse",
   "4ce0ed431793c08c": "Logga in med Google",
   "ac1c9d60f51adb0b": "Logga in med e-post",
@@ -20580,8 +20613,10 @@
   "7f29049c25857579": ["Utloggad från ", ["server"]],
   "50c4ca8304c74866": ["Det gick inte att ta bort ", ["server"]],
   "e63d54d19bfab6c5": [["server"], " togs bort"],
+  "d89076dfa8855035": ["Ta bort ", ["server"], " från NiloCode"],
   "3945df5ce3096fc9": ["Logga ut från ", ["server"]],
   "ca1bdac0c5379462": ["Kontrollera ", ["server"], " igen"],
+  "ecbfbf7cb34a5485": ["Slå på ", ["server"], " igen för agenter i NiloCode"],
   "68175de4e6df4d1d": ["Ta bort ", ["server"], "?"],
   "88159ef0732ea254": [
     [
@@ -20595,8 +20630,6 @@
   ],
   "7acaee18e3a7470e": ["Inloggning krävs för ", ["provider"]],
   "30a9a76e5bc07697": ["Kunde inte starta i ", ["provider"]],
-  "d89076dfa8855035": ["Ta bort ", ["server"], " från NiloCode"],
-  "5dedaaf04eda8d7f": "Agenter i NiloCode slutar läsa in den här servern. Den ursprungliga konfigurationen finns kvar. Du kan aktivera servern igen under Hittade i dina agenter.",
   "ed16b7112186fcee": "Hittade i dina agenter",
   "ac0e43322ffe0fa7": "Visa servrar från",
   "03d60fe8775c264e": "Redan i NiloCode.",
@@ -20632,10 +20665,10 @@
   "1513719fec2eab1c": "Inloggad",
   "09699211838572a5": "Kräver inloggning",
   "4cfc9c05b5b568d7": "Andra servrar",
-  "ce3e67b64d87bb9c": "Loggar ut …",
+  "5dedaaf04eda8d7f": "Agenter i NiloCode slutar läsa in den här servern. Den ursprungliga konfigurationen finns kvar. Du kan aktivera servern igen under Hittade i dina agenter.",
   "5d59e80c3624c930": "NiloCode loggar ut dig om ingen annan konfiguration använder inloggningen.",
   "3a322054c1a3bfa9": "Agenterna slutar få den från NiloCode.",
-  "2fc70a384941ea4f": "Servrar från dina agenters egna konfigurationer. När du lägger till en kopieras den till NiloCode utan att ändra deras filer.",
+  "ce3e67b64d87bb9c": "Loggar ut …",
   "7d15dc75ec276b91": "Läser dina agenters konfigurationer …",
   "14f96c8b70800339": "Det gick inte att läsa dina agenters konfigurationer",
   "afa0931235ed3081": "Inga MCP-servrar hittades",
@@ -20870,6 +20903,21 @@
   "111dbc8f88feacff": "Inga språk matchar.",
   "003aa9115365f752": "Sortera efter",
   "736406a96ddadcd8": "Endast nedladdade",
+  "63200cbe6e43fdc3": [
+    "Vi rekommenderar inte att du hanterar flera ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "-konton i NiloCode.",
+    " ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Mer info"
+    }
+  ],
+  "24dd3f970088611e": "Systemaviseringar när en tråd blir klar, misslyckas eller behöver indata eller godkännande. Gäller den här enheten medan NiloCode är öppen.",
   "0b5ab0399461fdbd": "Använd befintlig",
   "790951b4fc82052f": "Testa modell",
   "a3eda37e8d337ebb": "Säg en mening. Rensningen hoppas över, så du ser exakt vad modellen hörde.",
@@ -21001,6 +21049,7 @@
   "12036a935185b94f": "Anslut en miljö för att spara inställningen.",
   "a13bf104e9658b64": "Anslut de valda utcheckningarna, eller uppdatera deras miljöer, för att återställa åsidosättningen.",
   "ccbf9b85953438d9": "Anslut miljöerna för att återställa åsidosättningarna.",
+  "bc3e7eb3c1261616": "Den här inställningen finns inte längre i den NiloCode-version som den här miljön kör.",
   "bb07d11abf370eed": "Detaljer om bakgrundspolicy",
   "0a8e9faa011e7f80": ["Återställ ", ["title"], " till standard"],
   "c0b6755ebd063022": "Återställ åsidosättning till standard",
@@ -21461,6 +21510,7 @@
   "5c3e33c17a1c7cf2": "Väck",
   "f8fec76a8dea38d4": "Ej skickat utkast",
   "b0b811c800c8af57": "Lossa tråd",
+  "a94f4f487f873c7c": "Utkast",
   "4851fe12e61ec84b": "Stäng aviseringen Väckt",
   "4fca00950ff1db87": "Genererar om titeln",
   "467c8192b9726ba6": "Markera tråden som ej klar",
@@ -21527,6 +21577,7 @@
   "f2b9f0ec0a0cdd88": "Kunde inte starta nedladdningen av uppdateringen",
   "090e7070ddac5217": "Söker efter uppdateringar…",
   "8c7ca771b5379228": "Kunde inte uppdatera allt",
+  "56baa3aa2c003981": ["Uppdatera NiloCode till ", ["version"], " manuellt på den här datorn."],
   "59872434619c8cae": [["tooltip"], ": ", ["detail"]],
   "27800417c1db21cd": "Versionsinformation för uppdateringen",
   "9dd53d8800e2c835": "Intel-version på Apple Silicon",
@@ -22021,8 +22072,8 @@
       "v": "v"
     }
   ],
-  "8bd6f07136317c8f": "Ingen leverantör i de valda miljöerna rapporterar abonnemangsgränser.",
   "08c0bb387ec6b873": "NiloCode kan inte visa gränser för ChatGPT-anslutningar. Visa din användning i ChatGPT eller använd en prenumerationsinloggning i Codex CLI för att se gränserna här.",
+  "8bd6f07136317c8f": "Ingen leverantör i de valda miljöerna rapporterar abonnemangsgränser.",
   "d57eef71f53204b9": "Kostnad",
   "794c799ae95f95cd": "Utan pris",
   "f22f04439026c7a9": "Token",
@@ -22901,6 +22952,8 @@
   "96b19540d3b0d48b": "T3 Connect avvisade den här enhetens inloggningsbevis",
   "98291a6440f6ea3c": ["NiloCode på ", ["host"], " avvisade den här enhetens inloggningsbevis"],
   "99764ff16fb386f2": ["Den här enheten har inte behörighet att komma åt ", ["host"]],
+  "64ceff4cbbc870c4": ["NiloCode på ", ["host"], " godtog inte den här enheten"],
+  "88d077627a7ad652": ["NiloCode på ", ["host"], " svarade inte"],
   "f121312ffb55e385": [
     "Den här enhetens session på ",
     ["host"],
@@ -22962,6 +23015,7 @@
   "3db2fe8775c0c11c": "Miljösessionen har återkallats.",
   "dfed99393c514126": "Den här miljösessionen har gått ut. Uppdatera sidan eller parkoppla den här enheten igen.",
   "e86e515f1ecc08b7": "Den här miljösessionen har återkallats. Parkoppla den här enheten igen för att återställa åtkomsten.",
+  "f2c3df0e017e058b": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna NiloCode igen.",
   "34bb5bc6948a02bf": [
     "Kunde inte läsa in aktivitet för ",
     [
@@ -23140,13 +23194,13 @@
   "8aa9ad39cfb09049": "Reläet begränsar uppdateringar av agentaktivitet från den här miljön.",
   "a00650204a67f954": "Bara en adress som T3 Connect hittat kan parkopplas direkt.",
   "3706b4712aa54731": "Anslut till den här miljön innan du parkopplar direkt.",
-  "94d88f851d2015ce": "Uppdatera NiloCode i den här miljön för att parkoppla direkt.",
   "2f27f3ecb9bf8c15": ["Miljön kunde inte utfärda en parkopplingskod: ", ["cause"]],
   "fdf05ae83a79abfe": "Den här miljön är inte längre sparad.",
   "515cd49a93147b17": "Den här enheten kunde inte signera parkopplingsbegäran.",
   "1ed563e1ec14a8ef": "Parkoppla adressen så att den fortsätter fungera utan T3 Connect. Värden listar enheten under Delning och åtkomst.",
   "621b9cb6cfa5b290": "Parkoppla direkt",
   "4d46008614db6682": "Anslut till den här miljön via T3 Connect innan du parkopplar direkt.",
+  "94d88f851d2015ce": "Uppdatera NiloCode i den här miljön för att parkoppla direkt.",
   "392aee0f679754d8": "Du loggade ut från T3 Connect under parkopplingen.",
   "7277ba8fdbec9bf4": "parkopplad direkt",
   "cae9a2562d292fb2": "Tas bort när du loggar ut från T3 Connect eller byter konto.",
@@ -23339,7 +23393,6 @@
   "50423d47fe8e463f": "Den här kopian kan inte installera uppdateringar. Kör AppImage-filen direkt eller installera .deb-paketet på Ubuntu eller Debian.",
   "c38ec1ad5100c82e": "Manuell uppdatering krävs",
   "bfd4ecb7c3b3287e": "Öppna nedladdningssidan",
-  "56baa3aa2c003981": ["Uppdatera NiloCode till ", ["version"], " manuellt på den här datorn."],
   "280f5129804c69ed": [["label"], " (valfritt)"],
   "025dcc42eb22e58a": "Öppna trådar vid ditt senaste meddelande",
   "3b2d9ef9d4799c03": "Öppna trådar",
@@ -23496,8 +23549,21 @@
   "a0a40e4f3b7652dd": ["Poster i ", ["label"]],
   "6bfbb7478e35f0f6": "ordlistan",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Det gick inte att infoga färdighetens instruktioner. Välj en fullständig, läsbar lokal färdighetsfil.",
   "215ec8bfe5df602c": "Infogar fortfarande färdighetens instruktioner i det här meddelandet.",

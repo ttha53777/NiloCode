@@ -17,7 +17,6 @@ import { hasMcpFailuresAtom } from "../../state/presentation";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
 import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
-import { T3Wordmark } from "../T3Wordmark";
 import {
   resolveEnvironmentIdentificationPillLabel,
   resolveSidebarStageBackdropVariant,
@@ -27,8 +26,6 @@ import {
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import {
-  SidebarFooter,
-  SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarTrigger,
@@ -66,7 +63,7 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
   return (
     <div
       className={cn(
-        "relative flex h-[var(--workspace-topbar-height)] shrink-0 flex-row items-center gap-2 pr-3",
+        "relative flex h-14 wco:h-[var(--workspace-topbar-height)] shrink-0 flex-row items-center gap-2 pr-3 md:pr-11",
         isElectron && "drag-region",
       )}
     >
@@ -119,7 +116,7 @@ export function SidebarBrandWidthProbe({
       className="pointer-events-none invisible fixed top-0 left-0 flex w-max border-r border-transparent pr-3"
       ref={observeWidth}
     >
-      <div className="ml-[var(--workspace-titlebar-content-left)] flex gap-1">
+      <div className="ml-[calc(var(--workspace-controls-left)+0.5rem)] flex gap-1 pr-8">
         <SidebarBrandMark onBackdrop={false} />
         {isElectron ? <div className="w-[calc(2*var(--workspace-titlebar-control-size))]" /> : null}
       </div>
@@ -177,8 +174,8 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
     <Link
       aria-label={gt`NiloCode home`}
       className={cn(
-        "relative z-10 ml-[var(--workspace-titlebar-content-left)] hidden h-7 w-fit min-w-0 shrink-0 items-center overflow-hidden rounded-md outline-hidden ring-ring focus-visible:ring-2 focus-visible:ring-inset md:flex",
-        onBackdrop ? "text-white" : "text-foreground",
+        "relative z-10 ml-[calc(var(--workspace-controls-left)+0.5rem)] hidden h-7 w-fit min-w-0 shrink-0 items-center overflow-hidden rounded-md outline-hidden ring-ring focus-visible:ring-2 focus-visible:ring-inset md:flex",
+        onBackdrop ? "text-white" : "text-sidebar-foreground",
       )}
       to="/"
     >
@@ -189,16 +186,29 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
 
 function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
   return (
-    <span className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight">
-      <T3Wordmark aria-label="T3" className="h-[1cap] w-auto shrink-0" />
+    <span aria-hidden dir="ltr" className="inline-flex items-center select-none">
+      <span className="relative top-px font-nilo-serif text-wordmark leading-none italic">
+        {"N"}
+        <span className="relative">
+          {"ı"}
+          <span
+            className={cn(
+              "absolute top-[0.06em] left-[0.11em] size-[0.15em] rounded-full",
+              onBackdrop ? "bg-white" : "bg-info",
+            )}
+          />
+        </span>
+        {"lo"}
+      </span>
       <span
         className={cn(
-          "truncate [text-box:trim-both_cap_alphabetic] supports-[text-box:trim-both_cap_alphabetic]:py-1",
-          onBackdrop ? "text-white/70" : "text-muted-foreground",
+          "ms-2.5 border-s ps-2.5 font-nilo-mono text-wordmark-tag leading-3.5 font-medium tracking-wordmark",
+          onBackdrop
+            ? "border-white/30 text-white/85"
+            : "border-sidebar-border text-sidebar-muted-foreground",
         )}
       >
-        {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product wordmark */}
-        {"Code"}
+        {"CODE"}
       </span>
     </span>
   );
@@ -217,7 +227,7 @@ function SidebarUtilityItem({
     <SidebarMenuItem className="shrink-0">
       <SharedTooltipTrigger
         render={
-          <SidebarMenuButton aria-label={label} onClick={onClick} size="icon">
+          <SidebarMenuButton aria-label={label} onClick={onClick} size="utility">
             {icon}
           </SidebarMenuButton>
         }
@@ -274,7 +284,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
 
   return (
     // Keep room for undo and updates at the minimum sidebar width.
-    <SidebarMenu className="flex-row items-center @max-[14.5rem]:has-[[data-host-pressure]]:[&_[data-size=icon]]:max-w-6">
+    <ul className="flex items-center gap-0.5">
       {isOnUtilityPage ? (
         <SidebarMenuItem className="min-w-0 flex-1">
           <SidebarMenuButton onClick={handleBackClick}>
@@ -326,8 +336,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
       )}
       <SidebarThreadUndoNotice />
       <SidebarUpdatePill />
-      <SidebarHostPressureWarning />
-    </SidebarMenu>
+    </ul>
   );
 });
 
@@ -337,15 +346,25 @@ export const SidebarChromeFooter = memo(function SidebarChromeFooter({
   isElectron: boolean;
 }) {
   return (
-    <SidebarFooter className="@container">
+    <div
+      data-sidebar="footer"
+      data-slot="sidebar-footer"
+      className="@container flex shrink-0 flex-col gap-2"
+    >
       {/* Half the footer's gap: the icon buttons below already have space above their icons. */}
-      <div className="-mb-1 flex flex-col gap-2 empty:hidden">
+      <div className="-mb-1 flex flex-col gap-2 px-2 empty:hidden">
+        <SidebarHostPressureWarning />
         <SidebarProviderUpdatePill />
         <SidebarUpdateArchitectureWarning />
       </div>
-      <div className={cn(isElectron && "drag-region")}>
+      <div
+        className={cn(
+          "border-t border-sidebar-border px-2.5 pt-2 pb-2.5",
+          isElectron && "drag-region",
+        )}
+      >
         <SidebarUtilityMenu />
       </div>
-    </SidebarFooter>
+    </div>
   );
 });

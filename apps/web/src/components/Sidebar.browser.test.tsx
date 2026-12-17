@@ -437,7 +437,7 @@ describe("sidebar render isolation", () => {
     // Search stays isolated from thread rows, commits via Enter, and deep reopen skips row 0..5.
     const beforeSearch = rowRenders();
     await userEvent.type(searchInput, "project-095");
-    await expect.element(page.getByText("project-095")).toBeVisible();
+    await expect.element(page.getByRole("listbox").getByText("project-095")).toBeVisible();
     expect(rowRenders() - beforeSearch, "searching projects re-rendered thread rows").toBe(0);
     await userEvent.keyboard("{Enter}");
     await expect.element(searchInput).not.toBeInTheDocument();
@@ -448,14 +448,14 @@ describe("sidebar render isolation", () => {
     vi.mocked(projectFaviconUrlAtom).mockClear();
     await userEvent.click(screen.getByRole("combobox", { name: "Projects: project-095" }));
     const reopenedSearch = page.getByPlaceholder("Search projects...");
-    await expect.element(page.getByText("project-095")).toBeVisible();
+    await expect.element(page.getByRole("listbox").getByText("project-095")).toBeVisible();
     await vi.waitFor(() => expect(requestedMenuProjectCwds().size).toBeGreaterThan(0));
     expect(requestedMenuProjectCwds().has("/projects/project-002")).toBe(false);
 
     await userEvent.type(reopenedSearch, "project-001");
     await expect.element(page.getByText("project-001")).toBeVisible();
     await userEvent.clear(reopenedSearch);
-    await expect.element(page.getByText("project-095")).toBeVisible();
+    await expect.element(page.getByRole("listbox").getByText("project-095")).toBeVisible();
 
     await userEvent.keyboard("{ArrowDown}{Shift>}{Enter}{/Shift}");
     await vi.waitFor(() =>
@@ -860,15 +860,15 @@ function overflowingParts(card: HTMLElement) {
 describe("sidebar thread card layout", () => {
   const states = ["plain", "long", "linked", "working", "pinned"] as const;
   const RUNNING_TERMINALS = ["term-1"];
-  // Heights per thread state, in the order above, including the li's py-0.5.
+  // Heights per thread state, in the order above, including any padding on the list item.
   it.each([
-    { name: "default", layout: {}, heights: [82, 82, 82, 82, 82] },
+    { name: "default", layout: {}, heights: [48, 48, 48, 48, 48] },
     // Heights are measured back at the 16px default, so the card must scale with its contents.
     {
       name: "default, 20px interface font",
       layout: {},
       fontSize: 20,
-      heights: [82, 82, 82, 82, 82],
+      heights: [48, 48, 48, 48, 48],
     },
     {
       name: "everything on one line",
@@ -1037,6 +1037,7 @@ describe("sidebar thread card layout", () => {
         top: ["projectIcon", "title", "environment:wide", "spacer", "time"],
         middle: [],
         bottom: ["branch", "spacer", "pullRequest", "agents"],
+        hidden: ["projectName"],
       },
       heights: [40, 58, 58, 58, 58],
       environments: 2,
@@ -1180,7 +1181,10 @@ describe("sidebar thread card layout", () => {
       const reserved =
         Number.parseFloat(getComputedStyle(item).containIntrinsicSize.replace("auto ", "")) / scale;
       expect(Math.round(item.getBoundingClientRect().height / scale), state).toBe(heights[index]);
-      expect(reserved + 4, `${state} reserved`).toBe(
+      const style = getComputedStyle(item);
+      const padding =
+        (Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom)) / scale;
+      expect(reserved + padding, `${state} reserved`).toBe(
         ("reserved" in row ? row.reserved : heights)[index],
       );
       expect(overflowingParts(card), state).toEqual([]);
@@ -1258,6 +1262,14 @@ describe("sidebar thread card layout", () => {
     const previousSettings = getClientSettings();
     stack.defer(() => __setClientSettingsForTests(previousSettings));
     __setClientSettingsForTests(DEFAULT_CLIENT_SETTINGS);
+    const key = "t3code:sidebar:working-expanded";
+    const previous = window.localStorage.getItem(key);
+    stack.defer(() =>
+      previous === null
+        ? window.localStorage.removeItem(key)
+        : window.localStorage.setItem(key, previous),
+    );
+    window.localStorage.removeItem(key);
     const proj = project("t3code");
     const workingWithSubagents = makeThreadFixture({
       environmentId: proj.environmentId,
@@ -1332,9 +1344,8 @@ describe("sidebar thread card layout", () => {
     );
 
     const workingToggle = screen.getByRole("button", { name: /^Working\s*2$/ });
-    if (workingToggle.element().getAttribute("aria-expanded") !== "true") {
-      await userEvent.click(workingToggle);
-    }
+    await expect.element(workingToggle).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(workingToggle);
 
     await expect.element(screen.getByText(workingWithSubagents.title)).toBeVisible();
     await expect.element(screen.getByText(workingWithoutSubagents.title)).toBeVisible();

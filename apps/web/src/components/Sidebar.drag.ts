@@ -187,6 +187,8 @@ export function createSidebarSortingStrategy(input: {
   snoozedThreadCount?: number;
   cardHeight?: number;
   slimHeight?: number;
+  /** Default cards keep their height when moved between Active and the lower shelves. */
+  uniformRows?: boolean;
 }): SortingStrategy {
   if (input.enabled === false) return () => stationary;
   const { items } = input;
@@ -222,14 +224,19 @@ export function createSidebarSortingStrategy(input: {
       if (item.kind === "marker") {
         if (isShelfHeader(item)) {
           const height = rects[index]?.height;
-          if (height) headerScale ??= height / 32;
+          if (height && item.marker !== "working-header") headerScale ??= height / 32;
         }
         continue;
       }
       if (item.kind === "thread" && item.hidden) continue;
       // Rows under a group heading have their own height.
       if (item.kind === "thread" && item.group === undefined) {
-        if (item.section === "pinned" || item.section === "active" || item.section === "working")
+        if (
+          input.uniformRows ||
+          item.section === "pinned" ||
+          item.section === "active" ||
+          item.section === "working"
+        )
           cardHeight ??= rects[index]?.height;
         else slimHeight ??= rects[index]?.height;
       }
@@ -320,7 +327,10 @@ export function createSidebarSortingStrategy(input: {
           ? cardHeight
           : slimHeight;
       const moved =
-        item.kind === "thread" && item.key === active.key && active.section !== item.section;
+        !input.uniformRows &&
+        item.kind === "thread" &&
+        item.key === active.key &&
+        active.section !== item.section;
       if (
         item.kind === "marker" &&
         (item.marker === "pinned-header" || item.marker === "pinned-divider")

@@ -490,16 +490,31 @@ export function getStandardThemeColors(appearance: ThemeAppearance): ThemeColors
   if (appearance === "dark") {
     return (standardDarkThemeColors ??= decodeThemeColors({
       ...T3_CODE_DARK_THEME_COLORS,
-      canvas: "#000000",
+      canvas: "#212121",
+      sidebar: "#171717",
+      sidebarForeground: "#ececec",
+      sidebarMutedForeground: "#7c7c7c",
+      sidebarRowHover: "#232323",
+      sidebarRowActive: "#2a2a2a",
+      sidebarRowSelected: "#2a2a2a",
     }));
   }
-  return (standardLightThemeColors ??= decodeThemeColors(T3_CODE_LIGHT_THEME_COLORS));
+  return (standardLightThemeColors ??= decodeThemeColors({
+    ...T3_CODE_LIGHT_THEME_COLORS,
+    canvas: "#ffffff",
+    sidebar: "#f9f9f9",
+    sidebarForeground: "#0d0d0d",
+    sidebarMutedForeground: "#8f8f8f",
+    sidebarRowHover: "#eeeeee",
+    sidebarRowActive: "#ececec",
+    sidebarRowSelected: "#ececec",
+  }));
 }
 
 // index.css paints the light bubble a step darker than the shared palette mobile uses.
 const STANDARD_WEB_PAINTED_COLORS: Record<ThemeAppearance, Partial<ThemeColors>> = {
   light: { messageSurface: "#ebebed" },
-  dark: { canvas: "#000000", messageSurface: "#1e1e1e" },
+  dark: { messageSurface: "#1e1e1e" },
 };
 
 /** The standard theme as index.css paints it, for solves that measure the page. */

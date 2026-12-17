@@ -42,9 +42,11 @@ describe("sidebar toggle shortcut", () => {
     await userEvent.click(screen.getByRole("button", { name: "Outside" }));
     await userEvent.keyboard("{Control>}b{/Control}");
     await vi.waitFor(() => expect(wrapper.getAttribute("data-sidebar-state")).toBe("collapsed"));
+    await userEvent.click(screen.getByRole("button", { name: "Toggle main sidebar" }));
+    await vi.waitFor(() => expect(wrapper.getAttribute("data-sidebar-state")).toBe("expanded"));
   });
 
-  it("aligns the sidebar toggle icon with the sidebar icon column on Linux", async () => {
+  it("mirrors the footer icon inset on desktop and aligns with it on mobile", async () => {
     await page.viewport(1280, 800);
     using _platform = vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux x86_64");
     document.documentElement.classList.add("wco");
@@ -66,27 +68,26 @@ describe("sidebar toggle shortcut", () => {
         </AppSidebarLayout>,
       );
 
-      const triggerIcon = screen.container.querySelector<SVGElement>(
-        '[data-sidebar="trigger"] svg',
-      )!;
+      const triggerIcon = () =>
+        screen.container.querySelector<SVGElement>('[data-sidebar="trigger"] svg')!;
       const footerIcon = screen.container.querySelector<SVGElement>('[data-testid="footer-icon"]')!;
 
       for (const fontSize of [16, 18]) {
         document.documentElement.style.fontSize = `${fontSize}px`;
         await vi.waitFor(() => {
-          const triggerRect = triggerIcon.getBoundingClientRect();
+          const triggerRect = triggerIcon().getBoundingClientRect();
           const footerRect = footerIcon.getBoundingClientRect();
-          expect(triggerRect.left + triggerRect.width / 2).toBeCloseTo(
-            footerRect.left + footerRect.width / 2,
-            1,
-          );
+          const sidebar = screen.container.querySelector('[data-slot="sidebar-container"]')!;
+          expect(
+            sidebar.getBoundingClientRect().right - triggerRect.left - triggerRect.width / 2,
+          ).toBeCloseTo(footerRect.left + footerRect.width / 2, 1);
         });
       }
 
       document.documentElement.style.fontSize = "16px";
       await page.viewport(375, 800);
       await vi.waitFor(() => {
-        const mobileTriggerRect = triggerIcon.getBoundingClientRect();
+        const mobileTriggerRect = triggerIcon().getBoundingClientRect();
         const mobileFooterRect = footerIcon.getBoundingClientRect();
         expect(mobileTriggerRect.left + mobileTriggerRect.width / 2).toBeCloseTo(
           mobileFooterRect.left + mobileFooterRect.width / 2,

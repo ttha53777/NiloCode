@@ -81,11 +81,11 @@ const warning = (
 );
 
 describe("SidebarHostPressureWarning", () => {
-  it("names the strained machine on the icon and in the details", async () => {
+  it("names the strained machine in the warning line and in the details", async () => {
     setup({ cups: { memory: "severe" }, nucbox: {} });
     await using screen = await render(<SidebarProvider>{warning}</SidebarProvider>);
     const trigger = screen.getByRole("button", { name: "cups is low on memory" });
-    expect(trigger.element().textContent).toBe("");
+    expect(trigger.element().textContent).toBe("cups is low on memory");
     await trigger.click();
     await expect
       .element(page.getByRole("heading", { name: "cups is low on memory" }))

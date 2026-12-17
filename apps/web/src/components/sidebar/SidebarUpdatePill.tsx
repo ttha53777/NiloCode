@@ -570,6 +570,7 @@ function SidebarUpdateControl() {
         </SidebarMenuItem>
       );
     } else {
+      const showLabel = showUpdateIconState && !isDownloading;
       const updateButton = (
         <button
           type="button"
@@ -578,13 +579,13 @@ function SidebarUpdateControl() {
           }
           aria-disabled={isInteractionDisabled || undefined}
           className={cn(
-            "inline-flex size-8 items-center justify-center rounded-full outline-hidden ring-ring transition-colors focus-visible:ring-2 focus-visible:ring-inset",
+            "inline-flex h-8 max-w-full items-center justify-center rounded-full outline-hidden ring-ring transition-colors focus-visible:ring-2 focus-visible:ring-inset",
+            showLabel
+              ? "h-6 gap-1.5 px-2.5 text-thread-meta font-semibold @max-[13rem]:w-8 @max-[13rem]:px-0"
+              : "w-8",
             isInteractionDisabled ? "cursor-not-allowed" : "cursor-pointer",
             showUpdateIconState
-              ? cn(
-                  "bg-sidebar-control-surface text-sidebar-foreground",
-                  !isInteractionDisabled && "hover:bg-sidebar-row-hover",
-                )
+              ? cn("bg-info/13 text-info", !isInteractionDisabled && "hover:bg-info/19")
               : cn(
                   "text-(--sidebar-icon-color)",
                   !isInteractionDisabled &&
@@ -617,13 +618,21 @@ function SidebarUpdateControl() {
           }}
         >
           {statusIcon}
+          {showLabel ? (
+            <span className="truncate @max-[13rem]:hidden">
+              {gt`Update`}
+              {localUpdateVersion && (
+                <span className="@max-[15rem]:hidden"> {localUpdateVersion}</span>
+              )}
+            </span>
+          ) : null}
         </button>
       );
 
       control = (
         <SidebarMenuItem
           data-sidebar-update=""
-          className="ms-auto shrink-0 [[data-sidebar-update]+&]:ms-0"
+          className="ms-auto min-w-8 [[data-sidebar-update]+&]:ms-0"
         >
           <Popover
             handle={releaseNotesPopoverHandle}

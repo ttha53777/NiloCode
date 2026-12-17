@@ -1,5 +1,5 @@
 import { useGT } from "gt-react";
-import { HistoryIcon, SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
+import { HistoryIcon, SearchIcon, PencilLineIcon, XIcon } from "lucide-react";
 import {
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -61,9 +61,9 @@ export function SidebarThreadHeader({
     : gt`New thread`;
 
   return (
-    <div className="isolate flex items-center gap-1">
-      <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-sidebar-muted-foreground hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-within:bg-sidebar-row-hover focus-within:text-sidebar-foreground focus-within:ring-1 focus-within:ring-inset focus-within:ring-ring/70">
-        <SearchIcon className="size-4 shrink-0 text-(--sidebar-icon-color)" />
+    <div className="isolate flex items-center gap-0.5">
+      <div className="flex h-8 min-w-0 flex-1 items-center gap-2.25 rounded-lg px-2.5 text-thread-title text-sidebar-muted-foreground transition-colors hover:bg-sidebar-row-hover focus-within:bg-sidebar-row-active focus-within:text-sidebar-foreground">
+        <SearchIcon className="size-3.75 shrink-0 text-sidebar-muted-foreground" />
         <SidebarInput
           ref={searchInputRef}
           nativeInput
@@ -128,7 +128,7 @@ export function SidebarThreadHeader({
           </Button>
         ) : null}
       </div>
-      <div className="flex shrink-0 items-center">
+      <div className="flex shrink-0 items-center gap-0.5">
         {hasProjects ? projectScope : null}
         <SidebarHeaderIconButton
           label={gt`New thread`}
@@ -149,7 +149,7 @@ export function SidebarThreadHeader({
           disabled={newThreadDisabled}
           onClick={onNewThread}
         >
-          <SquarePenIcon />
+          <PencilLineIcon />
         </SidebarHeaderIconButton>
       </div>
     </div>
@@ -179,7 +179,7 @@ export function SidebarHeaderIconButton({
           type="button"
           aria-label={label}
           {...rest}
-          className={cn("relative size-7 shrink-0 not-pointer-fine:overflow-visible", className)}
+          className={cn("relative size-8 shrink-0 not-pointer-fine:overflow-visible", className)}
         />
       }
       label={tooltip}

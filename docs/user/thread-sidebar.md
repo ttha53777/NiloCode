@@ -34,6 +34,7 @@ If a turn fails because its workspace folder is missing, T3 pauses sending and s
 ## Sidebar layout and organization
 
 - **Resize or hide** (web/desktop): Drag the sidebar's right edge past its minimum width to hide it; hover the left window edge and click or drag the handle to bring it back.
+- **Select several threads** on web and desktop with Cmd-click (Mac) or Ctrl-click (Windows and Linux). Shift-click selects a range. Use the bar at the bottom to snooze or settle the selection, or choose **More** for other actions.
 - **Drop files onto a thread** (web/desktop): Drag files from your computer onto any thread row to open it and attach them to its composer.
 - **Pin and reorder**: Pin a thread from its menu or drag threads between **Pinned**, **Active**, and **Settled** (or drag out of **Snoozed** to wake). On mobile, use **Arrange threads** or **Move up / Move down** in the thread menu. Custom order syncs across devices (requires an up-to-date server).
 - **Undo** (web/desktop): Unpinning, settling, snoozing, archiving, or discarding a draft shows a 5-second **Undo** toast (`mod+z`).
@@ -42,6 +43,8 @@ If a turn fails because its workspace folder is missing, T3 pauses sending and s
 ### Working section (beta)
 
 Enabled by default (**Settings → General → Working section**, per device). Unpinned threads that are actively running—or waiting on subagents, watched PRs, or monitors—collapse into a **Working** section below Active, and return to the top of Active when they finish, fail, or need input. Threads in a group (beta) stay with their group in Active or Pinned.
+
+On web and desktop, **Working** starts closed and remembers your choice on each device. When the list is long, click **Working** at the bottom of the sidebar to see running threads without losing your place. You can scroll through them separately. The thread you have open stays visible when you close the section.
 
 On web and desktop, drag a thread in **Active** to change its position. When a thread returns from **Working**, it goes to the top of **Active**. The other threads keep their order.
 

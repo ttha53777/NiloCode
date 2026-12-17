@@ -6,7 +6,7 @@ import type {
   ResolvedKeybindingsConfig,
 } from "@t3tools/contracts";
 import { T, useGT } from "gt-react";
-import { CheckIcon, FolderIcon, FolderPlusIcon, SettingsIcon } from "lucide-react";
+import { CheckIcon, FolderIcon, FolderPlusIcon, SettingsIcon, XIcon } from "lucide-react";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
@@ -23,6 +23,7 @@ import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";
 import { textDirection } from "~/textDirection";
 import { ProjectRowActions } from "../ProjectComboboxRow";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
+import { SidebarProjectDot } from "./SidebarProjectDot";
 import { ProjectFavicon } from "../ProjectFavicon";
 import { isProjectPinShortcut, ProjectPinButton } from "../ProjectPinButton";
 import { ADD_PROJECT_SCOPE_ITEM_VALUE, reduceSidebarProjectScopeMenuState } from "../Sidebar.logic";
@@ -251,36 +252,12 @@ export function SidebarProjectScopeMenu({
           />
         }
       >
-        {scopedProjectGroups.length > 1 ? (
-          <span className="flex shrink-0">
-            {scopedProjectGroups.slice(0, 2).map((project, index) => (
-              <span
-                key={project.projectKey}
-                className={
-                  index === 0 ? "flex" : "-ml-1 flex rounded-[25%] bg-sidebar ring-2 ring-sidebar"
-                }
-              >
-                <ProjectFavicon
-                  project={project}
-                  fallbackProjects={groupIconFallbacks(project.memberProjects, project)}
-                  className="size-3.5"
-                />
-              </span>
-            ))}
-          </span>
-        ) : scopedProjectGroups[0] ? (
-          <span className="flex shrink-0">
-            <ProjectFavicon
-              project={scopedProjectGroups[0]}
-              fallbackProjects={groupIconFallbacks(
-                scopedProjectGroups[0].memberProjects,
-                scopedProjectGroups[0],
-              )}
-              className="size-4"
-            />
-          </span>
-        ) : (
-          <FolderIcon className="size-4" />
+        <FolderIcon className="size-3.75" />
+        {scopedProjectGroups.length > 0 && (
+          <span
+            aria-hidden
+            className="absolute top-1.75 right-1.75 size-1.5 rounded-full bg-info ring-2 ring-sidebar"
+          />
         )}
       </ComboboxTrigger>
       {/* Refocusing the trigger after a pointer close shows its focus ring and opens its tooltip. */}
@@ -442,5 +419,36 @@ export function SidebarProjectScopeMenu({
         />
       </ComboboxPopup>
     </Combobox>
+  );
+}
+
+export function SidebarProjectScopeChips(props: {
+  projects: readonly SidebarProjectSnapshot[];
+  onRemove: (key: string) => void;
+}) {
+  const gt = useGT();
+  if (props.projects.length === 0) return null;
+  return (
+    <div className="mt-3 flex max-h-[min(20dvh,6rem)] flex-wrap gap-1 overflow-y-auto px-0.5">
+      {props.projects.map((project) => (
+        <span
+          key={project.projectKey}
+          className="flex h-6 min-w-0 max-w-full items-center gap-1.5 rounded-full bg-sidebar-row-active ps-2 pe-0.5 text-xs"
+        >
+          <SidebarProjectDot project={project} chip />
+          <span className="truncate" dir={textDirection(project.displayName)}>
+            {project.displayName}
+          </span>
+          <Button
+            size="icon-micro"
+            variant="ghost-muted"
+            aria-label={gt`Remove ${{ name: project.displayName }} filter`}
+            onClick={() => props.onRemove(project.projectKey)}
+          >
+            <XIcon className="size-3" />
+          </Button>
+        </span>
+      ))}
+    </div>
   );
 }

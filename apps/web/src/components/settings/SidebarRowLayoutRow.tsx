@@ -722,6 +722,7 @@ function PreviewSidebar(props: { layout: SidebarRowLayout }) {
   // With several machines, some sample threads run on a second one.
   const showsEnvironments = several ?? spansEnvironments;
   const { layout } = props;
+  const defaultLayout = isDefaultSidebarRowLayout(layout);
   const localLabel =
     environments.find((environment) => environment.environmentId === environmentId)?.label ?? null;
   return (
@@ -785,6 +786,8 @@ function PreviewSidebar(props: { layout: SidebarRowLayout }) {
               <SidebarThreadRow
                 key={sample.thread.id}
                 preview
+                defaultLayout={defaultLayout}
+                showProject
                 thread={sample.thread}
                 variant="card"
                 layout={layout}
@@ -806,7 +809,9 @@ function PreviewSidebar(props: { layout: SidebarRowLayout }) {
                 environmentLabel={
                   showsEnvironments && sample.remote
                     ? gt({ context: "sample computer name" })`Studio Mac`
-                    : localLabel
+                    : defaultLayout
+                      ? null
+                      : localLabel
                 }
                 environmentMachine={
                   showsEnvironments && sample.remote
@@ -831,6 +836,7 @@ function PreviewSidebar(props: { layout: SidebarRowLayout }) {
                 onUnsettle={noop}
                 onSnooze={noop}
                 onUnsnooze={noop}
+                onPin={noop}
                 onUnpin={noop}
                 onAcknowledgeWoke={noop}
               />

@@ -2,6 +2,20 @@
 @layer theme, base, clerk, components, utilities;
 @import "tailwindcss";
 
+@font-face {
+  font-family: NiloSerif;
+  src: url("./assets/wordmark/instrumentserif.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: NiloMono;
+  src: url("./assets/wordmark/jetbrainsmono.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* Resizing changes this value every frame. Only width consumers opt into inheriting it. */
 @property --resizable-width {
   syntax: "<length>";
@@ -183,6 +197,18 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
    the variables and Settings -> Appearance can override them at runtime. The
    default stacks are mirrored in `appearanceFonts.ts`. */
 @theme {
+  --font-nilo-serif: NiloSerif, Georgia, serif;
+  --font-nilo-mono: NiloMono, ui-monospace, monospace;
+  --tracking-wordmark: 0.24em;
+  --radius-thread: 0.625rem;
+  --text-wordmark: 1.5625rem;
+  --text-wordmark-tag: 0.59375rem;
+  --text-thread-title: 0.8125rem;
+  --text-thread-meta: 0.71875rem;
+  --text-thread-control: 0.78125rem;
+  --tracking-thread-heading: 0.02em;
+  --shadow-working: 0 6px 16px -8px rgb(0 0 0 / 28%);
+  --ease-working: cubic-bezier(0.33, 1, 0.68, 1);
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono:
@@ -1258,7 +1284,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 :root {
   color-scheme: light;
   --radius: 0.5rem;
-  --background: var(--color-zinc-25);
+  --background: #fff;
   --app-chrome-background: var(--background);
   --toolbar-background: var(--app-chrome-background);
   --toolbar-foreground: var(--foreground);
@@ -1334,10 +1360,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 
   @variant dark {
     color-scheme: dark;
-    /* The canvas is true black, matching the sidebar. Raised surfaces keep the tone they had
-       over neutral-950, so cards, popovers, and the composer still lift. Borders and hover
-       states provide separation without milky gray fills. */
-    --background: #000;
+    --background: #212121;
     --surface-raised: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
     --foreground: var(--color-neutral-100);
     --card: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
@@ -1378,10 +1401,44 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   }
 }
 
-/* Keep both sidebar implementations (default and legacy) on the same quiet
-   zinc hierarchy: zinc-50 navigation, zinc-25 hover, and white selected/raised
-   surfaces. */
+html:not([data-theme-id]) {
+  --surface-grain: none;
+}
+
+html:not([data-theme-id]) [data-app-sidebar] {
+  --sidebar-icon-color: #5d5d5d;
+  --sidebar-read: #5d5d5d;
+  --sidebar-menu: #fff;
+  --sidebar-menu-shadow: 0 12px 32px -8px rgb(0 0 0 / 18%), 0 0 0 1px rgb(0 0 0 / 7%);
+  --info: #2f6fed;
+  --info-foreground: #1d4fc4;
+  --warning: #d9730d;
+  --warning-foreground: #9a4a00;
+  --error: #d83b45;
+  --error-foreground: #b0232e;
+  --success: #1f9d63;
+  --success-foreground: #0f6e42;
+  @variant dark {
+    --sidebar-icon-color: #b4b4b4;
+    --sidebar-read: #b4b4b4;
+    --sidebar-menu: #2a2a2a;
+    --sidebar-menu-shadow: 0 12px 32px -8px rgb(0 0 0 / 60%), 0 0 0 1px rgb(255 255 255 / 8%);
+    --info: #7aa2ff;
+    --info-foreground: var(--info);
+    --warning: #f2a35a;
+    --warning-foreground: var(--warning);
+    --error: #f2717a;
+    --error-foreground: var(--error);
+    --success: #4cc38a;
+    --success-foreground: var(--success);
+  }
+  border-inline-end-width: 0;
+}
+
 [data-app-sidebar] {
+  --sidebar-read: var(--sidebar-muted-foreground);
+  --sidebar-menu: var(--popover);
+  --sidebar-menu-shadow: var(--shadow-md);
   --background: var(--color-zinc-25);
   --foreground: var(--color-zinc-900);
   --card: var(--color-white);
@@ -1392,38 +1449,38 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --muted-foreground: var(--color-zinc-500);
   --border: var(--color-zinc-200);
   --input: var(--color-zinc-300);
-  --sidebar: var(--color-zinc-50);
-  --sidebar-foreground: var(--color-zinc-900);
-  --sidebar-muted-foreground: var(--color-zinc-500);
+  --sidebar: #f9f9f9;
+  --sidebar-foreground: #0d0d0d;
+  --sidebar-muted-foreground: #8f8f8f;
   --sidebar-control-surface: var(--color-zinc-100);
-  --sidebar-row-hover: var(--color-zinc-25);
-  --sidebar-row-active: var(--color-white);
-  --sidebar-row-selected: var(--color-white);
-  --sidebar-border: var(--color-zinc-200);
+  --sidebar-row-hover: #eeeeee;
+  --sidebar-row-active: #ececec;
+  --sidebar-row-selected: #ececec;
+  --sidebar-border: rgb(0 0 0 / 7%);
   --sidebar-stage-fade: var(--sidebar);
+  --secondary-label: #8f8f8f;
 
   @variant dark {
-    --background: #000;
-    --foreground: #f1f3f7;
-    --card: #000;
+    --background: #171717;
+    --foreground: #ececec;
+    --card: #171717;
     --card-foreground: var(--foreground);
     --accent: #191a1d;
     --accent-foreground: #f7f9ff;
-    --muted: #0a0a0a;
+    --muted: #171717;
     --muted-foreground: #a3a3a3;
     --border: rgb(255 255 255 / 8%);
     --input: rgb(255 255 255 / 18%);
     --sidebar: var(--card);
     --sidebar-foreground: var(--foreground);
-    --sidebar-muted-foreground: var(--muted-foreground);
+    --sidebar-muted-foreground: #7c7c7c;
     --sidebar-control-surface: var(--muted);
-    --sidebar-row-hover: color-mix(in srgb, var(--contrast-foreground) 8%, transparent);
-    --sidebar-row-active: color-mix(in srgb, var(--contrast-foreground) 11%, transparent);
-    --sidebar-row-selected: color-mix(in srgb, var(--contrast-foreground) 7%, transparent);
-    --sidebar-border: var(--border);
+    --sidebar-row-hover: #232323;
+    --sidebar-row-active: #2a2a2a;
+    --sidebar-row-selected: #2a2a2a;
+    --sidebar-border: rgb(255 255 255 / 7%);
     --sidebar-stage-fade: var(--card);
-    /* Row metadata sits a step below read titles (75% white). */
-    --secondary-label: #8f8f8f;
+    --secondary-label: #7c7c7c;
   }
 }
 
@@ -2722,21 +2779,6 @@ code {
 
   .preview-loading-progress[data-loading="true"] {
     transform: scaleX(0.9);
-  }
-}
-
-/* Let the sortable rows open label clearance before painting the dividers.
-   This runs once per pickup; rows retain dnd-kit's normal 200ms transitions. */
-.sidebar-drag-boundary-label {
-  animation: sidebar-drag-label-reveal 200ms step-end;
-}
-
-@keyframes sidebar-drag-label-reveal {
-  from {
-    visibility: hidden;
-  }
-  to {
-    visibility: visible;
   }
 }
 

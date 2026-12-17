@@ -19,14 +19,18 @@ function CollapsibleTrigger({ className, ...props }: CollapsiblePrimitive.Trigge
 function CollapsiblePanel({
   className,
   animate = true,
+  motion = "default",
   ...props
-}: CollapsiblePrimitive.Panel.Props & { animate?: boolean }) {
+}: CollapsiblePrimitive.Panel.Props & { animate?: boolean; motion?: "default" | "drawer" }) {
   return (
     <CollapsiblePrimitive.Panel
       className={cn(
         "overflow-hidden",
         animate &&
           "h-(--collapsible-panel-height) transition-[height] duration-200 motion-reduce:transition-none data-ending-style:h-0 data-starting-style:h-0 data-open:data-ending-style:[height:var(--collapsible-panel-height)]",
+        animate &&
+          motion === "drawer" &&
+          "transition-[height,opacity] duration-240 ease-working data-ending-style:opacity-0 data-starting-style:opacity-0",
         className,
       )}
       data-slot="collapsible-panel"

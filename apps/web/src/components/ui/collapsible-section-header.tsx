@@ -18,7 +18,7 @@ export function CollapsibleSectionHeader({
 }: Omit<ComponentProps<"button">, "className" | "style" | "aria-expanded"> & {
   expanded: boolean;
   tone?: keyof typeof tones;
-  variant?: "default" | "panel";
+  variant?: "default" | "panel" | "shelf";
   accessory?: ReactNode;
 }) {
   return (
@@ -29,10 +29,12 @@ export function CollapsibleSectionHeader({
       className={cn(
         "flex h-8 w-full cursor-pointer items-center gap-2 rounded-md text-left text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70",
         variant === "panel" ? "ps-2 pe-2.5" : "px-2",
+        variant === "shelf" &&
+          "h-6 gap-1.5 px-2.5 text-2xs font-semibold tracking-thread-heading hover:text-(--sidebar-read)",
         tones[tone].label,
       )}
     >
-      <span className="min-w-0 truncate">{children}</span>
+      <span className={cn("min-w-0 truncate", variant === "shelf" && "-order-2")}>{children}</span>
       <span
         aria-hidden
         // A header with a trailing count drops its rule so it doesn't read as a leader.
@@ -41,7 +43,11 @@ export function CollapsibleSectionHeader({
       {accessory}
       <ChevronDownIcon
         aria-hidden
-        className={cn("size-3 shrink-0 transition-transform", !expanded && "-rotate-90")}
+        className={cn(
+          "size-3 shrink-0 transition-transform",
+          variant === "shelf" && "-order-1",
+          !expanded && "-rotate-90",
+        )}
       />
     </button>
   );

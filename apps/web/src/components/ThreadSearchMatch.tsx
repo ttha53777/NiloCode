@@ -9,7 +9,7 @@ import {
 import { textDirection } from "~/textDirection";
 
 /** `text` with each range in semibold foreground. */
-function HighlightedSearchText(props: { text: string; ranges: ReadonlyArray<SearchRange> }) {
+export function HighlightedSearchText(props: { text: string; ranges: ReadonlyArray<SearchRange> }) {
   return (
     <bdi dir={textDirection(props.text)}>
       {splitSearchText(props.text, props.ranges).map((part) =>
