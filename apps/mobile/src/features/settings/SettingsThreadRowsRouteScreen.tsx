@@ -33,6 +33,7 @@ import {
 import { EnvironmentId, ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useGT, useMessages } from "gt-react-native";
+import { formatRunDuration } from "@t3tools/client-runtime/state/models";
 import { useState, type ReactNode } from "react";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -121,6 +122,7 @@ function useSampleChipContent(): ThreadRowItemContent {
       nameLabel: null,
     },
     subagents: 2,
+    lastRunLabel: formatRunDuration(372_000, m),
     timeLabel: relativeTime(new Date(SAMPLE_NOW - 3 * HOUR).toISOString(), SAMPLE_NOW, m),
     metrics,
     tone: {

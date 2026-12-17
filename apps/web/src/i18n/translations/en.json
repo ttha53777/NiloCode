@@ -2629,6 +2629,7 @@
   "aa9d6b9fc5e5238a": "Linked issues",
   "f6ee86dff72ea9ff": "Provider",
   "bbb06b41a032f146": "Running subagents",
+  "6bb7ad18f03c4023": "Last run time",
   "62d0b7045746d0a3": "Time and status",
   "064952735a6b1186": "Spacer",
   "671bbeb40c37e051": "Add dynamic workflows to mobile",
@@ -21352,6 +21353,20 @@
   "f8fec76a8dea38d4": "Unsent draft",
   "b0b811c800c8af57": "Unpin thread",
   "a94f4f487f873c7c": "Draft",
+  "d509b79d7de7e7d8": [
+    "Stopped after ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "c16c3254e1a97540": [
+    "Last run took ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "4851fe12e61ec84b": "Dismiss Woke notification",
   "4fca00950ff1db87": "Regenerating title",
   "467c8192b9726ba6": "Un-settle thread",

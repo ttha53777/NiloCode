@@ -3313,6 +3313,7 @@
   "aa9d6b9fc5e5238a": "Powiązane zgłoszenia",
   "f6ee86dff72ea9ff": "Dostawca",
   "bbb06b41a032f146": "Działające podagenty",
+  "6bb7ad18f03c4023": "Czas ostatniego uruchomienia",
   "62d0b7045746d0a3": "Czas i status",
   "064952735a6b1186": "Odstęp",
   "671bbeb40c37e051": "Dodaj dynamiczne przepływy pracy do aplikacji mobilnej",
@@ -23229,6 +23230,20 @@
   "f8fec76a8dea38d4": "Niewysłany szkic",
   "b0b811c800c8af57": "Odepnij wątek",
   "a94f4f487f873c7c": "Szkic",
+  "d509b79d7de7e7d8": [
+    "Zatrzymano po ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "c16c3254e1a97540": [
+    "Ostatnie uruchomienie trwało ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "4851fe12e61ec84b": "Ukryj powiadomienie o obudzeniu",
   "4fca00950ff1db87": "Ponowne generowanie tytułu",
   "467c8192b9726ba6": "Cofnij dokończenie wątku",

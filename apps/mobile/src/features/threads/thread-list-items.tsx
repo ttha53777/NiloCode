@@ -28,7 +28,9 @@ import type {
 } from "@t3tools/client-runtime/state/shell";
 import type { EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
 import {
+  formatRunDuration,
   formatWorkingDurationLabel,
+  resolveLastRunDuration,
   resolveThreadWorkingStartedAt,
   workingDurationShownMs,
 } from "@t3tools/client-runtime/state/models";
@@ -2185,6 +2187,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
         }
       : null,
     subagents: thread.runningSubagentCount ?? 0,
+    lastRunLabel: lastRunLabel(thread, m),
     timeLabel,
     metrics,
     tone: {
@@ -2746,6 +2749,8 @@ export interface ThreadRowItemContent {
   } | null;
   /** Subagents the thread is running. */
   readonly subagents: number;
+  /** How long the last finished run took. */
+  readonly lastRunLabel?: string | null;
   readonly timeLabel: string;
   readonly metrics: ThreadRowMetrics;
   readonly tone: {
@@ -2783,6 +2788,11 @@ function ThreadWorktreeSymbol(props: {
       </View>
     </View>
   );
+}
+
+function lastRunLabel(thread: Parameters<typeof resolveLastRunDuration>[0], m: M) {
+  const lastRun = resolveLastRunDuration(thread);
+  return lastRun ? formatRunDuration(lastRun.ms, m) : null;
 }
 
 /** Null when the thread has nothing to show for the item. */
@@ -2860,6 +2870,13 @@ export function threadRowItemNode(
               {content.branch}
             </Text>
           )}
+        </View>
+      ) : null;
+    case "lastRun":
+      return content.lastRunLabel ? (
+        <View className="flex-row items-center gap-1">
+          <SymbolView name="clock" size={12} tintColorClassName={tone.icon} />
+          <Text className={cn("text-xs", tone.text)}>{content.lastRunLabel}</Text>
         </View>
       ) : null;
     case "issues": {

@@ -2665,6 +2665,7 @@
   "aa9d6b9fc5e5238a": "Issues vinculadas",
   "f6ee86dff72ea9ff": "Proveedor",
   "bbb06b41a032f146": "Subagentes en ejecución",
+  "6bb7ad18f03c4023": "Duración de la última ejecución",
   "62d0b7045746d0a3": "Hora y estado",
   "064952735a6b1186": "Espaciador",
   "671bbeb40c37e051": "Añadir flujos de trabajo dinámicos a la app móvil",
@@ -21612,6 +21613,20 @@
   "f8fec76a8dea38d4": "Borrador sin enviar",
   "b0b811c800c8af57": "Desfijar hilo",
   "a94f4f487f873c7c": "Borrador",
+  "d509b79d7de7e7d8": [
+    "Detenido tras ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "c16c3254e1a97540": [
+    "La última ejecución tardó ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "4851fe12e61ec84b": "Descartar notificación de reactivación",
   "4fca00950ff1db87": "Regenerando título",
   "467c8192b9726ba6": "Quitar hilo de resueltos",
