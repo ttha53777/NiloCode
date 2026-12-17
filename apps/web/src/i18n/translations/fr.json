@@ -21636,6 +21636,13 @@
   "4845d80ee1fe19a3": "Jusqu’à résolution",
   "8ecce321b138f497": "Pendant 1 heure",
   "ade891d044b9530c": "Jusqu’à demain",
+  "0fd913ac1558975b": [
+    "Exécution la plus longue : ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "7737f15cc36390b8": ", a besoin de vous",
   "47b0ec14afc8d78e": ", en échec",
   "d65c42826207b5ea": ", terminé",
@@ -21731,6 +21738,13 @@
   "8e800a9dfe7f9487": "Clore",
   "dd46b84dfd8849bd": "Rouvrir",
   "5c3e33c17a1c7cf2": "Réveiller",
+  "89e75ece8dacd068": [
+    "En cours depuis ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f8fec76a8dea38d4": "Brouillon non envoyé",
   "b0b811c800c8af57": "Désépingler le fil",
   "a94f4f487f873c7c": "Brouillon",

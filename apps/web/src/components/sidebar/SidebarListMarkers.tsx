@@ -11,7 +11,14 @@ import {
   type SidebarListMarker,
 } from "../Sidebar.logic";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
-import { SIDEBAR_SORTABLE_DRAG_DISABLED, type SidebarProviderEntry } from "./SidebarThreadRow";
+import type { EnvironmentId } from "@t3tools/contracts";
+import { T, Var } from "gt-react";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import {
+  RunClock,
+  SIDEBAR_SORTABLE_DRAG_DISABLED,
+  type SidebarProviderEntry,
+} from "./SidebarThreadRow";
 
 function SortableSidebarMarker(props: {
   marker: SidebarListMarker;
@@ -142,6 +149,8 @@ export function SidebarWorkingDock(props: {
   expanded: boolean;
   onToggle: () => void;
   agents: ReadonlyArray<SidebarProviderEntry>;
+  /** The run that has gone longest, shown as its clock in the header. */
+  longestRun: { environmentId: EnvironmentId; startedAt: string; title: string } | null;
   dragging: boolean;
   children: ReactNode;
 }) {
@@ -192,9 +201,38 @@ export function SidebarWorkingDock(props: {
             >
               {pill && <WorkingDockAgents agents={props.agents} />}
               <span className="min-w-0 truncate">{props.label}</span>
+              {props.longestRun && (
+                <SharedTooltipTrigger
+                  render={
+                    <span
+                      // The live clock stays out of the toggle's accessible name.
+                      aria-hidden
+                      className={cn(
+                        "ms-auto inline-flex shrink-0 items-center gap-1.25 tabular-nums",
+                        pill
+                          ? "text-xs font-semibold text-sidebar-foreground/75"
+                          : "order-last font-medium text-sidebar-muted-foreground",
+                      )}
+                    />
+                  }
+                  side="top"
+                  label={
+                    <T>
+                      Longest run: <Var>{props.longestRun.title}</Var>
+                    </T>
+                  }
+                >
+                  <RunClock
+                    environmentId={props.longestRun.environmentId}
+                    startedAt={props.longestRun.startedAt}
+                    sweepClassName="size-2.5 text-info"
+                  />
+                </SharedTooltipTrigger>
+              )}
               <span
                 className={cn(
-                  "ms-auto shrink-0 tabular-nums",
+                  "shrink-0 tabular-nums",
+                  props.longestRun ? (pill ? "ms-1" : "ms-2") : "ms-auto",
                   pill
                     ? "rounded-full bg-info/14 px-1.75 py-px text-2xs leading-3.75 font-semibold text-info-foreground"
                     : "order-last font-medium",

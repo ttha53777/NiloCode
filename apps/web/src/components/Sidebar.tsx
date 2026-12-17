@@ -231,6 +231,7 @@ import {
   sidebarThreadKeyAtY,
   useSnoozeWakeClock,
   threadShortcutContext,
+  resolveWorkingStartedAt,
   useThreadJumpHintsVisible,
   type SidebarListItem,
   type SidebarSection,
@@ -2603,6 +2604,19 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     }
     return [...agents.values()];
   })();
+  const workingDockLongestRun = (() => {
+    let longest: { thread: SidebarThreadSummary; startedAt: string } | null = null;
+    for (const thread of workingThreads) {
+      const startedAt = resolveWorkingStartedAt(thread);
+      if (
+        startedAt !== null &&
+        (longest === null || Date.parse(startedAt) < Date.parse(longest.startedAt))
+      ) {
+        longest = { thread, startedAt };
+      }
+    }
+    return longest;
+  })();
   // Only order, section, or draft changes need layout reads and motion.
   const listMotionLayoutKey = [
     sidebarListItemsKey,
@@ -4377,6 +4391,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               expanded={workingShelfExpanded}
                               onToggle={toggleWorkingShelf}
                               agents={workingDockAgents}
+                              longestRun={
+                                workingDockLongestRun && {
+                                  environmentId: workingDockLongestRun.thread.environmentId,
+                                  startedAt: workingDockLongestRun.startedAt,
+                                  title: workingDockLongestRun.thread.title,
+                                }
+                              }
                               dragging={from !== null}
                             >
                               {workingThreads.map((thread) =>

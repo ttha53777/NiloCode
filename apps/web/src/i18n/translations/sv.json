@@ -21415,6 +21415,13 @@
   "4845d80ee1fe19a3": "Tills det släpper",
   "8ecce321b138f497": "I 1 timme",
   "ade891d044b9530c": "Till i morgon",
+  "0fd913ac1558975b": [
+    "Längsta körning: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "7737f15cc36390b8": ", behöver dig",
   "47b0ec14afc8d78e": ", misslyckades",
   "d65c42826207b5ea": ", klar",
@@ -21510,6 +21517,13 @@
   "8e800a9dfe7f9487": "Markera som klar",
   "dd46b84dfd8849bd": "Markera som ej klar",
   "5c3e33c17a1c7cf2": "Väck",
+  "89e75ece8dacd068": [
+    "Arbetar sedan ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f8fec76a8dea38d4": "Ej skickat utkast",
   "b0b811c800c8af57": "Lossa tråd",
   "a94f4f487f873c7c": "Utkast",

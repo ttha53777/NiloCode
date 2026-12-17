@@ -21600,6 +21600,13 @@
   "4845d80ee1fe19a3": "Bis es behoben ist",
   "8ecce321b138f497": "Für 1 Stunde",
   "ade891d044b9530c": "Bis morgen",
+  "0fd913ac1558975b": [
+    "Längster Lauf: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "7737f15cc36390b8": ", braucht dich",
   "47b0ec14afc8d78e": ", fehlgeschlagen",
   "d65c42826207b5ea": ", fertig",
@@ -21695,6 +21702,13 @@
   "8e800a9dfe7f9487": "Erledigen",
   "dd46b84dfd8849bd": "Erledigt aufheben",
   "5c3e33c17a1c7cf2": "Aufwecken",
+  "89e75ece8dacd068": [
+    "Arbeitet seit ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f8fec76a8dea38d4": "Nicht gesendeter Entwurf",
   "b0b811c800c8af57": "Thread loslösen",
   "a94f4f487f873c7c": "Entwurf",

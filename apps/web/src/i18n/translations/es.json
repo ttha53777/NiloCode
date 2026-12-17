@@ -21515,6 +21515,13 @@
   "4845d80ee1fe19a3": "Hasta que se resuelva",
   "8ecce321b138f497": "Durante 1 hora",
   "ade891d044b9530c": "Hasta mañana",
+  "0fd913ac1558975b": [
+    "Ejecución más larga: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "7737f15cc36390b8": ", te necesita",
   "47b0ec14afc8d78e": ", con errores",
   "d65c42826207b5ea": ", terminado",
@@ -21610,6 +21617,13 @@
   "8e800a9dfe7f9487": "Resolver",
   "dd46b84dfd8849bd": "Quitar de resueltos",
   "5c3e33c17a1c7cf2": "Reactivar",
+  "89e75ece8dacd068": [
+    "Trabajando desde las ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f8fec76a8dea38d4": "Borrador sin enviar",
   "b0b811c800c8af57": "Desfijar hilo",
   "a94f4f487f873c7c": "Borrador",

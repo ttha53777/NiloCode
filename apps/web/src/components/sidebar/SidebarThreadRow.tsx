@@ -28,6 +28,7 @@ import {
 } from "@t3tools/client-runtime/state/thread-sort";
 import { type EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
 import {
+  formatRunClock,
   formatRunDuration,
   formatWorkingDurationLabel,
   resolveLastRunDuration,
@@ -96,7 +97,12 @@ import {
   useEnvironmentScope,
   useEnvironmentScopeDenied,
 } from "../../state/session";
-import { formatRelativeTime, parseTimestampDate } from "../../timestampFormat";
+import {
+  formatRelativeTime,
+  formatShortTimestamp,
+  parseTimestampDate,
+} from "../../timestampFormat";
+import { useClientSettings } from "../../hooks/useSettings";
 import type { SidebarThreadSummary } from "../../types";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import { cn } from "~/lib/utils";
@@ -246,6 +252,56 @@ function WorkingDurationLabel(props: { environmentId: EnvironmentId; startedMs: 
   const shownMs = useSyncExternalStore(secondTick.subscribe, readShownMs, readShownMs);
   const messages = useMessages();
   return <span className="tabular-nums">{formatWorkingDurationLabel(shownMs, messages)}</span>;
+}
+
+// The ring fills once a minute in one-second steps: no CSS animation, so nothing repaints between ticks.
+function RunSweep(props: { seconds: number; className?: string | undefined }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      className={cn("size-2.75 shrink-0 -rotate-90", props.className)}
+    >
+      <circle cx="8" cy="8" r="6" strokeWidth="2.6" className="opacity-22" />
+      <circle
+        cx="8"
+        cy="8"
+        r="6"
+        strokeWidth="2.6"
+        pathLength={60}
+        strokeDasharray="60 60"
+        strokeLinecap="round"
+        strokeDashoffset={60 - (props.seconds % 60)}
+      />
+    </svg>
+  );
+}
+
+/** A live run's ring and stopwatch, ticking on the shared second clock. */
+export function RunClock(props: {
+  environmentId: EnvironmentId;
+  startedAt: string;
+  sweepClassName?: string | undefined;
+}) {
+  const startedMs = Date.parse(props.startedAt);
+  const readSeconds = () =>
+    Math.max(
+      0,
+      Math.floor((toServerClock(props.environmentId, secondTick.getSnapshot()) - startedMs) / 1000),
+    );
+  const seconds = useSyncExternalStore(secondTick.subscribe, readSeconds, readSeconds);
+  const messages = useMessages();
+  if (!Number.isFinite(startedMs)) return null;
+  return (
+    <>
+      <RunSweep seconds={seconds} className={props.sweepClassName} />
+      <span className="min-w-[3.2ch] text-end tabular-nums">
+        {formatRunClock(seconds * 1000, messages)}
+      </span>
+    </>
+  );
 }
 
 function terminalProcessLabel(count: number, resolve: MessageResolver): string {
@@ -859,7 +915,7 @@ export function ThreadTopStatusLabel(props: {
   pill?: boolean;
   topStatus: NonNullable<ReturnType<typeof resolveSidebarThreadStatus>["topStatus"]>;
   status: ThreadListStatus;
-  thread: Pick<SidebarThreadSummary, "environmentId" | "latestRun" | "runtime">;
+  thread: Pick<SidebarThreadSummary, "environmentId" | "latestRun" | "runtime" | "goal">;
 }) {
   const { topStatus, status, thread } = props;
   const durationStart =
@@ -868,6 +924,21 @@ export function ThreadTopStatusLabel(props: {
       : status === "waiting"
         ? (thread.latestRun?.completedAt ?? null)
         : null;
+  // As a pill, a plain Working run reads as its run clock. Setting up and Goal keep their words.
+  if (
+    props.pill &&
+    status === "working" &&
+    thread.goal?.status !== "active" &&
+    durationStart !== null
+  ) {
+    return (
+      <WorkingRunPill
+        environmentId={thread.environmentId}
+        startedAt={durationStart}
+        label={topStatus.label}
+      />
+    );
+  }
   return (
     <span
       className={cn(
@@ -901,6 +972,27 @@ export function ThreadTopStatusLabel(props: {
         </span>
       ) : null}
     </span>
+  );
+}
+
+function WorkingRunPill(props: { environmentId: EnvironmentId; startedAt: string; label: string }) {
+  const timestampFormat = useClientSettings((settings) => settings.timestampFormat);
+  const since = formatShortTimestamp(props.startedAt, timestampFormat);
+  return (
+    <SharedTooltipTrigger
+      render={
+        <span className="inline-flex max-w-full items-center gap-1.25 rounded-full bg-info/14 py-px ps-1.25 pe-1.75 text-2xs leading-3.75 font-semibold whitespace-nowrap text-info-foreground" />
+      }
+      side="top"
+      label={
+        <T>
+          Working since <Var>{since}</Var>
+        </T>
+      }
+    >
+      <span className="sr-only">{props.label}</span>
+      <RunClock environmentId={props.environmentId} startedAt={props.startedAt} />
+    </SharedTooltipTrigger>
   );
 }
 

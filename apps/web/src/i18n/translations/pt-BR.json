@@ -21544,6 +21544,13 @@
   "4845d80ee1fe19a3": "Até resolver",
   "8ecce321b138f497": "Por 1 hora",
   "ade891d044b9530c": "Até amanhã",
+  "0fd913ac1558975b": [
+    "Execução mais longa: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "7737f15cc36390b8": ", precisa de você",
   "47b0ec14afc8d78e": ", falhou",
   "d65c42826207b5ea": ", pronto",
@@ -21639,6 +21646,13 @@
   "8e800a9dfe7f9487": "Concluir",
   "dd46b84dfd8849bd": "Reabrir",
   "5c3e33c17a1c7cf2": "Despertar",
+  "89e75ece8dacd068": [
+    "Trabalhando desde ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "f8fec76a8dea38d4": "Rascunho não enviado",
   "b0b811c800c8af57": "Desafixar thread",
   "a94f4f487f873c7c": "Rascunho",
