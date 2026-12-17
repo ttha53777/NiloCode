@@ -1,4 +1,4 @@
-# T3 Code fork · Agent guide
+# NiloCode fork · Agent guide
 
 Read [AGENTS.md](AGENTS.md) for the project rules. Use this guide to choose where to work, then
 open the linked source and the relevant [internal design notes](AGENTS.md#internal-docs-by-area).
