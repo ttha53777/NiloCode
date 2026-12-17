@@ -193,6 +193,7 @@
   "f5d52ecc6e4e824d": ["Entre no ", ["product"], " para ver os agentes"],
   "48e19f09d546191b": ["Não foi possível acessar o ", ["product"]],
   "46031a631d8ffd36": "Carregando agentes…",
+  "44b808d861e4de37": "Peça a um agente no NiloCode para criar um widget",
   "715f10c75e69c6df": "Conta",
   "018f9e5edf0f7b0a": ["Abra o ", ["app"], " para atualizar"],
   "b41df0905d0e909e": "Nenhum limite de sessão informado",
@@ -453,6 +454,7 @@
   "803b8be95bc84f86": ["Salvo em ", ["folder"]],
   "adf5b34fa8c2558e": "Não foi possível salvar o vídeo",
   "5d9ec13a4496fad2": "Não foi possível salvar a imagem",
+  "fc183020f758c4fc": "Permita que o NiloCode adicione fotos nos Ajustes.",
   "02a856cd05be1a3a": "Compartilhar",
   "a2abf7c762846f68": "Imagem",
   "0b303b3ba7026e1f": "Arquivos",
@@ -818,6 +820,7 @@
   "a8fc51f0b2663813": "Thread adiada",
   "01d4c303ea0528cd": "Thread desafixada",
   "c9d86f68f5e2e61f": "Desfazer",
+  "2afeddf698aa85d4": "Demorou demais, então o NiloCode não fez isso. Tente de novo.",
   "dd633616606eb095": "Pesquisar rótulos",
   "fc859072a76ba3d6": "Pesquisar pessoas",
   "07c70cd83e3aa30c": "Não foi possível carregar os rótulos",
@@ -2434,6 +2437,7 @@
   "8a8ff278f0e01f14": "Atualizar ambientes na nuvem",
   "27c4ea0622dd8d08": "Nenhum ambiente conectado ainda.",
   "20fb17df3ae85930": "Toque em + para adicionar um.",
+  "92b542ab3ac12217": "Peça um widget a um agente, como “um widget com meus PRs abertos”. Depois, adicione o widget do NiloCode à sua Tela de Início e selecione-o.",
   "30744965b7824336": "Desativado",
   "a0027242afc82925": "Os agentes não enviam feedback para a equipe do T3.",
   "67b629d0f2dcabdb": "Quando eu pedir",
@@ -3661,7 +3665,6 @@
   "08ace06c89b1257e": "Concluir login",
   "702686f194689cec": "Não perguntar novamente",
   "688280f8a1e75025": "Desativar",
-  "ef79557204259e31": ["Desativar ", ["server"], " para os agentes no NiloCode"],
   "2f534072153fe558": "Desativado",
   "a10f79215faceff5": [["preview"], ", desativado"],
   "9fe86c1eda93d28b": ["Imagem indisponível. ", ["detail"]],
@@ -7219,8 +7222,6 @@
   "c987a6d0235cc6c4": "Este dispositivo não consegue acessar o T3 Connect",
   "8f820ec6dbabefd2": ["Este dispositivo não consegue acessar o túnel de ", ["host"]],
   "5ec39810fe974f5c": ["O T3 Connect não conseguiu acessar o túnel de ", ["host"]],
-  "64ceff4cbbc870c4": ["O NiloCode em ", ["host"], " não aceitou este dispositivo"],
-  "88d077627a7ad652": ["O NiloCode em ", ["host"], " não respondeu"],
   "bb54c41bcdcd711b": [
     "Em ",
     ["host"],
@@ -7894,7 +7895,6 @@
   "bebcd316dae945d9": "Isto remove apenas as entradas do projeto, não os arquivos no disco.",
   "35dbd4fa0d95b57e": "As outras entradas deste projeto agrupado não são afetadas.",
   "0e54bead1984a4c7": "Esta ação não pode ser desfeita.",
-  "f2c3df0e017e058b": "Esta sessão do ambiente não é mais válida (invalid_credential). Atualize a página ou feche e reabra o NiloCode.",
   "f35ed412353e4761": "O ambiente não respondeu à solicitação do PR.",
   "fbd8f6c6e68baa18": "O ambiente foi removido.",
   "d08ccb18ce9f350f": "A conexão HTTP do ambiente não está pronta.",
@@ -8071,7 +8071,13 @@
   "82aeb2358dc16045": ["Aguardando ", ["groups"]],
   "1bd9dfcadea4c554": ["Executando ", ["groups"]],
   "5caab9cd43475707": ["Aguardando você · ", ["kind"]],
-  "ece450a743ee54dc": ["Aguardando você · ", { "i": 1, "v": "v" }],
+  "ece450a743ee54dc": [
+    "Aguardando você · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3e1325a7c4923f84": "Precisa de você",
   "94d9357656f20c22": ["Aguardando você · ", ["tasks"]],
   "d0a56145cb89b208": "Aguardando um subagente",
@@ -12548,6 +12554,7 @@
     }
   ],
   "22061afc7cad5f74": "Endereço da página que o navegador abriu",
+  "ef79557204259e31": ["Desativar ", ["server"], " para os agentes no NiloCode"],
   "8aecbd38f1facf71": "Aprove o acesso no navegador. Depois ele abre uma página que pode não carregar: copie o endereço dessa página e cole aqui.",
   "4740c38b2edd194d": "Somente leitura. Estes subagentes não aceitam mensagens.",
   "5a0125dd9241cdec": "Carregando…",
@@ -13618,7 +13625,14 @@
   "9f93cd2411723c4a": "Toque e segure uma thread. Escolha “Mais” → “Adicionar ao grupo” ou, se já estiver em um grupo, “Mais” → “Grupo”. Forks e threads iniciadas pelo agente entram automaticamente. Os subagentes ficam separados.",
   "3842b7c563d94e76": "Toque e segure uma thread. Em “Mais” e depois “Organizar”, se aparecer, escolha “Adicionar ao grupo” ou “Mover para o grupo”. Forks e threads iniciadas pelo agente entram automaticamente. Os subagentes ficam separados.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " thread"], "other": [["shown"], " threads"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " thread"],
+        "other": [["shown"], " threads"]
+      }
+    ]
   ],
   "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
   "3e9a8eef15d24479": "Mostra as threads do grupo.",
@@ -13649,6 +13663,8 @@
   "96b19540d3b0d48b": "O T3 Connect rejeitou a prova de login deste dispositivo",
   "98291a6440f6ea3c": ["O NiloCode em ", ["host"], " rejeitou a prova de login deste dispositivo"],
   "99764ff16fb386f2": ["Este dispositivo não tem permissão para acessar ", ["host"]],
+  "64ceff4cbbc870c4": ["O NiloCode em ", ["host"], " não aceitou este dispositivo"],
+  "88d077627a7ad652": ["O NiloCode em ", ["host"], " não respondeu"],
   "f121312ffb55e385": [
     "A sessão deste dispositivo em ",
     ["host"],
@@ -13710,6 +13726,7 @@
   "3db2fe8775c0c11c": "A sessão do ambiente foi revogada.",
   "dfed99393c514126": "Esta sessão do ambiente expirou. Atualize a página ou pareie este dispositivo novamente.",
   "e86e515f1ecc08b7": "Esta sessão do ambiente foi revogada. Pareie este dispositivo novamente para restaurar o acesso.",
+  "f2c3df0e017e058b": "Esta sessão do ambiente não é mais válida (invalid_credential). Atualize a página ou feche e reabra o NiloCode.",
   "efe351f7ec99eea8": "Não foi possível ler esta resposta.",
   "15dd6ee655517763": "Não foi possível retomar a leitura.",
   "a64fc1719e73c34e": "Ler a partir daqui",
@@ -14017,12 +14034,10 @@
   "3191668c53a48a74": "Parar de gravar vídeo",
   "b3e9819921187846": "Não foi possível abrir a câmera.",
   "ee904ce2d9eb12e8": "Não foi possível carregar esta imagem.",
-  "fc183020f758c4fc": "Permita que o NiloCode adicione fotos nos Ajustes.",
   "9cbfb8fc9be6b579": ["Monitorando os pull requests ", ["references"]],
   "8aa9ad39cfb09049": "O relay está limitando as atualizações de atividade do agente deste ambiente.",
   "a00650204a67f954": "Só é possível parear diretamente um endereço encontrado pelo T3 Connect.",
   "3706b4712aa54731": "Conecte-se a este ambiente antes de parear diretamente.",
-  "94d88f851d2015ce": "Atualize o NiloCode neste ambiente para parear diretamente.",
   "2f27f3ecb9bf8c15": ["O ambiente não conseguiu emitir um código de pareamento: ", ["cause"]],
   "fdf05ae83a79abfe": "Este ambiente não está mais salvo.",
   "515cd49a93147b17": "Este dispositivo não conseguiu assinar a solicitação de pareamento.",
@@ -14030,6 +14045,7 @@
   "ef47854ab3206640": "Pareando…",
   "38d7dab5d4d934bd": "Parear diretamente",
   "4d46008614db6682": "Conecte-se a este ambiente pelo T3 Connect antes de parear diretamente.",
+  "94d88f851d2015ce": "Atualize o NiloCode neste ambiente para parear diretamente.",
   "392aee0f679754d8": "Você saiu do T3 Connect durante o pareamento.",
   "7277ba8fdbec9bf4": "pareado diretamente",
   "e5b172ccc7d67441": "Pareado diretamente",
@@ -14282,11 +14298,9 @@
       }
     ]
   ],
-  "44b808d861e4de37": "Peça a um agente no NiloCode para criar um widget",
   "16c8e9fab922a117": "Este widget foi excluído",
   "78ec8705c8d14b46": "Atualizado {time}",
   "90edb9eecfedfd91": "Widgets da Tela de Início",
-  "92b542ab3ac12217": "Peça um widget a um agente, como “um widget com meus PRs abertos”. Depois, adicione o widget do NiloCode à sua Tela de Início e selecione-o.",
   "c543325e531ea56f": "A conexão caiu antes de os widgets carregarem.",
   "4d7489f5c0d58939": "O servidor deste ambiente ainda não oferece suporte a widgets da Tela de Início.",
   "1a6d5148c6afc7b2": "Carregando widgets…",
@@ -14358,6 +14372,7 @@
   "25bccb6a4e3571f5": "Essa conversa não carregou. Verifique se o ambiente dela está conectado.",
   "159da61a487ae4d0": ["Enviado para ", ["title"], "."],
   "200b4b8a0e780bff": "Esse projeto não carregou. Verifique se o ambiente dele está conectado.",
+  "18acbcd1a072ccf1": "O NiloCode não conseguiu ler as branches do projeto. Tente de novo.",
   "bde35a67a94a3e42": [
     "Chat salvo em ",
     ["project"],
@@ -14366,25 +14381,23 @@
   "6310de4b0aa9e385": ["Chat iniciado em ", ["project"], "."],
   "af14d98ea14638ce": [["title"], " iniciado."],
   "c7c2c33c1da78bba": "O NiloCode não conseguiu fazer isso.",
-  "2afeddf698aa85d4": "Demorou demais, então o NiloCode não fez isso. Tente de novo.",
-  "18acbcd1a072ccf1": "O NiloCode não conseguiu ler as branches do projeto. Tente de novo.",
   "f4b11cba3f95acdb": "Widget da Tela de Início",
   "3de27c47288a73e8": "Carregando widget…",
   "79660b93d914e497": "Este widget foi excluído.",
   "c9dfe145a351c5d0": "Widget da Tela de Início",
   "2c8c9a369371dbc7": "Widgets da Tela de Início não são compatíveis com este app.",
   "6759f4c70136add9": "Adicionar à Tela de Início",
+  "dd1c1612031f6d20": [
+    "Toque e segure um espaço vazio da tela inicial, toque em Widgets e adicione o Custom Widget do NiloCode. Depois, escolha “",
+    ["title"],
+    "”."
+  ],
   "19c3162b55568acf": [
     "Toque e segure um espaço vazio da Tela de Início, toque em Editar e depois em Adicionar Widget. Busque NiloCode e adicione Custom Widget. Depois, toque e segure o widget, toque em Editar Widget e escolha “",
     ["title"],
     "”."
   ],
   "4db0f99622091c2c": "Não foi possível carregar este widget. Verifique se o ambiente dele está conectado.",
-  "dd1c1612031f6d20": [
-    "Toque e segure um espaço vazio da tela inicial, toque em Widgets e adicione o Custom Widget do NiloCode. Depois, escolha “",
-    ["title"],
-    "”."
-  ],
   "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
   "184a922d82984a2b": "Essas instruções da habilidade deixariam a mensagem longa demais para enviar. Encurte o rascunho ou escolha uma habilidade mais curta."
 }

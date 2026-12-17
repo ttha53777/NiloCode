@@ -33,11 +33,10 @@
   "542df728e6d87def": "Consultez la page des versions pour trouver une mise à jour.",
   "c53bda742e62e95f": "Ouvrir les versions",
   "87cd8428cef69353": "La politique gérée de votre organisation a empêché NiloCode de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
-  "6c3631ff0c0e467a": "Cette version de NiloCode ne prend pas en charge l’historique des migrations de la base de données. Utilisez la version qui a écrit en dernier dans la base ou installez une mise à jour compatible.",
-  "f9526236b72fa1b1": "NiloCode n’a pas pu démarrer",
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
+  "6c3631ff0c0e467a": "Cette version de NiloCode ne prend pas en charge l’historique des migrations de la base de données. Utilisez la version qui a écrit en dernier dans la base ou installez une mise à jour compatible.",
   "4b99117c06a10209": ["Version ", ["version"], ". Journaux : ", ["logDir"]],
   "21501547c750a9c7": [
     "Version ",
@@ -45,6 +44,7 @@
     ". NiloCode réessaie en arrière-plan. Journaux : ",
     ["logDir"]
   ],
+  "f9526236b72fa1b1": "NiloCode n’a pas pu démarrer",
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
   "505f1ecaf9d48f82": "NiloCode utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
@@ -147,7 +147,6 @@
   "5156f7ce521214cc": ["NiloCode ", ["version"], " est actuellement la version la plus récente."],
   "bc180ba81f137d59": "Mise à jour disponible",
   "490bb7691165ece9": "Une nouvelle version de NiloCode est disponible.",
-  "4caad092eb3df457": ["NiloCode ", ["version"], " est disponible."],
   "aaf5fdc398ea4ec3": ["Vous utilisez NiloCode ", ["version"], "."],
   "716c7a6c7bba40ad": "Télécharger",
   "e821adbeb7085e2f": "Plus tard",
@@ -238,6 +237,7 @@
   "a99041bf11de0677": "Configuration du bureau",
   "4188ef53a7b02ef1": "Images",
   "c38ec1ad5100c82e": "Mise à jour manuelle requise",
+  "4caad092eb3df457": ["NiloCode ", ["version"], " est disponible."],
   "50423d47fe8e463f": "Cette copie ne peut pas installer les mises à jour. Lancez directement l’AppImage ou installez le paquet .deb sous Ubuntu ou Debian.",
   "9836bb67559ddebc": "Voir les téléchargements"
 }

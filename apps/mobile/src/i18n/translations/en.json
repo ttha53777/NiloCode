@@ -189,6 +189,7 @@
   "f5d52ecc6e4e824d": ["Sign in to ", ["product"], " to see agents"],
   "48e19f09d546191b": ["Couldn't reach ", ["product"]],
   "46031a631d8ffd36": "Loading agents…",
+  "44b808d861e4de37": "Ask an agent in NiloCode to make a widget",
   "715f10c75e69c6df": "Account",
   "018f9e5edf0f7b0a": ["Open ", ["app"], " to refresh"],
   "b41df0905d0e909e": "No session limit reported",
@@ -449,6 +450,7 @@
   "803b8be95bc84f86": ["Saved to ", ["folder"]],
   "adf5b34fa8c2558e": "Could not save video",
   "5d9ec13a4496fad2": "Could not save image",
+  "fc183020f758c4fc": "Allow NiloCode to add photos in Settings.",
   "02a856cd05be1a3a": "Share",
   "a2abf7c762846f68": "Image",
   "0b303b3ba7026e1f": "Files",
@@ -809,6 +811,7 @@
   "a8fc51f0b2663813": "Snoozed thread",
   "01d4c303ea0528cd": "Unpinned thread",
   "c9d86f68f5e2e61f": "Undo",
+  "2afeddf698aa85d4": "That took too long, so NiloCode didn't do it. Try again.",
   "dd633616606eb095": "Search labels",
   "fc859072a76ba3d6": "Search people",
   "07c70cd83e3aa30c": "Couldn't load labels",
@@ -2400,6 +2403,7 @@
   "8a8ff278f0e01f14": "Refresh cloud environments",
   "27c4ea0622dd8d08": "No environments connected yet.",
   "20fb17df3ae85930": "Tap + to add one.",
+  "92b542ab3ac12217": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the NiloCode widget to your Home Screen and pick it.",
   "30744965b7824336": "Off",
   "a0027242afc82925": "Agents send no feedback to the T3 team.",
   "67b629d0f2dcabdb": "When I ask",
@@ -3602,7 +3606,6 @@
   "08ace06c89b1257e": "Finish sign-in",
   "702686f194689cec": "Don't ask again",
   "688280f8a1e75025": "Turn off",
-  "ef79557204259e31": ["Turn off ", ["server"], " for agents in NiloCode"],
   "2f534072153fe558": "Turned off",
   "a10f79215faceff5": [["preview"], ", turned off"],
   "9fe86c1eda93d28b": ["Image unavailable. ", ["detail"]],
@@ -7125,8 +7128,6 @@
   "c987a6d0235cc6c4": "This device can't reach T3 Connect",
   "8f820ec6dbabefd2": ["This device can't reach ", ["host"], "'s tunnel"],
   "5ec39810fe974f5c": ["T3 Connect could not reach ", ["host"], "'s tunnel"],
-  "64ceff4cbbc870c4": ["NiloCode on ", ["host"], " did not accept this device"],
-  "88d077627a7ad652": ["NiloCode on ", ["host"], " did not answer"],
   "bb54c41bcdcd711b": [
     "On ",
     ["host"],
@@ -7743,7 +7744,6 @@
   "bebcd316dae945d9": "This removes only the project entries, not the files on disk.",
   "35dbd4fa0d95b57e": "Other entries in this grouped project are unaffected.",
   "0e54bead1984a4c7": "This action cannot be undone.",
-  "f2c3df0e017e058b": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen NiloCode.",
   "f35ed412353e4761": "The environment did not respond to the PR request.",
   "fbd8f6c6e68baa18": "The environment was removed.",
   "d08ccb18ce9f350f": "The environment HTTP connection is not ready.",
@@ -7920,7 +7920,13 @@
   "82aeb2358dc16045": ["Waiting on ", ["groups"]],
   "1bd9dfcadea4c554": ["Running ", ["groups"]],
   "5caab9cd43475707": ["Waiting on you · ", ["kind"]],
-  "ece450a743ee54dc": ["Waiting on you · ", { "i": 1, "v": "v" }],
+  "ece450a743ee54dc": [
+    "Waiting on you · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3e1325a7c4923f84": "Needs you",
   "94d9357656f20c22": ["Waiting on you · ", ["tasks"]],
   "d0a56145cb89b208": "Waiting on a subagent",
@@ -12359,6 +12365,7 @@
     " app"
   ],
   "22061afc7cad5f74": "Address of the page your browser opened",
+  "ef79557204259e31": ["Turn off ", ["server"], " for agents in NiloCode"],
   "8aecbd38f1facf71": "Approve access in your browser. It then opens a page that may not load: copy that page's address and paste it here.",
   "4740c38b2edd194d": "Read only. These subagents cannot take messages.",
   "5a0125dd9241cdec": "Loading…",
@@ -13405,7 +13412,14 @@
   "9f93cd2411723c4a": "Long-press a thread. Choose More → Add to group, or More → Group if already grouped. Forks and agent-started threads join automatically. Subagents stay separate.",
   "3842b7c563d94e76": "Long-press a thread. Under More (then Organize if shown), choose Add to group or Move to group. Forks and agent-started threads join automatically. Subagents stay separate.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " thread"], "other": [["shown"], " threads"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " thread"],
+        "other": [["shown"], " threads"]
+      }
+    ]
   ],
   "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
   "3e9a8eef15d24479": "Shows the group's threads.",
@@ -13436,6 +13450,8 @@
   "96b19540d3b0d48b": "T3 Connect rejected this device's sign-in proof",
   "98291a6440f6ea3c": ["NiloCode on ", ["host"], " rejected this device's sign-in proof"],
   "99764ff16fb386f2": ["This device does not have permission to access ", ["host"]],
+  "64ceff4cbbc870c4": ["NiloCode on ", ["host"], " did not accept this device"],
+  "88d077627a7ad652": ["NiloCode on ", ["host"], " did not answer"],
   "f121312ffb55e385": [
     "This device's session on ",
     ["host"],
@@ -13497,6 +13513,7 @@
   "3db2fe8775c0c11c": "The environment session was revoked.",
   "dfed99393c514126": "This environment session has expired. Refresh the page or pair this device again.",
   "e86e515f1ecc08b7": "This environment session was revoked. Pair this device again to restore access.",
+  "f2c3df0e017e058b": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen NiloCode.",
   "efe351f7ec99eea8": "Could not read this response.",
   "15dd6ee655517763": "Could not resume speech.",
   "a64fc1719e73c34e": "Read from here",
@@ -13804,12 +13821,10 @@
   "3191668c53a48a74": "Stop recording video",
   "b3e9819921187846": "Could not open the camera.",
   "ee904ce2d9eb12e8": "This image could not be loaded.",
-  "fc183020f758c4fc": "Allow NiloCode to add photos in Settings.",
   "9cbfb8fc9be6b579": ["Watching pull requests ", ["references"]],
   "8aa9ad39cfb09049": "Relay is limiting agent activity updates from this environment.",
   "a00650204a67f954": "Only an address T3 Connect found can be paired directly.",
   "3706b4712aa54731": "Connect to this environment before pairing directly.",
-  "94d88f851d2015ce": "Update NiloCode on this environment to pair directly.",
   "2f27f3ecb9bf8c15": ["The environment could not issue a pairing code: ", ["cause"]],
   "fdf05ae83a79abfe": "This environment is no longer saved.",
   "515cd49a93147b17": "This device could not sign the pairing request.",
@@ -13817,6 +13832,7 @@
   "ef47854ab3206640": "Pairing…",
   "38d7dab5d4d934bd": "Pair directly",
   "4d46008614db6682": "Connect to this environment through T3 Connect before pairing directly.",
+  "94d88f851d2015ce": "Update NiloCode on this environment to pair directly.",
   "392aee0f679754d8": "You signed out of T3 Connect while pairing.",
   "7277ba8fdbec9bf4": "paired directly",
   "e5b172ccc7d67441": "Paired directly",
@@ -14065,11 +14081,9 @@
       }
     ]
   ],
-  "44b808d861e4de37": "Ask an agent in NiloCode to make a widget",
   "16c8e9fab922a117": "This widget was deleted",
   "78ec8705c8d14b46": "Updated {time}",
   "90edb9eecfedfd91": "Home Screen widgets",
-  "92b542ab3ac12217": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the NiloCode widget to your Home Screen and pick it.",
   "c543325e531ea56f": "The connection dropped before the widgets loaded.",
   "4d7489f5c0d58939": "This environment's server does not support Home Screen widgets yet.",
   "1a6d5148c6afc7b2": "Loading widgets…",
@@ -14141,6 +14155,7 @@
   "25bccb6a4e3571f5": "That thread didn't load. Check that its environment is connected.",
   "159da61a487ae4d0": ["Sent to ", ["title"], "."],
   "200b4b8a0e780bff": "That project didn't load. Check that its environment is connected.",
+  "18acbcd1a072ccf1": "NiloCode couldn't read the project's branches. Try again.",
   "bde35a67a94a3e42": [
     "Saved a chat in ",
     ["project"],
@@ -14149,25 +14164,23 @@
   "6310de4b0aa9e385": ["Started a chat in ", ["project"], "."],
   "af14d98ea14638ce": ["Started ", ["title"], "."],
   "c7c2c33c1da78bba": "NiloCode couldn't do that.",
-  "2afeddf698aa85d4": "That took too long, so NiloCode didn't do it. Try again.",
-  "18acbcd1a072ccf1": "NiloCode couldn't read the project's branches. Try again.",
   "f4b11cba3f95acdb": "Home Screen widget",
   "3de27c47288a73e8": "Loading widget…",
   "79660b93d914e497": "This widget was deleted.",
   "c9dfe145a351c5d0": "Home Screen widget",
   "2c8c9a369371dbc7": "Home Screen widgets aren't supported in this app.",
   "6759f4c70136add9": "Add to Home Screen",
+  "dd1c1612031f6d20": [
+    "Touch and hold an empty spot on your Home Screen, tap Widgets, and add Custom Widget from NiloCode. Then choose “",
+    ["title"],
+    "”."
+  ],
   "19c3162b55568acf": [
     "Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget. Search for NiloCode and add Custom Widget. Then touch and hold it, tap Edit Widget, and choose “",
     ["title"],
     "”."
   ],
   "4db0f99622091c2c": "This widget couldn't load. Check that its environment is connected.",
-  "dd1c1612031f6d20": [
-    "Touch and hold an empty spot on your Home Screen, tap Widgets, and add Custom Widget from NiloCode. Then choose “",
-    ["title"],
-    "”."
-  ],
   "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
   "184a922d82984a2b": "These skill instructions would make the message too long to send. Shorten the draft or choose a shorter skill."
 }

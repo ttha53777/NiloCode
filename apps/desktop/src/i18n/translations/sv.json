@@ -33,11 +33,10 @@
   "542df728e6d87def": "Sök efter uppdateringar på versionssidan.",
   "c53bda742e62e95f": "Öppna versioner",
   "87cd8428cef69353": "Din organisations hanterade policy hindrade NiloCode från att starta. Skicka informationen nedan till din IT-administratör.",
-  "6c3631ff0c0e467a": "Den här versionen av NiloCode stöder inte databasens migreringshistorik. Använd den version som senast skrev till databasen eller installera en kompatibel uppdatering.",
-  "f9526236b72fa1b1": "NiloCode kunde inte starta",
   "2a1bb6d6e945a5e9": "Kopiera detaljer",
   "36376190a4b2e0fa": "Avsluta",
   "8ac85f6f6b935f15": "Servern skrev ingen utdata.",
+  "6c3631ff0c0e467a": "Den här versionen av NiloCode stöder inte databasens migreringshistorik. Använd den version som senast skrev till databasen eller installera en kompatibel uppdatering.",
   "4b99117c06a10209": ["Version ", ["version"], ". Loggar: ", ["logDir"]],
   "21501547c750a9c7": [
     "Version ",
@@ -45,6 +44,7 @@
     ". NiloCode försöker igen i bakgrunden. Loggar: ",
     ["logDir"]
   ],
+  "f9526236b72fa1b1": "NiloCode kunde inte starta",
   "4f12f349194f1c68": "WSL-backend är fortfarande inte tillgänglig",
   "505f1ecaf9d48f82": "NiloCode använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
@@ -144,7 +144,6 @@
   "5156f7ce521214cc": ["NiloCode ", ["version"], " är den senaste tillgängliga versionen."],
   "bc180ba81f137d59": "Uppdatering tillgänglig",
   "490bb7691165ece9": "En ny version av NiloCode är tillgänglig.",
-  "4caad092eb3df457": ["NiloCode ", ["version"], " är tillgänglig."],
   "aaf5fdc398ea4ec3": ["Du kör NiloCode ", ["version"], "."],
   "716c7a6c7bba40ad": "Ladda ned",
   "e821adbeb7085e2f": "Senare",
@@ -235,6 +234,7 @@
   "a99041bf11de0677": "Skrivbordskonfiguration",
   "4188ef53a7b02ef1": "Bilder",
   "c38ec1ad5100c82e": "Manuell uppdatering krävs",
+  "4caad092eb3df457": ["NiloCode ", ["version"], " är tillgänglig."],
   "50423d47fe8e463f": "Den här kopian kan inte installera uppdateringar. Kör AppImage-filen direkt eller installera .deb-paketet på Ubuntu eller Debian.",
   "9836bb67559ddebc": "Öppna nedladdningssidan"
 }

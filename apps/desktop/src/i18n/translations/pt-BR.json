@@ -29,11 +29,10 @@
   "542df728e6d87def": "Confira se há atualizações na página de versões.",
   "c53bda742e62e95f": "Abrir versões",
   "87cd8428cef69353": "A política gerenciada da sua organização impediu o NiloCode de iniciar. Envie os detalhes abaixo para o administrador de TI.",
-  "6c3631ff0c0e467a": "Esta versão do NiloCode não é compatível com o histórico de migrações do banco de dados. Use a versão que gravou dados nele pela última vez ou instale uma atualização compatível.",
-  "f9526236b72fa1b1": "O NiloCode não pôde iniciar",
   "2a1bb6d6e945a5e9": "Copiar detalhes",
   "36376190a4b2e0fa": "Sair",
   "8ac85f6f6b935f15": "O servidor não gerou saída.",
+  "6c3631ff0c0e467a": "Esta versão do NiloCode não é compatível com o histórico de migrações do banco de dados. Use a versão que gravou dados nele pela última vez ou instale uma atualização compatível.",
   "4b99117c06a10209": ["Versão ", ["version"], ". Logs: ", ["logDir"]],
   "21501547c750a9c7": [
     "Versão ",
@@ -41,6 +40,7 @@
     ". O NiloCode tenta novamente em segundo plano. Logs: ",
     ["logDir"]
   ],
+  "f9526236b72fa1b1": "O NiloCode não pôde iniciar",
   "4f12f349194f1c68": "O backend do WSL continua indisponível",
   "505f1ecaf9d48f82": "O NiloCode vai usar o backend do Windows nesta execução e tentar o WSL de novo na próxima vez que o app iniciar.",
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
@@ -143,7 +143,6 @@
   "5156f7ce521214cc": ["O NiloCode ", ["version"], " é a versão mais recente disponível."],
   "bc180ba81f137d59": "Atualização disponível",
   "490bb7691165ece9": "Há uma nova versão do NiloCode disponível.",
-  "4caad092eb3df457": ["O NiloCode ", ["version"], " está disponível."],
   "aaf5fdc398ea4ec3": ["Você está usando o NiloCode ", ["version"], "."],
   "716c7a6c7bba40ad": "Baixar",
   "e821adbeb7085e2f": "Depois",
@@ -234,6 +233,7 @@
   "a99041bf11de0677": "Configuração do desktop",
   "4188ef53a7b02ef1": "Imagens",
   "c38ec1ad5100c82e": "Atualização manual necessária",
+  "4caad092eb3df457": ["O NiloCode ", ["version"], " está disponível."],
   "50423d47fe8e463f": "Esta cópia não pode instalar atualizações. Execute o AppImage diretamente ou instale o pacote .deb no Ubuntu ou Debian.",
   "9836bb67559ddebc": "Abrir página de downloads"
 }

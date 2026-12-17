@@ -28,11 +28,10 @@
   "542df728e6d87def": "Check the releases page for updates.",
   "c53bda742e62e95f": "Open releases",
   "87cd8428cef69353": "Your organization's managed policy stopped NiloCode from starting. Send the details below to your IT administrator.",
-  "6c3631ff0c0e467a": "This version of NiloCode does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
-  "f9526236b72fa1b1": "NiloCode could not start",
   "2a1bb6d6e945a5e9": "Copy details",
   "36376190a4b2e0fa": "Quit",
   "8ac85f6f6b935f15": "The server wrote no output.",
+  "6c3631ff0c0e467a": "This version of NiloCode does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
   "4b99117c06a10209": ["Version ", ["version"], ". Logs: ", ["logDir"]],
   "21501547c750a9c7": [
     "Version ",
@@ -40,6 +39,7 @@
     ". NiloCode tries again in the background. Logs: ",
     ["logDir"]
   ],
+  "f9526236b72fa1b1": "NiloCode could not start",
   "4f12f349194f1c68": "WSL backend is still unavailable",
   "505f1ecaf9d48f82": "NiloCode will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",
@@ -139,7 +139,6 @@
   "5156f7ce521214cc": ["NiloCode ", ["version"], " is currently the newest version available."],
   "bc180ba81f137d59": "Update available",
   "490bb7691165ece9": "A new version of NiloCode is available.",
-  "4caad092eb3df457": ["NiloCode ", ["version"], " is available."],
   "aaf5fdc398ea4ec3": ["You're running NiloCode ", ["version"], "."],
   "716c7a6c7bba40ad": "Download",
   "e821adbeb7085e2f": "Later",
@@ -230,6 +229,7 @@
   "a99041bf11de0677": "Desktop config",
   "4188ef53a7b02ef1": "Images",
   "c38ec1ad5100c82e": "Manual update required",
+  "4caad092eb3df457": ["NiloCode ", ["version"], " is available."],
   "50423d47fe8e463f": "This copy can’t install updates. Run the AppImage directly or install the .deb on Ubuntu or Debian.",
   "9836bb67559ddebc": "Open downloads"
 }
