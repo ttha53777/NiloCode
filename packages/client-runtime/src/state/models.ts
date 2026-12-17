@@ -503,6 +503,55 @@ export function workingDurationShownMs(elapsedMs: number): number {
   return (seconds < 60 ? seconds : seconds - (seconds % 60)) * 1000;
 }
 
+/** A live run's stopwatch: 42s, then 4:07, then 1:12:05. */
+export function formatRunClock(elapsedMs: number, resolve: M = mSource): string {
+  const seconds = Number.isFinite(elapsedMs) ? Math.max(0, Math.floor(elapsedMs / 1000)) : 0;
+  if (seconds < 60) return resolve(msg`${{ count: seconds }}s`);
+  const pad = (value: number) => String(value).padStart(2, "0");
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  return hours > 0
+    ? `${hours}:${pad(minutes)}:${pad(seconds % 60)}`
+    : `${minutes}:${pad(seconds % 60)}`;
+}
+
+/** A finished run's length in words: 42s, 6m 12s, 1h 12m. Seconds drop off past ten minutes. */
+export function formatRunDuration(elapsedMs: number, resolve: M = mSource): string {
+  const seconds = Number.isFinite(elapsedMs) ? Math.max(0, Math.floor(elapsedMs / 1000)) : 0;
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  if (hours > 0) {
+    return minutes > 0
+      ? resolve(msg`${{ hours }}h ${{ minutes }}m`)
+      : resolve(msg`${{ count: hours }}h`);
+  }
+  if (minutes > 0) {
+    return minutes < 10 && seconds % 60 > 0
+      ? resolve(msg`${{ minutes }}m ${{ seconds: seconds % 60 }}s`)
+      : resolve(msg`${{ count: minutes }}m`);
+  }
+  return resolve(msg`${{ count: seconds }}s`);
+}
+
+/**
+ * How long the thread's last finished run took, or null while a run is open or none has finished.
+ * `stopped` marks a run that ended without completing.
+ */
+export function resolveLastRunDuration(input: {
+  readonly latestRun: Pick<
+    ThreadRunSummary,
+    "status" | "startedAt" | "requestedAt" | "completedAt"
+  > | null;
+}): { readonly ms: number; readonly stopped: boolean } | null {
+  const run = input.latestRun;
+  if (run === null || run.completedAt === null) return null;
+  const start = Date.parse(run.startedAt ?? run.requestedAt ?? "");
+  const ms = Date.parse(run.completedAt) - start;
+  // A run that ended within a second never really ran, such as one whose session failed to open.
+  if (!Number.isFinite(ms) || ms < 1000) return null;
+  return { ms, stopped: run.status !== "completed" };
+}
+
 export function formatWorkingDurationLabel(elapsedMs: number, resolve: M = mSource): string {
   const seconds = Number.isFinite(elapsedMs) ? Math.max(0, Math.floor(elapsedMs / 1000)) : 0;
   if (seconds < 60) return resolve(msg`${{ count: seconds }}s`);
