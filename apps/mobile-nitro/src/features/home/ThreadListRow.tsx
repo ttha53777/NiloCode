@@ -2,9 +2,7 @@ import { toServerClock } from "@t3tools/client-runtime/clock";
 import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
 import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
 import {
-  formatRunDuration,
   formatWorkingDurationLabel,
-  resolveLastRunDuration,
   resolveThreadWorkingStartedAt,
   threadRuntimeCanArchive,
   workingDurationShownMs,
@@ -831,7 +829,6 @@ function threadCardError(
  * reads the theme and language once.
  */
 export function threadCardLines(props: ThreadCardProps, theme: Theme, m: MessageResolver) {
-  const lastRun = resolveLastRunDuration(props.thread);
   const { thread, context, live } = props;
   const card = threadCardStatus(thread, props.wokeAt, context);
   const pr = threadPrBadge(thread);
@@ -884,7 +881,6 @@ export function threadCardLines(props: ThreadCardProps, theme: Theme, m: Message
         environmentMachine: context.machine,
         agents: provider && outline ? { ...provider, historyDrivers: [] } : provider,
         subagents: thread.runningSubagentCount ?? 0,
-        lastRunLabel: lastRun ? formatRunDuration(lastRun.ms, m) : null,
         timeLabel: props.timeLabel,
       }}
       status={

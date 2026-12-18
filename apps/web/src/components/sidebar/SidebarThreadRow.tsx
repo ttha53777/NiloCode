@@ -29,9 +29,7 @@ import {
 import { type EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
 import {
   formatRunClock,
-  formatRunDuration,
   formatWorkingDurationLabel,
-  resolveLastRunDuration,
   resolveThreadProviderStack,
   workingDurationShownMs,
 } from "@t3tools/client-runtime/state/models";
@@ -1804,8 +1802,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         {runningSubagents}
       </SharedTooltipTrigger>
     ) : null;
-  const lastRun = resolveLastRunDuration(thread);
-  const lastRunLabel = lastRun ? formatRunDuration(lastRun.ms, messages) : null;
   // The status takes the time's place, wherever the layout puts the time.
   const statusNode = pendingSync ? (
     <PendingSyncLabel />
@@ -1893,29 +1889,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         return runningTerminalIds.length > 0 ? terminalStatusIcon : null;
       case "subagents":
         return subagentsBadge;
-      case "lastRun":
-        return variantAction === "unsettle" || !lastRun ? null : (
-          <SharedTooltipTrigger
-            render={
-              <span className="inline-flex shrink-0 items-center gap-0.75 text-secondary-label tabular-nums" />
-            }
-            side="top"
-            label={
-              lastRun.stopped ? (
-                <T>
-                  Stopped after <Var>{lastRunLabel}</Var>
-                </T>
-              ) : (
-                <T>
-                  Last run took <Var>{lastRunLabel}</Var>
-                </T>
-              )
-            }
-          >
-            <ClockIcon aria-hidden className="size-3 shrink-0 text-icon-muted" />
-            {lastRunLabel}
-          </SharedTooltipTrigger>
-        );
       case "pullRequest":
         return prBadge;
       case "issues":

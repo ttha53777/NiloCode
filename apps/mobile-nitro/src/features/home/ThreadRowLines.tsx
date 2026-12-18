@@ -206,8 +206,6 @@ export interface ThreadRowItemContent {
     readonly nameLabel: string | null;
   } | null;
   readonly subagents: number;
-  /** How long the last finished run took. */
-  readonly lastRunLabel?: string | null;
   readonly timeLabel: string;
 }
 
@@ -451,16 +449,6 @@ export function renderThreadRowToken(
         </View>
       );
     }
-    case "lastRun":
-      if (!content.lastRunLabel) return null;
-      return (
-        <View layout={INLINE_ROW_LAYOUT}>
-          <Icon name="clock" size={12} color={tertiary} opacity={opacity} />
-          <Text fontSize={13} lineHeight={METADATA_LINE_HEIGHT} color={tertiary} style={dimStyle}>
-            {content.lastRunLabel}
-          </Text>
-        </View>
-      );
     case "time":
       return (
         <Text

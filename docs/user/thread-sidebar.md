@@ -44,7 +44,7 @@ If a turn fails because its workspace folder is missing, T3 pauses sending and s
 
 Enabled by default (**Settings → General → Working section**, per device). Unpinned threads that are actively running—or waiting on subagents, watched PRs, or monitors—collapse into a **Working** section below Active, and return to the top of Active when they finish, fail, or need input. Threads in a group (beta) stay with their group in Active or Pinned.
 
-A running thread shows how long its current run has gone, and the **Working** heading shows the longest one. When a run ends, the row keeps how long it took.
+A running thread shows how long its current run has gone, and the **Working** heading shows the longest one.
 
 On web and desktop, **Working** starts closed and remembers your choice on each device. When the list is long, click **Working** at the bottom of the sidebar to see running threads without losing your place. You can scroll through them separately. The thread you have open stays visible when you close the section.
 

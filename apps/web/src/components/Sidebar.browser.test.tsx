@@ -928,7 +928,6 @@ describe("sidebar thread card layout", () => {
           "environment",
           "terminals",
           "subagents",
-          "lastRun",
           "pullRequest",
           "issues",
         ],
