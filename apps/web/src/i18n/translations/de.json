@@ -9425,7 +9425,7 @@
   "7cb779231e4f820f": "Kopplung mit dieser Umgebung",
   "99858026f977832b": "Der Kopplungslink wird geprüft und deine Sitzung vorbereitet.",
   "fc03a0237e29235f": "Mit dieser Umgebung koppeln",
-  "4135d4b702fde4fb": "Einmaltoken oder Kopplungsgeheimnis einfügen",
+  "2103e4ef1085431b": "Kopplungstoken",
   "e9e3ed9c04e0efe7": "Wird gekoppelt...",
   "05327c6d878240e2": "Dieses einmalige Kopplungstoken wurde bereits übermittelt. Fordere einen neuen Kopplungslink an.",
   "82a09ed05494de55": "Verbindung mit diesem Backend.",
@@ -9439,7 +9439,6 @@
   "62c756d18cdfaa1a": "Kopplung fehlgeschlagen",
   "d3d17822e1244e3f": "Dieses Backend hinzufügen?",
   "a27785e04cae4305": "Backend wird gekoppelt",
-  "8049e9ba2e8b4867": "Kopplungstoken",
   "4f7aa9206a014532": [
     "Host:",
     " ",
@@ -13254,6 +13253,7 @@
   "be77eeb30301c795": "Code kopieren",
   "334f545e31230af8": "Andere Anmeldewege",
   "082d6b5048cbd8b4": "Terminal verwenden",
+  "e064306a7df01b15": "Zurück",
   "d3552539c76d387a": "Suchlimit erreicht. Einige Projekte oder Unterhaltungen fehlen möglicherweise.",
   "27e2c59b9e59f246": "Diese Verbindung kann keine Projekte oder Thread-Verläufe importieren.",
   "6ac430698dc9d51d": "Einrichtung wird abgeschlossen",
@@ -13272,7 +13272,9 @@
   "b56e9401514cd4dd": "Einrichtung konnte nicht abgeschlossen werden",
   "33d42c9d59f5feb3": "Deine Einstellungen konnten nicht gespeichert werden. Versuche es erneut.",
   "271368293f28803c": "Willkommen",
-  "6736fa884520a914": "Projekte · nach deinem ersten bereiten Agenten",
+  "da55f6746c32a579": "Dunkler Modus",
+  "5a61d2e3049f88ed": "E-Mail-Adresse",
+  "5cc8a72654d365e9": "Mit E-Mail fortfahren",
   "20ef7845b99603bb": "Wird importiert…",
   "e15b25bd53fb80a4": [
     [
@@ -13286,8 +13288,8 @@
   ],
   "642ecfa8af2c8496": "Threads importieren und starten",
   "ac9167d5a510730a": "Starten",
-  "6bb4f61dd7ada5b5": "Alles bereit.",
-  "7d5509b89344d487": [
+  "5305bbc5e369b63b": ["Richte deine Agenten auf ", ["computer"], " ein."],
+  "39abe04ad82770ec": [
     [
       "count",
       "plural",
@@ -13297,9 +13299,6 @@
       }
     ]
   ],
-  "43849f5989514f7f": "Richte deine Agenten ein.",
-  "5305bbc5e369b63b": ["Richte deine Agenten auf ", ["computer"], " ein."],
-  "379879dcccc4b8de": "Installieren, anmelden, Code einfügen.",
   "1c91c20dd24869e1": [["agent"], " konnte nicht aktiviert werden"],
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Aktivieren: ", ["agent"]],
@@ -13401,7 +13400,26 @@
     ]
   ],
   "e91952ce5869d80c": "jetzt",
+  "ffbe82977ac985b8": "Projekte werden verfügbar, sobald dein erster Agent bereit ist.",
   "216ab7514aea1d61": "Ohne Agenten starten",
+  "e05f499da3643347": [
+    "Alles ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "bereit."
+    }
+  ],
+  "ea9ff1591202d672": [
+    "Richte deine ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "Agenten"
+    },
+    " ein"
+  ],
+  "90879d5d34aeca54": "Installiere einen Agenten und melde dich an, um loszulegen.",
   "128a03d869e31d79": [
     "NiloCode erfasst pseudonyme Produktnutzungsdaten, um die App zu verbessern. Wie du widersprichst, steht in der",
     " ",
@@ -13412,7 +13430,6 @@
     },
     "."
   ],
-  "3ea437f214bc0c1d": "Zurück",
   "b33f35083757b42c": [
     "Siehe",
     " ",
@@ -13483,7 +13500,7 @@
     "in diesem Terminal aus."
   ],
   "9d9b9624c7bd95df": "Andere Ordner",
-  "cf0f6af764c149e2": [
+  "a5b0187b7eaf4657": [
     "Zu ",
     {
       "i": 1,
@@ -13498,7 +13515,7 @@
     },
     " zu verwenden."
   ],
-  "aa11fcec9c893353": [
+  "35f7006723c9164b": [
     "Verwende ",
     {
       "t": "code",
@@ -18493,7 +18510,26 @@
   "5970e844f127f37f": "Heruntergeladene Laufzeit entfernen",
   "b539d9ac22f1d10e": "Einrichtungsstatus erneut abrufen",
   "47707c446d5d4f6b": "Vorerst überspringen",
-  "ded16254216379cf": "Willkommen bei NiloCode",
+  "3a47965cf2f753a6": "Bei deinem Arbeitsbereich anmelden",
+  "516637ea4c604cd7": "Mit GitHub fortfahren",
+  "64954452ec7312dc": "Mit Google fortfahren",
+  "25e5fbe77d7cc75c": "oder",
+  "3329d72bed6d2288": "Passkey verwenden",
+  "e6c3fbf1acc7f2e6": [
+    "Wenn du fortfährst, stimmst du unseren ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "Nutzungsbedingungen"
+    },
+    " und unserer ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Datenschutzerklärung"
+    },
+    " zu."
+  ],
   "b745d481a18e6108": "Aus",
   "66767f7dc1521327": "PRs lesen",
   "37db37a785bc7fb1": "Lesen und handeln",
@@ -19991,10 +20027,6 @@
   "2cc1ee6977e4b43a": "Genehmige die App auf GitHub, um die Anmeldung abzuschließen.",
   "7979a498bb621ce5": "Ein deutlich höheres GitHub-API-Ratenlimit als ein persönliches Token oder gh login.",
   "f3884f4e29e50718": "Mit GitHub anmelden",
-  "f932a5c20cca3fa7": "Melde dich unten an, um NiloCode optimal zu nutzen",
-  "4ce0ed431793c08c": "Mit Google anmelden",
-  "ac1c9d60f51adb0b": "Mit E-Mail anmelden",
-  "02b46c0369b573ca": "Mit einem Passkey anmelden",
   "0bf62ec4a057e34d": "Anmeldung fehlgeschlagen",
   "32597d36fc24d5f2": "Versuche es erneut oder überspringe es vorerst.",
   "c97e21dd6897fa79": [

@@ -9196,7 +9196,7 @@
   "7cb779231e4f820f": "Pairing with this environment",
   "99858026f977832b": "Validating the pairing link and preparing your session.",
   "fc03a0237e29235f": "Pair with this environment",
-  "4135d4b702fde4fb": "Paste a one-time token or pairing secret",
+  "2103e4ef1085431b": "Pairing token",
   "e9e3ed9c04e0efe7": "Pairing...",
   "05327c6d878240e2": "This one-time pairing token was already submitted. Request a new pairing link.",
   "82a09ed05494de55": "Connecting to this backend.",
@@ -9210,7 +9210,6 @@
   "62c756d18cdfaa1a": "Pairing failed",
   "d3d17822e1244e3f": "Add this backend?",
   "a27785e04cae4305": "Pairing backend",
-  "8049e9ba2e8b4867": "Pairing token",
   "4f7aa9206a014532": [
     "Host:",
     " ",
@@ -12907,6 +12906,7 @@
   "be77eeb30301c795": "Copy code",
   "334f545e31230af8": "Other ways to sign in",
   "082d6b5048cbd8b4": "Use a terminal",
+  "e064306a7df01b15": "Back",
   "d3552539c76d387a": "Scan limit reached. Some projects or conversations may be missing.",
   "27e2c59b9e59f246": "This connection cannot import projects or thread history.",
   "6ac430698dc9d51d": "Finishing setup",
@@ -12925,7 +12925,9 @@
   "b56e9401514cd4dd": "Could not finish setup",
   "33d42c9d59f5feb3": "Your settings could not be saved. Try again.",
   "271368293f28803c": "Welcome",
-  "6736fa884520a914": "Projects · after your first agent is ready",
+  "da55f6746c32a579": "Dark mode",
+  "5a61d2e3049f88ed": "Email address",
+  "5cc8a72654d365e9": "Continue with email",
   "20ef7845b99603bb": "Importing…",
   "e15b25bd53fb80a4": [
     [
@@ -12939,20 +12941,17 @@
   ],
   "642ecfa8af2c8496": "Import threads and start",
   "ac9167d5a510730a": "Start",
-  "6bb4f61dd7ada5b5": "You're set.",
-  "7d5509b89344d487": [
+  "5305bbc5e369b63b": ["Set up your agents on ", ["computer"], "."],
+  "39abe04ad82770ec": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " agent ready."],
-        "other": [["count"], " agents ready."]
+        "one": [["count"], " agent is ready."],
+        "other": [["count"], " agents are ready."]
       }
     ]
   ],
-  "43849f5989514f7f": "Set up your agents.",
-  "5305bbc5e369b63b": ["Set up your agents on ", ["computer"], "."],
-  "379879dcccc4b8de": "Install, sign in, paste a code.",
   "1c91c20dd24869e1": ["Could not turn on ", ["agent"]],
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Turn on: ", ["agent"]],
@@ -13048,7 +13047,25 @@
     ]
   ],
   "e91952ce5869d80c": "now",
+  "ffbe82977ac985b8": "Projects unlock when your first agent is ready.",
   "216ab7514aea1d61": "Start without an agent",
+  "e05f499da3643347": [
+    "You’re ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "set."
+    }
+  ],
+  "ea9ff1591202d672": [
+    "Set up your ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "agents"
+    }
+  ],
+  "90879d5d34aeca54": "Install an agent and sign in to get started.",
   "128a03d869e31d79": [
     "NiloCode collects pseudonymous product usage data to improve the app. To opt out, see the",
     " ",
@@ -13059,7 +13076,6 @@
     },
     "."
   ],
-  "3ea437f214bc0c1d": "Back",
   "b33f35083757b42c": [
     "See the",
     " ",
@@ -13131,14 +13147,14 @@
     "in this terminal."
   ],
   "9d9b9624c7bd95df": "Other folders",
-  "cf0f6af764c149e2": [
-    "Added to ",
+  "a5b0187b7eaf4657": [
+    "Added to",
+    " ",
     {
       "i": 1,
       "v": "v"
     },
-    ". Open a new terminal to use",
-    " ",
+    ". Open a new terminal to use ",
     {
       "t": "code",
       "i": 2,
@@ -13146,14 +13162,14 @@
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "35f7006723c9164b": [
     "Use ",
     {
       "t": "code",
       "i": 1,
       "c": "t3"
     },
-    " from any terminal. Adds one line to",
+    " in any terminal. Adds a line to",
     " ",
     {
       "i": 2,
@@ -18196,7 +18212,26 @@
   "5970e844f127f37f": "Remove downloaded runtime",
   "b539d9ac22f1d10e": "Retry setup status",
   "47707c446d5d4f6b": "Skip for now",
-  "ded16254216379cf": "Welcome to NiloCode",
+  "3a47965cf2f753a6": "Sign in to your workspace",
+  "516637ea4c604cd7": "Continue with GitHub",
+  "64954452ec7312dc": "Continue with Google",
+  "25e5fbe77d7cc75c": "or",
+  "3329d72bed6d2288": "Use a passkey",
+  "e6c3fbf1acc7f2e6": [
+    "By continuing, you agree to our ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "Terms"
+    },
+    " and ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Privacy Policy"
+    },
+    "."
+  ],
   "b745d481a18e6108": "Off",
   "66767f7dc1521327": "Read PRs",
   "37db37a785bc7fb1": "Read and act",
@@ -19706,10 +19741,6 @@
   "2cc1ee6977e4b43a": "Approve the app on GitHub to finish signing in.",
   "7979a498bb621ce5": "A far higher GitHub API rate limit than a personal token or gh login.",
   "f3884f4e29e50718": "Sign in with GitHub",
-  "f932a5c20cca3fa7": "Sign in below for the best experience",
-  "4ce0ed431793c08c": "Sign in with Google",
-  "ac1c9d60f51adb0b": "Sign in with email",
-  "02b46c0369b573ca": "Sign in with a passkey",
   "0bf62ec4a057e34d": "Could not sign in",
   "32597d36fc24d5f2": "Try again, or skip for now.",
   "c97e21dd6897fa79": [

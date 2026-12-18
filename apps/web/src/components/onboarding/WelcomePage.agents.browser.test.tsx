@@ -336,11 +336,12 @@ it("starts with three closed rows, then installs every agent at once and opens t
   ]);
   await using _screen = await mountWelcome();
 
-  expect(pageText()).toContain("Set up your agents. Install, sign in, paste a code.");
-  const names = [...document.querySelectorAll("span.font-medium")].map((node) => node.textContent);
+  expect(document.querySelector("h1")?.textContent).toBe("Set up your agents");
+  expect(pageText()).toContain("Install an agent and sign in to get started.");
+  const names = [...document.querySelectorAll("[data-agent-name]")].map((node) => node.textContent);
   expect(names.slice(0, 3)).toEqual(["Claude Code", "Codex", "Antigravity"]);
   // Projects wait for an agent.
-  expect(pageText()).toContain("Projects · after your first agent is ready");
+  expect(pageText()).toContain("Projects unlock when your first agent is ready.");
   expect(pageText()).not.toContain("Bring in your projects");
   expect(state.startProviderInstall).not.toHaveBeenCalled();
 
@@ -405,7 +406,8 @@ it("signs in to Claude Code with a pasted code, opening claude.ai only when aske
       agent("antigravity", "Antigravity", notInstalled),
     ]);
   });
-  expect(pageText()).toContain("You're set. 1 agent ready.");
+  expect(document.querySelector("h1")?.textContent).toBe("You’re set.");
+  expect(pageText()).toContain("1 agent is ready.");
   expect(pageText()).toContain("Max plan");
   // Projects open once an agent is ready.
   expect(pageText()).toContain("Bring in your projects");

@@ -9379,7 +9379,7 @@
   "7cb779231e4f820f": "Pareando com este ambiente",
   "99858026f977832b": "Validando o link de pareamento e preparando sua sessão.",
   "fc03a0237e29235f": "Parear com este ambiente",
-  "4135d4b702fde4fb": "Cole um token de uso único ou um segredo de pareamento",
+  "2103e4ef1085431b": "Token de pareamento",
   "e9e3ed9c04e0efe7": "Pareando...",
   "05327c6d878240e2": "Este token de pareamento de uso único já foi enviado. Solicite um novo link de pareamento.",
   "82a09ed05494de55": "Conectando a este backend.",
@@ -9393,7 +9393,6 @@
   "62c756d18cdfaa1a": "Falha no pareamento",
   "d3d17822e1244e3f": "Adicionar este backend?",
   "a27785e04cae4305": "Pareando o backend",
-  "8049e9ba2e8b4867": "Token de pareamento",
   "4f7aa9206a014532": [
     "Host:",
     " ",
@@ -13157,6 +13156,7 @@
   "be77eeb30301c795": "Copiar código",
   "334f545e31230af8": "Outras formas de entrar",
   "082d6b5048cbd8b4": "Usar um terminal",
+  "e064306a7df01b15": "Voltar",
   "d3552539c76d387a": "Limite de varredura atingido. Alguns projetos ou conversas podem estar faltando.",
   "27e2c59b9e59f246": "Esta conexão não pode importar projetos nem histórico de threads.",
   "6ac430698dc9d51d": "Concluindo a configuração",
@@ -13175,7 +13175,9 @@
   "b56e9401514cd4dd": "Não foi possível concluir a configuração",
   "33d42c9d59f5feb3": "Não foi possível salvar suas configurações. Tente novamente.",
   "271368293f28803c": "Boas-vindas",
-  "6736fa884520a914": "Projetos · depois que seu primeiro agente estiver pronto",
+  "da55f6746c32a579": "Modo escuro",
+  "5a61d2e3049f88ed": "Endereço de e-mail",
+  "5cc8a72654d365e9": "Continuar com e-mail",
   "20ef7845b99603bb": "Importando…",
   "e15b25bd53fb80a4": [
     [
@@ -13189,8 +13191,8 @@
   ],
   "642ecfa8af2c8496": "Importar threads e começar",
   "ac9167d5a510730a": "Começar",
-  "6bb4f61dd7ada5b5": "Tudo pronto.",
-  "7d5509b89344d487": [
+  "5305bbc5e369b63b": ["Configure seus agentes em ", ["computer"], "."],
+  "39abe04ad82770ec": [
     [
       "count",
       "plural",
@@ -13200,9 +13202,6 @@
       }
     ]
   ],
-  "43849f5989514f7f": "Configure seus agentes.",
-  "5305bbc5e369b63b": ["Configure seus agentes em ", ["computer"], "."],
-  "379879dcccc4b8de": "Instale, entre, cole um código.",
   "1c91c20dd24869e1": ["Não foi possível ativar ", ["agent"]],
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Ativar: ", ["agent"]],
@@ -13298,7 +13297,25 @@
     ]
   ],
   "e91952ce5869d80c": "agora",
+  "ffbe82977ac985b8": "Os projetos serão liberados quando o primeiro agente estiver pronto.",
   "216ab7514aea1d61": "Começar sem agente",
+  "e05f499da3643347": [
+    "Tudo ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "pronto."
+    }
+  ],
+  "ea9ff1591202d672": [
+    "Configure seus ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "agentes"
+    }
+  ],
+  "90879d5d34aeca54": "Instale um agente e entre para começar.",
   "128a03d869e31d79": [
     "O NiloCode coleta dados de uso do produto pseudonimizados para melhorar o app. Para recusar, consulte a",
     " ",
@@ -13309,7 +13326,6 @@
     },
     "."
   ],
-  "3ea437f214bc0c1d": "Voltar",
   "b33f35083757b42c": [
     "Consulte a",
     " ",
@@ -13380,7 +13396,7 @@
     "neste terminal."
   ],
   "9d9b9624c7bd95df": "Outras pastas",
-  "cf0f6af764c149e2": [
+  "a5b0187b7eaf4657": [
     "Adicionado a ",
     {
       "i": 1,
@@ -13395,7 +13411,7 @@
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "35f7006723c9164b": [
     "Use ",
     {
       "t": "code",
@@ -18448,7 +18464,26 @@
   "5970e844f127f37f": "Remover runtime baixado",
   "b539d9ac22f1d10e": "Verificar status da configuração novamente",
   "47707c446d5d4f6b": "Pular por enquanto",
-  "ded16254216379cf": "Boas-vindas ao NiloCode",
+  "3a47965cf2f753a6": "Entre no seu espaço de trabalho",
+  "516637ea4c604cd7": "Continuar com GitHub",
+  "64954452ec7312dc": "Continuar com Google",
+  "25e5fbe77d7cc75c": "ou",
+  "3329d72bed6d2288": "Usar uma chave de acesso",
+  "e6c3fbf1acc7f2e6": [
+    "Ao continuar, você concorda com nossos ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "Termos"
+    },
+    " e nossa ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Política de Privacidade"
+    },
+    "."
+  ],
   "b745d481a18e6108": "Desativado",
   "66767f7dc1521327": "Ler PRs",
   "37db37a785bc7fb1": "Ler e agir",
@@ -19956,10 +19991,6 @@
   "2cc1ee6977e4b43a": "Aprove o app no GitHub para concluir o login.",
   "7979a498bb621ce5": "Um limite de requisições da API do GitHub bem maior que o de um token pessoal ou do gh login.",
   "f3884f4e29e50718": "Entrar com o GitHub",
-  "f932a5c20cca3fa7": "Entre abaixo para ter a melhor experiência",
-  "4ce0ed431793c08c": "Entrar com o Google",
-  "ac1c9d60f51adb0b": "Entrar com e-mail",
-  "02b46c0369b573ca": "Entrar com uma chave de acesso",
   "0bf62ec4a057e34d": "Não foi possível entrar",
   "32597d36fc24d5f2": "Tente novamente ou pule por enquanto.",
   "c97e21dd6897fa79": [

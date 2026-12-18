@@ -1,4 +1,3 @@
-import { Alert, AlertDescription } from "../ui/alert";
 import type { AuthSessionState } from "@t3tools/contracts";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
@@ -13,21 +12,25 @@ import {
 } from "../../environments/primary";
 import { readHostedPairingRequest } from "../../hostedPairing";
 import { resolveRemotePairingTarget } from "@t3tools/shared/remote";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { StandalonePage, StandalonePageHeader } from "../ui/standalone-page";
+import { cn } from "../../lib/utils";
+import {
+  brandControl,
+  brandField,
+  brandPrimaryButton,
+  brandSecondaryButton,
+  NiloBrandPage,
+} from "../onboarding/NiloBrandPage";
 import { useAtomCommand } from "../../state/use-atom-command";
 import type { MessageResolver } from "../../i18n/messages";
 
 export function PairingPendingSurface() {
   const gt = useGT();
   return (
-    <StandalonePage>
-      <StandalonePageHeader
-        title={gt`Pairing with this environment`}
-        description={gt`Validating the pairing link and preparing your session.`}
-      />
-    </StandalonePage>
+    <NiloBrandPage
+      busy
+      title={gt`Pairing with this environment`}
+      subtitle={gt`Validating the pairing link and preparing your session.`}
+    />
   );
 }
 
@@ -90,56 +93,90 @@ export function PairingRouteSurface({
   }, [autoPairToken]);
 
   return (
-    <StandalonePage>
-      <StandalonePageHeader
-        title={gt`Pair with this environment`}
-        description={describeAuthGate(auth.bootstrapMethods, messages)}
-      />
-
-      <form className="mt-6 space-y-4" onSubmit={(event) => void handleSubmit(event)}>
-        <div className="space-y-2">
-          <label className="text-sm font-medium" htmlFor="pairing-token">
-            <T>Pairing token</T>
-          </label>
-          <Input
-            id="pairing-token"
-            autoCapitalize="none"
-            autoComplete="off"
-            autoCorrect="off"
-            disabled={isSubmitting}
-            nativeInput
-            onChange={(event) => setCredential(event.currentTarget.value)}
-            placeholder={gt`Paste a one-time token or pairing secret`}
-            spellCheck={false}
-            value={credential}
-          />
-        </div>
-
-        {errorMessage ? (
-          <Alert variant="error">
-            <AlertDescription>{errorMessage}</AlertDescription>
-          </Alert>
-        ) : null}
-
-        <div className="flex flex-wrap gap-2">
-          <Button disabled={isSubmitting} size="sm" type="submit">
-            {isSubmitting ? gt`Pairing...` : gt`Continue`}
-          </Button>
-          <Button
-            disabled={isSubmitting}
-            onClick={() => window.location.reload()}
-            size="sm"
-            variant="outline"
+    <NiloBrandPage
+      busy={isSubmitting}
+      title={gt`Pair with this environment`}
+      subtitle={describeAuthGate(auth.bootstrapMethods, messages)}
+      footer={describeSupportedMethods(auth.bootstrapMethods, messages)}
+    >
+      <form
+        className={cn(
+          brandField,
+          "group mt-8 pr-2 pl-4.25 text-(--soft) focus-within:border-(--ink) [@media(max-width:550px),(max-height:760px)]:mt-6.25",
+        )}
+        onSubmit={(event) => void handleSubmit(event)}
+      >
+        <svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="shrink-0"
+        >
+          <circle cx="8" cy="15" r="4.5" />
+          <path d="m11.2 11.8 8.3-8.3m-3 3 2.5 2.5m-5-0.5 2 2" />
+        </svg>
+        <input
+          id="pairing-token"
+          required
+          aria-label={gt`Pairing token`}
+          autoCapitalize="none"
+          autoComplete="off"
+          autoCorrect="off"
+          disabled={isSubmitting}
+          onChange={(event) => setCredential(event.currentTarget.value)}
+          placeholder={gt`Pairing token`}
+          spellCheck={false}
+          value={credential}
+          className="min-w-0 flex-1 truncate bg-transparent text-(--ink) outline-none placeholder:text-(--soft)"
+        />
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          aria-label={isSubmitting ? gt`Pairing...` : gt`Continue`}
+          className={cn(
+            brandControl,
+            "size-[38px] shrink-0 rounded-thread bg-(--ink) text-(--paper) group-invalid:bg-(--edge) group-invalid:text-(--soft)",
+          )}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            <T>Reload app</T>
-          </Button>
-        </div>
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </button>
       </form>
 
-      <div className="mt-6 rounded-lg border border-border/70 bg-background/55 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
-        {describeSupportedMethods(auth.bootstrapMethods, messages)}
+      {errorMessage ? (
+        <p role="alert" className="mt-3.5 text-left text-sm text-destructive-foreground">
+          {errorMessage}
+        </p>
+      ) : null}
+
+      <div className="mt-5.25 flex items-center justify-end text-sm leading-[normal] text-(--soft) [&_button:hover]:underline">
+        <button
+          type="button"
+          disabled={isSubmitting}
+          className={brandControl}
+          onClick={() => window.location.reload()}
+        >
+          <T>Reload app</T>
+        </button>
       </div>
-    </StandalonePage>
+    </NiloBrandPage>
   );
 }
 
@@ -222,75 +259,83 @@ export function HostedPairingRouteSurface() {
   };
 
   return (
-    <StandalonePage>
-      <StandalonePageHeader
-        title={
-          status === "paired"
-            ? gt`Backend paired`
-            : status === "error"
-              ? gt`Pairing failed`
-              : status === "confirm"
-                ? gt`Add this backend?`
-                : gt`Pairing backend`
-        }
-        description={message}
-      />
-
+    <NiloBrandPage
+      busy={status === "pairing"}
+      title={
+        status === "paired"
+          ? gt`Backend paired`
+          : status === "error"
+            ? gt`Pairing failed`
+            : status === "confirm"
+              ? gt`Add this backend?`
+              : gt`Pairing backend`
+      }
+      subtitle={message}
+      footer={
+        status === "error" ? (
+          <T>
+            Verify the backend is reachable from this browser, supports CORS for hosted clients, and
+            is served over HTTPS when opening this page from HTTPS.
+          </T>
+        ) : undefined
+      }
+    >
       {request ? (
-        <div className="mt-5 rounded-lg border border-border/70 bg-background/55 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-6 truncate rounded-2xl border border-(--edge) px-4.25 py-3 text-sm text-(--soft)">
           <T>
             Host:{" "}
-            <span className="font-mono text-foreground/80">
+            <span className="font-mono text-(--ink)">
               <Var>{origin ?? request.host}</Var>
             </span>
           </T>
-        </div>
+        </p>
       ) : null}
 
-      {status === "error" ? (
-        <Alert variant="error" className="mt-5">
-          <AlertDescription>
-            <T>
-              Verify the backend is reachable from this browser, supports CORS for hosted clients,
-              and is served over HTTPS when opening this page from HTTPS.
-            </T>
-          </AlertDescription>
-        </Alert>
-      ) : null}
-
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-6 grid gap-3.25">
         {status === "confirm" ? (
           <>
-            <Button size="sm" onClick={() => void submitHostedPairingRequest()}>
+            <button
+              type="button"
+              className={brandPrimaryButton}
+              onClick={() => void submitHostedPairingRequest()}
+            >
               <T>Add backend</T>
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
+            </button>
+            <button
+              type="button"
+              className={brandSecondaryButton}
               onClick={() => {
                 stripPairingTokenFromUrl();
                 window.location.href = "/";
               }}
             >
               <T>Cancel</T>
-            </Button>
+            </button>
           </>
         ) : status === "pairing" ? (
-          <Button disabled size="sm">
+          <button type="button" disabled className={brandPrimaryButton}>
             <T>Pairing...</T>
-          </Button>
+          </button>
         ) : canRetry ? (
-          <Button size="sm" onClick={() => void submitHostedPairingRequest()}>
+          <button
+            type="button"
+            className={brandPrimaryButton}
+            onClick={() => void submitHostedPairingRequest()}
+          >
             <T>Try again</T>
-          </Button>
+          </button>
         ) : null}
         {status === "paired" ? (
-          <Button size="sm" variant="outline" onClick={() => (window.location.href = "/")}>
+          <button
+            type="button"
+            className={brandPrimaryButton}
+            onClick={() => (window.location.href = "/")}
+          >
             <T>Open app</T>
-          </Button>
+          </button>
         ) : null}
       </div>
-    </StandalonePage>
+    </NiloBrandPage>
   );
 }
 

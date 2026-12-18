@@ -1,0 +1,62 @@
+/* The welcome artwork and lettering have fixed proportions across app themes. */
+.page {
+  /* Let the bottom margin shrink before the form starts scrolling. */
+  grid-template-rows: auto 1fr auto minmax(0, 32px);
+  font:
+    16px "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.page button {
+  font-weight: 550;
+}
+.mascot {
+  transform: scale(1.2);
+  filter: grayscale(1) contrast(1.12) invert(var(--invert, 0));
+}
+.wordmark {
+  font-size: 55px;
+  line-height: 1.1;
+  font-weight: 710;
+  letter-spacing: -0.082em;
+}
+.wordmarkCompact {
+  font-size: 40px;
+}
+.wordmark em {
+  display: inline-block;
+  margin-left: 0.055em;
+  font:
+    400 1.13em/1 NiloSerif,
+    serif;
+  transform: skew(-10deg);
+  letter-spacing: -0.045em;
+}
+.page p {
+  line-height: 1.55;
+}
+.field {
+  box-shadow: 0 1px 2px #00000006;
+}
+.field input {
+  font-size: 17px;
+}
+.field input::placeholder {
+  font-size: 15px;
+}
+.page footer {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.page a {
+  font-weight: 450;
+}
+.page a,
+.page button {
+  text-underline-offset: 3px;
+}
+@media (max-width: 550px), (max-height: 760px) {
+  .page {
+    grid-template-rows: auto 1fr auto minmax(0, 19px);
+  }
+}

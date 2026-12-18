@@ -9295,7 +9295,7 @@
   "7cb779231e4f820f": "Parkopplar med den här miljön",
   "99858026f977832b": "Validerar parkopplingslänken och förbereder din session.",
   "fc03a0237e29235f": "Parkoppla med den här miljön",
-  "4135d4b702fde4fb": "Klistra in en engångstoken eller en parkopplingshemlighet",
+  "2103e4ef1085431b": "Parkopplingstoken",
   "e9e3ed9c04e0efe7": "Parkopplar...",
   "05327c6d878240e2": "Den här engångstoken för parkoppling har redan skickats. Begär en ny parkopplingslänk.",
   "82a09ed05494de55": "Ansluter till den här backenden.",
@@ -9309,7 +9309,6 @@
   "62c756d18cdfaa1a": "Parkopplingen misslyckades",
   "d3d17822e1244e3f": "Lägga till den här backenden?",
   "a27785e04cae4305": "Parkopplar backend",
-  "8049e9ba2e8b4867": "Parkopplingstoken",
   "4f7aa9206a014532": [
     "Värd:",
     " ",
@@ -13058,6 +13057,7 @@
   "be77eeb30301c795": "Kopiera kod",
   "334f545e31230af8": "Andra sätt att logga in",
   "082d6b5048cbd8b4": "Använd en terminal",
+  "e064306a7df01b15": "Tillbaka",
   "d3552539c76d387a": "Sökgränsen nåddes. Vissa projekt eller konversationer kan saknas.",
   "27e2c59b9e59f246": "Den här anslutningen kan inte importera projekt eller trådhistorik.",
   "6ac430698dc9d51d": "Slutför konfigurationen",
@@ -13076,7 +13076,9 @@
   "b56e9401514cd4dd": "Kunde inte slutföra konfigurationen",
   "33d42c9d59f5feb3": "Dina inställningar kunde inte sparas. Försök igen.",
   "271368293f28803c": "Välkommen",
-  "6736fa884520a914": "Projekt · när din första agent är redo",
+  "da55f6746c32a579": "Mörkt läge",
+  "5a61d2e3049f88ed": "E-postadress",
+  "5cc8a72654d365e9": "Fortsätt med e-post",
   "20ef7845b99603bb": "Importerar…",
   "e15b25bd53fb80a4": [
     [
@@ -13090,8 +13092,8 @@
   ],
   "642ecfa8af2c8496": "Importera trådar och starta",
   "ac9167d5a510730a": "Starta",
-  "6bb4f61dd7ada5b5": "Allt klart.",
-  "7d5509b89344d487": [
+  "5305bbc5e369b63b": ["Konfigurera dina agenter på ", ["computer"], "."],
+  "39abe04ad82770ec": [
     [
       "count",
       "plural",
@@ -13101,9 +13103,6 @@
       }
     ]
   ],
-  "43849f5989514f7f": "Konfigurera dina agenter.",
-  "5305bbc5e369b63b": ["Konfigurera dina agenter på ", ["computer"], "."],
-  "379879dcccc4b8de": "Installera, logga in, klistra in en kod.",
   "1c91c20dd24869e1": ["Kunde inte aktivera ", ["agent"]],
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Aktivera: ", ["agent"]],
@@ -13199,7 +13198,25 @@
     ]
   ],
   "e91952ce5869d80c": "nu",
+  "ffbe82977ac985b8": "Projekten blir tillgängliga när din första agent är redo.",
   "216ab7514aea1d61": "Starta utan agent",
+  "e05f499da3643347": [
+    "Allt är ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "klart."
+    }
+  ],
+  "ea9ff1591202d672": [
+    "Konfigurera dina ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "agenter"
+    }
+  ],
+  "90879d5d34aeca54": "Installera en agent och logga in för att komma igång.",
   "128a03d869e31d79": [
     "NiloCode samlar in pseudonyma produktanvändningsdata för att förbättra appen. Se",
     " ",
@@ -13210,7 +13227,6 @@
     },
     " för att välja bort det."
   ],
-  "3ea437f214bc0c1d": "Tillbaka",
   "b33f35083757b42c": [
     "Se",
     " ",
@@ -13282,7 +13298,7 @@
     "i den här terminalen."
   ],
   "9d9b9624c7bd95df": "Andra mappar",
-  "cf0f6af764c149e2": [
+  "a5b0187b7eaf4657": [
     "Tillagd i ",
     {
       "i": 1,
@@ -13297,7 +13313,7 @@
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "35f7006723c9164b": [
     "Använd ",
     {
       "t": "code",
@@ -18317,7 +18333,26 @@
   "5970e844f127f37f": "Ta bort nedladdad körmiljö",
   "b539d9ac22f1d10e": "Försök hämta konfigurationsstatus igen",
   "47707c446d5d4f6b": "Hoppa över nu",
-  "ded16254216379cf": "Välkommen till NiloCode",
+  "3a47965cf2f753a6": "Logga in på din arbetsyta",
+  "516637ea4c604cd7": "Fortsätt med GitHub",
+  "64954452ec7312dc": "Fortsätt med Google",
+  "25e5fbe77d7cc75c": "eller",
+  "3329d72bed6d2288": "Använd en åtkomstnyckel",
+  "e6c3fbf1acc7f2e6": [
+    "Genom att fortsätta godkänner du våra ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "villkor"
+    },
+    " och vår ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "integritetspolicy"
+    },
+    "."
+  ],
   "b745d481a18e6108": "Av",
   "66767f7dc1521327": "Läs PR",
   "37db37a785bc7fb1": "Läs och agera",
@@ -19824,10 +19859,6 @@
   "2cc1ee6977e4b43a": "Godkänn appen på GitHub för att slutföra inloggningen.",
   "7979a498bb621ce5": "En mycket högre gräns för GitHub API än en personlig token eller gh login.",
   "f3884f4e29e50718": "Logga in med GitHub",
-  "f932a5c20cca3fa7": "Logga in nedan för bästa upplevelse",
-  "4ce0ed431793c08c": "Logga in med Google",
-  "ac1c9d60f51adb0b": "Logga in med e-post",
-  "02b46c0369b573ca": "Logga in med en nyckel",
   "0bf62ec4a057e34d": "Det gick inte att logga in",
   "32597d36fc24d5f2": "Försök igen eller hoppa över nu.",
   "c97e21dd6897fa79": [

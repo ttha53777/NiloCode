@@ -4,21 +4,23 @@ import { useAuth, useClerk } from "@clerk/react";
 import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
 import * as Schema from "effect/Schema";
 import { T, useGT } from "gt-react";
-import { FingerprintPatternIcon, MailIcon } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 
+import google from "../../assets/google-sign-in.svg";
+import mascot from "../../assets/nilo-welcome.png";
 import { hasCloudPublicConfig } from "../../cloud/publicConfig";
 import { isElectron } from "../../env";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { useClientSettings, useClientSettingsHydrationStatus } from "../../hooks/useSettings";
+import { WelcomeHeader } from "./WelcomeHeader";
+import { PRIVACY_POLICY_URL } from "../../legalLinks";
+import { cn } from "../../lib/utils";
 import { workspaceAreaProps } from "../../lib/workspaceFocus";
 import { usePrimaryManagedPolicy } from "../../state/managedPolicy";
 import { resolveClerkSignInProps } from "../clerk/authRedirect";
-import { GitHubIcon, GoogleIcon } from "../Icons";
-import { Button, InlineButton } from "../ui/button";
 import { SidebarInset } from "../ui/sidebar";
 import { toastManager } from "../ui/toast";
-import { WorkspacePageHeader } from "../WorkspacePageHeader";
+import styles from "./DesktopSignInStep.module.css";
 
 type SignInMethod = "github" | "google" | "email" | "passkey";
 
@@ -83,7 +85,7 @@ export function DesktopSignInStep({
 }: {
   // False for routes that ask for a specific part of setup, such as importing projects.
   readonly enabled: boolean;
-  readonly children: ReactNode;
+  readonly children: (back?: () => void) => ReactNode;
 }) {
   const hydrated = useClientSettingsHydrationStatus() === "ready";
   const onboardingDone = useClientSettings((settings) => settings.onboardingCompletedAt) !== null;
@@ -97,14 +99,17 @@ export function DesktopSignInStep({
     !hasCloudPublicConfig() ||
     !hydrated ||
     onboardingDone ||
-    connectDenied ||
-    skipped ||
-    skippedNow
+    connectDenied
   ) {
-    return children;
+    return children();
   }
   return (
     <SignedOutGate
+      skipped={skipped || skippedNow}
+      onBack={() => {
+        setSkipped(false);
+        setSkippedNow(false);
+      }}
       onSkip={() => {
         setSkippedNow(true);
         setSkipped(true);
@@ -117,20 +122,25 @@ export function DesktopSignInStep({
 
 // Clerk hooks need the provider, which exists only when Connect is configured.
 function SignedOutGate({
+  skipped,
+  onBack,
   onSkip,
   children,
 }: {
   readonly onSkip: () => void;
-  readonly children: ReactNode;
+  readonly skipped: boolean;
+  readonly onBack: () => void;
+  readonly children: (back?: () => void) => ReactNode;
 }) {
   const clerk = useClerk();
   // Pending sessions count as signed in, as in Connect setup, so they never see this again.
   const { isLoaded, isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
   // A failed Clerk load leaves nothing to sign in with; local setup goes on.
-  if (clerk.status === "error" || (isLoaded && isSignedIn)) return children;
+  if (clerk.status === "error" || (isLoaded && isSignedIn)) return children();
   // Undefined while Clerk loads, so no method is clickable before it is known to work.
   const methods = isLoaded ? availableMethods(clerk) : undefined;
-  if (methods?.length === 0) return children;
+  if (methods?.length === 0) return children();
+  if (skipped) return children(methods ? onBack : undefined);
   return <SignInPage methods={methods} onSkip={onSkip} />;
 }
 
@@ -232,16 +242,17 @@ function SignInPage({
     }
   };
 
-  const signInWith = (method: SignInMethod) => {
-    if (method === "email") {
-      attemptRef.current += 1;
-      // Clerk's own email flow covers codes, passwords and new accounts; hide the providers.
-      clerk.openSignIn({
-        ...signInModalProps(),
-        appearance: { elements: { socialButtonsRoot: "hidden", dividerRow: "hidden" } },
-      });
-      return;
-    }
+  const signInWithEmail = (emailAddress: string) => {
+    attemptRef.current += 1;
+    // Clerk's own email flow covers codes, passwords and new accounts; hide the providers.
+    clerk.openSignIn({
+      ...signInModalProps(),
+      initialValues: { emailAddress },
+      appearance: { elements: { socialButtonsRoot: "hidden", dividerRow: "hidden" } },
+    });
+  };
+
+  const signInWith = (method: Exclude<SignInMethod, "email">) => {
     void attempt((isCurrent) =>
       method === "passkey"
         ? signInWithPasskey(isCurrent)
@@ -249,66 +260,190 @@ function SignInPage({
     );
   };
 
-  const buttons = {
-    github: { label: gt`Sign in with GitHub`, icon: GitHubIcon },
-    google: { label: gt`Sign in with Google`, icon: GoogleIcon },
-    email: { label: gt`Sign in with email`, icon: MailIcon },
-    passkey: { label: gt`Sign in with a passkey`, icon: FingerprintPatternIcon },
-  } satisfies Record<SignInMethod, unknown>;
+  const visible = methods ?? likelyMethods();
+  const disabled = methods === undefined || busy;
+  const social = visible.filter((method) => method === "github" || method === "google");
+  const email = visible.includes("email");
+  const control =
+    "flex cursor-pointer items-center justify-center hover:brightness-94 active:translate-y-px disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-2 focus-visible:-outline-offset-2";
+  const field = cn(
+    styles.field,
+    "flex h-[54px] w-full items-center gap-3 bg-(--paper) rounded-2xl border border-(--edge)",
+  );
 
   return (
     <SidebarInset
       {...workspaceAreaProps("home", 1, gt`Welcome`)}
       role="main"
-      className="h-dvh min-h-0 overflow-hidden overscroll-y-none"
+      className="h-dvh min-h-0"
     >
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background">
-        {/* The desktop window only moves where CSS opts in, so keep a titlebar strip. */}
-        <WorkspacePageHeader electron />
-        {/* Short windows tighten spacing so Skip stays in view at the minimum window size. */}
-        <div className="flex min-h-0 flex-1 overflow-y-auto scrollbar-gutter-both px-5 pt-3 pb-10 [@media(max-height:30rem)]:pt-1 [@media(max-height:30rem)]:pb-3">
-          <div className="m-auto w-full max-w-98">
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-              <T>Welcome to NiloCode</T>
+      <div className="h-full overflow-y-auto scrollbar-gutter-both bg-(--paper) [--paper:#fff] dark:[--paper:#101010]">
+        <div
+          className={cn(
+            styles.page,
+            "grid h-full bg-(--paper) text-(--ink) [--edge:#dedede] [--ink:#101010] [--soft:#686868] dark:[--edge:#393939] dark:[--ink:#fff] dark:[--soft:#aaa] dark:[--invert:1]",
+          )}
+        >
+          <WelcomeHeader />
+          <div
+            aria-busy={disabled}
+            className="relative -top-[28px] m-auto w-[min(372px,100%-43px)] pt-2.25 pb-8.75 text-center [@media(max-width:550px),(max-height:760px)]:pt-1.5 [@media(max-width:550px),(max-height:760px)]:pb-4.25"
+          >
+            <img
+              src={mascot}
+              alt=""
+              draggable={false}
+              width="181"
+              height="173"
+              className={cn(
+                styles.mascot,
+                "mx-auto h-[173px] mix-blend-multiply dark:mix-blend-screen [@media(max-width:550px),(max-height:760px)]:h-auto [@media(max-width:550px),(max-height:760px)]:w-[149px]",
+              )}
+            />
+            <h1 lang="en" translate="no" className={cn(styles.wordmark, "mt-3.25 mb-2.25")}>
+              {/* oxlint-disable-next-line t3code/no-untranslated-copy -- Fixed lettering of the two-part NiloCode wordmark. */}
+              Nilo
+              {/* oxlint-disable-next-line t3code/no-untranslated-copy -- Fixed lettering of the two-part NiloCode wordmark. */}
+              <em>Code</em>
             </h1>
-            <p className="mt-2.5 text-sm text-muted-foreground [@media(max-height:30rem)]:mt-1.5">
-              <T>Sign in below for the best experience</T>
+            <p className="text-(--soft)">
+              <T>Sign in to your workspace</T>
             </p>
-            <div
-              className="mt-6 grid gap-2 [@media(max-height:30rem)]:mt-3 [@media(max-height:30rem)]:gap-1.5"
-              aria-busy={methods === undefined || busy}
-            >
-              {(methods ?? likelyMethods()).map((method) => {
-                const { label, icon: Icon } = buttons[method];
-                return (
-                  <Button
-                    key={method}
-                    variant="outline"
-                    size="lg"
-                    disabled={methods === undefined || busy}
-                    onClick={() => signInWith(method)}
-                  >
-                    <Icon aria-hidden className="mr-1" />
-                    <span className="flex-1 text-start">{label}</span>
-                  </Button>
-                );
-              })}
+            <div className="mt-8 grid gap-3.25 [@media(max-width:550px),(max-height:760px)]:mt-6.25">
+              {social.map((method) => (
+                <button
+                  type="button"
+                  key={method}
+                  disabled={disabled}
+                  onClick={() => signInWith(method)}
+                  className={cn(
+                    control,
+                    field,
+                    method === "github" &&
+                      "border-(--ink) bg-(--ink) text-(--paper) hover:opacity-90",
+                  )}
+                >
+                  {method === "github" ? (
+                    <>
+                      <svg
+                        width="23"
+                        height="23"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.1.82-.26.82-.58v-2.25c-3.32.72-4.02-1.4-4.02-1.4-.54-1.38-1.32-1.74-1.32-1.74-1.08-.74.08-.72.08-.72 1.2.09 1.83 1.23 1.83 1.23 1.06 1.83 2.79 1.3 3.47.99.11-.77.42-1.3.76-1.6-2.65-.3-5.43-1.32-5.43-5.9 0-1.3.46-2.37 1.23-3.2-.12-.3-.53-1.52.12-3.16 0 0 1-.32 3.28 1.22a11.4 11.4 0 0 1 5.97 0c2.28-1.54 3.28-1.22 3.28-1.22.65 1.64.24 2.86.12 3.16.77.83 1.23 1.9 1.23 3.2 0 4.59-2.79 5.6-5.45 5.9.43.37.81 1.1.81 2.22v3.27c0 .32.22.69.82.58A11.8 11.8 0 0 0 12 .5Z" />
+                      </svg>
+                      <T>Continue with GitHub</T>
+                    </>
+                  ) : (
+                    <>
+                      <img width="22" height="22" alt="" src={google} />
+                      <T>Continue with Google</T>
+                    </>
+                  )}
+                </button>
+              ))}
             </div>
-            <div className="mt-2 flex justify-center text-sm [@media(max-height:30rem)]:mt-0.5">
-              <InlineButton
-                tone="muted"
+            {email && (
+              <>
+                {social.length > 0 && (
+                  <div className="my-5.5 flex items-center gap-4.25 text-sm leading-[normal] text-(--soft) before:h-px before:flex-1 before:bg-(--edge) after:h-px after:flex-1 after:bg-(--edge)">
+                    <T>or</T>
+                  </div>
+                )}
+                <form
+                  className={cn(
+                    field,
+                    "group pr-2 pl-4.25 text-(--soft) focus-within:border-(--ink)",
+                  )}
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    if (!disabled)
+                      signInWithEmail(String(new FormData(event.currentTarget).get("email")));
+                  }}
+                >
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="4.5" width="20" height="15" rx="3" />
+                    <path d="m3 6 9 7 9-7" />
+                  </svg>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    disabled={disabled}
+                    autoComplete="email"
+                    aria-label={gt`Email address`}
+                    placeholder={gt`Email address`}
+                    className="min-w-0 flex-1 bg-transparent text-(--ink) outline-none placeholder:text-(--soft)"
+                  />
+                  <button
+                    type="submit"
+                    disabled={disabled}
+                    aria-label={gt`Continue with email`}
+                    className={cn(
+                      control,
+                      "size-[38px] rounded-thread bg-(--ink) text-(--paper) group-invalid:bg-(--edge) group-invalid:text-(--soft)",
+                    )}
+                  >
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                </form>
+              </>
+            )}
+            <div className="mt-5.25 flex items-center justify-between gap-3 text-sm leading-[normal] text-(--soft) [&_button:hover]:underline">
+              {visible.includes("passkey") && (
+                <button
+                  type="button"
+                  disabled={disabled}
+                  className={control}
+                  onClick={() => signInWith("passkey")}
+                >
+                  <T>Use a passkey</T>
+                </button>
+              )}
+              <button
+                type="button"
+                className={cn(control, "ml-auto")}
                 onClick={() => {
                   attemptRef.current += 1;
                   onSkip();
                 }}
-              >
-                {/* Always underlined; the span also gives Skip its 44px target. */}
-                <span className="flex min-h-11 items-center px-3 underline decoration-current/50 underline-offset-2 [@media(max-height:30rem)]:min-h-9">
-                  {gt`Skip for now`}
-                </span>
-              </InlineButton>
+              >{gt`Skip for now`}</button>
             </div>
           </div>
+          <footer className="px-4.75 pt-5.5 text-center text-(--soft) [&_a]:inline-block [&_a]:text-(--ink) [&_a]:underline">
+            <T>
+              {"By continuing, you agree to our "}
+              <a href="https://t3.codes/terms-of-service" target="_blank" rel="noreferrer noopener">
+                Terms
+              </a>
+              {" and "}
+              <a href={PRIVACY_POLICY_URL} target="_blank" rel="noreferrer noopener">
+                Privacy Policy
+              </a>
+              .
+            </T>
+          </footer>
         </div>
       </div>
     </SidebarInset>

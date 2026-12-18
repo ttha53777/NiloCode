@@ -10323,7 +10323,7 @@
   "7cb779231e4f820f": "Parowanie z tym środowiskiem",
   "99858026f977832b": "Sprawdzanie linku parowania i przygotowywanie Twojej sesji.",
   "fc03a0237e29235f": "Sparuj z tym środowiskiem",
-  "4135d4b702fde4fb": "Wklej jednorazowy token lub sekret parowania",
+  "2103e4ef1085431b": "Token parowania",
   "e9e3ed9c04e0efe7": "Parowanie...",
   "05327c6d878240e2": "Ten jednorazowy token parowania został już przesłany. Poproś o nowy link parowania.",
   "82a09ed05494de55": "Łączenie z tym backendem.",
@@ -10337,7 +10337,6 @@
   "62c756d18cdfaa1a": "Parowanie nie powiodło się",
   "d3d17822e1244e3f": "Dodać ten backend?",
   "a27785e04cae4305": "Parowanie backendu",
-  "8049e9ba2e8b4867": "Token parowania",
   "4f7aa9206a014532": [
     "Host:",
     " ",
@@ -14230,6 +14229,7 @@
   "be77eeb30301c795": "Kopiuj kod",
   "334f545e31230af8": "Inne sposoby logowania",
   "082d6b5048cbd8b4": "Użyj terminala",
+  "e064306a7df01b15": "Wstecz",
   "d3552539c76d387a": "Osiągnięto limit skanowania. Niektóre projekty lub rozmowy mogą nie zostać uwzględnione.",
   "27e2c59b9e59f246": "To połączenie nie może importować projektów ani historii wątków.",
   "6ac430698dc9d51d": "Kończenie konfiguracji",
@@ -14250,7 +14250,9 @@
   "b56e9401514cd4dd": "Nie udało się ukończyć konfiguracji",
   "33d42c9d59f5feb3": "Nie udało się zapisać ustawień. Spróbuj ponownie.",
   "271368293f28803c": "Witamy",
-  "6736fa884520a914": "Projekty · gdy pierwszy agent będzie gotowy",
+  "da55f6746c32a579": "Tryb ciemny",
+  "5a61d2e3049f88ed": "Adres e-mail",
+  "5cc8a72654d365e9": "Kontynuuj przez e-mail",
   "20ef7845b99603bb": "Importowanie…",
   "e15b25bd53fb80a4": [
     [
@@ -14266,8 +14268,8 @@
   ],
   "642ecfa8af2c8496": "Zaimportuj wątki i rozpocznij",
   "ac9167d5a510730a": "Rozpocznij",
-  "6bb4f61dd7ada5b5": "Gotowe.",
-  "7d5509b89344d487": [
+  "5305bbc5e369b63b": ["Skonfiguruj swoich agentów na ", ["computer"], "."],
+  "39abe04ad82770ec": [
     [
       "count",
       "plural",
@@ -14279,9 +14281,6 @@
       }
     ]
   ],
-  "43849f5989514f7f": "Skonfiguruj swoich agentów.",
-  "5305bbc5e369b63b": ["Skonfiguruj swoich agentów na ", ["computer"], "."],
-  "379879dcccc4b8de": "Zainstaluj, zaloguj się, wklej kod.",
   "1c91c20dd24869e1": ["Nie udało się włączyć: ", ["agent"]],
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Włącz: ", ["agent"]],
@@ -14407,7 +14406,25 @@
     ]
   ],
   "e91952ce5869d80c": "teraz",
+  "ffbe82977ac985b8": "Projekty będą dostępne, gdy pierwszy agent będzie gotowy.",
   "216ab7514aea1d61": "Rozpocznij bez agenta",
+  "e05f499da3643347": [
+    "Wszystko ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "gotowe."
+    }
+  ],
+  "ea9ff1591202d672": [
+    "Skonfiguruj ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "agentów"
+    }
+  ],
+  "90879d5d34aeca54": "Zainstaluj agenta i zaloguj się, aby rozpocząć.",
   "128a03d869e31d79": [
     "NiloCode zbiera pseudonimowe dane o użytkowaniu produktu, aby ulepszać aplikację. Jak z tego zrezygnować, opisuje",
     " ",
@@ -14418,7 +14435,6 @@
     },
     "."
   ],
-  "3ea437f214bc0c1d": "Wstecz",
   "b33f35083757b42c": [
     "Zobacz",
     " ",
@@ -14490,7 +14506,7 @@
     "w tym terminalu."
   ],
   "9d9b9624c7bd95df": "Inne foldery",
-  "cf0f6af764c149e2": [
+  "a5b0187b7eaf4657": [
     "Dodano do ",
     {
       "i": 1,
@@ -14505,7 +14521,7 @@
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "35f7006723c9164b": [
     "Używaj ",
     {
       "t": "code",
@@ -19875,7 +19891,26 @@
   "5970e844f127f37f": "Usuń pobrane środowisko uruchomieniowe",
   "b539d9ac22f1d10e": "Ponów sprawdzanie statusu konfiguracji",
   "47707c446d5d4f6b": "Pomiń na razie",
-  "ded16254216379cf": "Witamy w NiloCode",
+  "3a47965cf2f753a6": "Zaloguj się do obszaru roboczego",
+  "516637ea4c604cd7": "Kontynuuj przez GitHub",
+  "64954452ec7312dc": "Kontynuuj przez Google",
+  "25e5fbe77d7cc75c": "lub",
+  "3329d72bed6d2288": "Użyj klucza dostępu",
+  "e6c3fbf1acc7f2e6": [
+    "Kontynuując, akceptujesz ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "Warunki korzystania"
+    },
+    " i ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Politykę prywatności"
+    },
+    "."
+  ],
   "b745d481a18e6108": "Wył.",
   "66767f7dc1521327": "Odczyt pull requestów",
   "37db37a785bc7fb1": "Odczyt i działanie",
@@ -21414,10 +21449,6 @@
   "2cc1ee6977e4b43a": "Zatwierdź aplikację na GitHubie, aby dokończyć logowanie.",
   "7979a498bb621ce5": "Znacznie wyższy limit zapytań API GitHuba niż token osobisty lub login gh.",
   "f3884f4e29e50718": "Zaloguj się przez GitHub",
-  "f932a5c20cca3fa7": "Zaloguj się poniżej, aby w pełni korzystać z aplikacji",
-  "4ce0ed431793c08c": "Zaloguj się przez Google",
-  "ac1c9d60f51adb0b": "Zaloguj się przez e-mail",
-  "02b46c0369b573ca": "Zaloguj się kluczem dostępu",
   "0bf62ec4a057e34d": "Nie udało się zalogować",
   "32597d36fc24d5f2": "Spróbuj ponownie lub pomiń na razie.",
   "c97e21dd6897fa79": [

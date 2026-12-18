@@ -31,21 +31,13 @@ import {
 } from "@t3tools/contracts";
 import { Link, useBlocker } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
-import {
-  CheckIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  FolderSearchIcon,
-  PlusIcon,
-  SmartphoneIcon,
-  TerminalIcon,
-} from "lucide-react";
+import { CheckIcon, ChevronRightIcon, TerminalIcon } from "lucide-react";
 import { msg, T, useGT, useLocale, useMessages, Var, plural, part } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";
 import { MOBILE_APP_URL } from "../../branding";
-import { isElectron } from "../../env";
+
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
 import { useCloudLinkState } from "../../cloud/cloudLinkState";
@@ -118,14 +110,16 @@ import {
   useWelcomeSetup,
 } from "./WelcomeAgentSetup";
 import { ACPRegistryIcon } from "../Icons";
-import { Button, InlineButton } from "../ui/button";
+import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
 import { QRCodeSvg } from "../ui/qr-code";
 import { ScrollArea } from "../ui/scroll-area";
 import { SidebarInset } from "../ui/sidebar";
 import { toastManager } from "../ui/toast";
-import { WorkspacePageHeader } from "../WorkspacePageHeader";
+import { WelcomeHeader } from "./WelcomeHeader";
+import mascot from "../../assets/nilo-welcome.png";
+import styles from "./WelcomePage.module.css";
 import { cn } from "../../lib/utils";
 import { formatRelativeTime } from "../../timestampFormat";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
@@ -301,11 +295,13 @@ export function WelcomePage({
     projectImport.setSelectedKeys(new Set(selected.map((candidate) => candidate.key)));
     void projectImport.runImport(selected);
   };
+  const goBack = () => {
+    if (!isImporting && !holdPageRef.current) onCancel?.();
+  };
   const cancelable = onCancel !== undefined;
   const cancel = useEffectEvent((event: KeyboardEvent) => {
     if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
-    if (isImporting || holdPageRef.current) return;
-    onCancel?.();
+    goBack();
   });
   // On window so popups and the sign-in terminal, which handle Escape on document, go first.
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- listens for Escape anywhere on the page, including with nothing focused
@@ -321,11 +317,23 @@ export function WelcomePage({
       role="main"
       className="h-dvh min-h-0 overflow-hidden overscroll-y-none"
     >
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background">
-        {/* The desktop window only moves where CSS opts in, so keep a titlebar strip. */}
-        {isElectron ? <WorkspacePageHeader electron /> : null}
-        <div className="min-h-0 flex-1 overflow-y-auto scrollbar-gutter-both">
-          <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-6 pt-12 pb-8 sm:pt-20">
+      <div className="h-full overflow-y-auto scrollbar-gutter-both bg-(--paper) [--paper:#fff] dark:[--paper:#101010]">
+        <div
+          className={cn(
+            styles.page,
+            "grid min-h-full grid-rows-[auto_1fr] text-(--ink) [--edge:#dedede] [--ink:#101010] [--soft:#686868] dark:[--edge:#393939] dark:[--ink:#fff] dark:[--soft:#aaa] dark:[--invert:1]",
+          )}
+        >
+          <WelcomeHeader setup onBack={cancelable ? goBack : undefined} disabled={isImporting} />
+          <div className={styles.content}>
+            <img
+              src={mascot}
+              alt=""
+              width="96"
+              height="92"
+              draggable={false}
+              className={cn(styles.mascot, "mix-blend-multiply dark:mix-blend-screen")}
+            />
             <AgentsSection
               environmentId={environmentId}
               label={label}
@@ -353,44 +361,38 @@ export function WelcomePage({
               </div>
             ) : null}
             {projectsOpen && showPhone ? <PhoneSection environmentId={environmentId} /> : null}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-              {projectsOpen ? (
-                <span />
-              ) : (
-                <span className="text-sm text-muted-foreground/60">
-                  {gt`Projects · after your first agent is ready`}
-                </span>
-              )}
-              <div className="flex items-center gap-3">
-                {onCancel === undefined ? null : (
-                  <InlineButton tone="muted" disabled={isImporting} onClick={onCancel}>
-                    <T context="verb, leaves without importing">Back</T>
-                  </InlineButton>
-                )}
-                {agentReady ? null : (
-                  <InlineButton tone="muted" disabled={isImporting} onClick={start}>
-                    <T>Start without an agent</T>
-                  </InlineButton>
-                )}
-                <Button disabled={!agentReady || isImporting} onClick={start}>
-                  {isImporting
-                    ? selected.length > 0
-                      ? gt`Importing…`
-                      : gt`Starting…`
-                    : newCount > 0
-                      ? gt`${plural(
-                          { count: newCount },
-                          {
-                            one: part`Import ${{ count: newCount }} project and start`,
-                            other: part`Import ${{ count: newCount }} projects and start`,
-                          },
-                        )}`
-                      : selected.length > 0
-                        ? gt`Import threads and start`
-                        : gt({ context: "verb, finishes setup" })`Start`}
-                </Button>
-              </div>
-            </div>
+            {!projectsOpen && (
+              <p className={styles.locked}>
+                <T>Projects unlock when your first agent is ready.</T>
+              </p>
+            )}
+            <button
+              type="button"
+              className={styles.start}
+              disabled={!agentReady || isImporting}
+              onClick={start}
+            >
+              {isImporting
+                ? selected.length > 0
+                  ? gt`Importing…`
+                  : gt`Starting…`
+                : newCount > 0
+                  ? gt`${plural(
+                      { count: newCount },
+                      {
+                        one: part`Import ${{ count: newCount }} project and start`,
+                        other: part`Import ${{ count: newCount }} projects and start`,
+                      },
+                    )}`
+                  : selected.length > 0
+                    ? gt`Import threads and start`
+                    : gt({ context: "verb, finishes setup" })`Start`}
+            </button>
+            {!agentReady && (
+              <button type="button" className={styles.skip} disabled={isImporting} onClick={start}>
+                <T>Start without an agent</T>
+              </button>
+            )}
             <TelemetryNotice environmentId={environmentId} />
           </div>
         </div>
@@ -399,44 +401,37 @@ export function WelcomePage({
   );
 }
 
-/** A bright first sentence and a muted second one, as on the phone's Welcome. */
 function WelcomeHeadline({
   readyCount,
   label,
-  action,
 }: {
   readonly readyCount: number;
-  // Another computer's name; the primary computer needs none.
   readonly label: string | null;
-  // Sits at the end of the headline, such as Set up all.
-  readonly action: ReactNode;
 }) {
   const gt = useGT();
-  const [bright, muted] =
-    readyCount > 0
-      ? [
-          gt`You're set.`,
-          gt`${plural(
-            { count: readyCount },
-            {
-              one: part`${{ count: readyCount }} agent ready.`,
-              other: part`${{ count: readyCount }} agents ready.`,
-            },
-          )}`,
-        ]
-      : [
-          label === null
-            ? gt`Set up your agents.`
-            : gt`Set up your agents on ${{ computer: label }}.`,
-          gt`Install, sign in, paste a code.`,
-        ];
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-        {bright} <span className="text-muted-foreground">{muted}</span>
+    <>
+      <h1 className={styles.heading}>
+        {readyCount > 0 ? (
+          <T>
+            You’re <em>set.</em>
+          </T>
+        ) : label === null ? (
+          <T>
+            Set up your <em>agents</em>
+          </T>
+        ) : (
+          gt`Set up your agents on ${{ computer: label }}.`
+        )}
       </h1>
-      {action}
-    </div>
+      <p className={styles.subtitle} aria-live="polite">
+        {readyCount > 0 ? (
+          gt`${plural({ count: readyCount }, { one: part`${{ count: readyCount }} agent is ready.`, other: part`${{ count: readyCount }} agents are ready.` })}`
+        ) : (
+          <T>Install an agent and sign in to get started.</T>
+        )}
+      </p>
+    </>
   );
 }
 
@@ -444,12 +439,12 @@ function TelemetryNotice({ environmentId }: { readonly environmentId: Environmen
   const messages = useMessages();
   const telemetryOff = managedTelemetryOffMessage(useManagedPolicy(environmentId), messages);
   return (
-    <p className="mt-auto pt-12 text-2xs leading-relaxed text-muted-foreground/70">
+    <p className={styles.notice}>
       {telemetryOff === undefined ? (
         <T>
           NiloCode collects pseudonymous product usage data to improve the app. To opt out, see the{" "}
           <a
-            className="underline decoration-current/40 underline-offset-2 hover:text-muted-foreground"
+            className="underline underline-offset-2"
             href={PRIVACY_POLICY_URL}
             target="_blank"
             rel="noreferrer noopener"
@@ -464,7 +459,7 @@ function TelemetryNotice({ environmentId }: { readonly environmentId: Environmen
           <T>
             See the{" "}
             <a
-              className="underline decoration-current/40 underline-offset-2 hover:text-muted-foreground"
+              className="underline underline-offset-2"
               href={PRIVACY_POLICY_URL}
               target="_blank"
               rel="noreferrer noopener"
@@ -479,20 +474,25 @@ function TelemetryNotice({ environmentId }: { readonly environmentId: Environmen
   );
 }
 
-// Each part of the page is one band: its label on the left, its rows on the right.
 function WelcomeSection({
   title,
+  action,
+  after,
   children,
 }: {
   readonly title: string;
+  readonly action?: ReactNode;
+  readonly after?: ReactNode;
   readonly children: ReactNode;
 }) {
   return (
-    <section className="grid gap-x-10 border-b border-border/60 py-4 sm:grid-cols-[6rem_minmax(0,1fr)]">
-      <div className="flex items-center justify-between gap-2 sm:flex-col sm:items-start sm:justify-start">
-        <h2 className="text-sm leading-10 text-muted-foreground">{title}</h2>
+    <section className={styles.section}>
+      <div className="mb-2.25 flex items-center justify-between gap-3">
+        <h2>{title}</h2>
+        {action}
       </div>
-      <div className="min-w-0">{children}</div>
+      <div className={styles.panel}>{children}</div>
+      {after}
     </section>
   );
 }
@@ -690,36 +690,31 @@ function AgentsSection({
   }, [bannerAgentListed, canSetUp, setup, setupInstanceId]);
 
   const settingsAction = (provider: ServerProvider, actionLabel: string) => (
-    <Button
-      size="xs"
-      variant="outline"
+    <Link
+      className={styles.small}
+      to="/settings/providers"
+      search={{ environmentId, instanceId: provider.instanceId }}
       aria-label={gt`${{ action: actionLabel }}: ${{ agent: agentName(provider) }}`}
-      render={
-        <Link
-          to="/settings/providers"
-          search={{ environmentId, instanceId: provider.instanceId }}
-        />
-      }
     >
       {actionLabel}
-    </Button>
+    </Link>
   );
 
-  // One action per agent, the same in the list and in the grid.
+  // One action per agent in both the primary and expanded lists.
   const actionFor = (provider: ServerProvider) => {
     const state = stateOf(provider);
     const name = agentName(provider);
     if (state === "disabled") {
       return (
-        <Button
-          size="xs"
-          variant="outline"
+        <button
+          type="button"
+          className={styles.small}
           aria-label={gt`Turn on: ${{ agent: name }}`}
           disabled={!canManageProviders || serverConfig === null}
           onClick={() => void turnOn(provider, false)}
         >
           <T>Turn on</T>
-        </Button>
+        </button>
       );
     }
     // Settings updates a broken CLI the way it was installed, including a custom binary path.
@@ -763,26 +758,26 @@ function AgentsSection({
 
   return (
     <>
-      <WelcomeHeadline
-        readyCount={readyCount}
-        label={isPrimary ? null : label}
+      <WelcomeHeadline readyCount={readyCount} label={isPrimary ? null : label} />
+      <WelcomeSection
+        title={gt`Agents`}
+        after={isPrimary ? <CliPathSetup /> : null}
         action={
           toSetUp.length > 1 ? (
-            <Button
-              size="sm"
-              variant="outline"
+            <button
+              type="button"
+              className={styles.small}
               disabled={
                 !canSetUp || toSetUp.every((provider) => setup.queue.includes(provider.instanceId))
               }
               onClick={() => setup.start(toSetUp.map((provider) => provider.instanceId))}
             >
               <T>Set up all</T>
-            </Button>
+            </button>
           ) : null
         }
-      />
-      <div className="mt-10 border-t border-border/60">
-        <WelcomeSection title={gt`Agents`}>
+      >
+        <div className={styles.entries}>
           {firstClass.map((provider) => (
             <SetupAgentRow
               key={provider.instanceId}
@@ -828,23 +823,12 @@ function AgentsSection({
             </p>
           ))}
           <Collapsible open={showMore} onOpenChange={setMoreOpen}>
-            <CollapsibleTrigger className="group flex min-h-10 w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
-              <RowIcon>
-                <PlusIcon className="size-4" />
-              </RowIcon>
-              <span
-                className={cn(
-                  "text-sm group-hover:text-foreground",
-                  listsAgents ? "text-muted-foreground" : "text-foreground",
-                )}
-              >
-                {listsAgents ? gt`Add more agents` : gt`Set up an agent`}
-              </span>
+            <CollapsibleTrigger data-agent-picker>
+              <span>{listsAgents ? gt`Add more agents` : gt`Set up an agent`}</span>
               {showMore ? null : <AgentLogoStack providers={available} acp={acpAllowed} />}
-              <ChevronDownIcon className="ml-auto size-4 text-muted-foreground group-data-panel-open:rotate-180" />
             </CollapsibleTrigger>
-            <CollapsiblePanel>
-              <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+            <CollapsiblePanel animate={false}>
+              <div className={styles.entries}>
                 {available.map((provider) => (
                   <AgentRow
                     key={provider.instanceId}
@@ -856,56 +840,55 @@ function AgentsSection({
                 ))}
               </div>
               {acpAllowed ? (
-                <div className="flex min-h-9 items-center gap-3">
+                <div className="flex min-h-14 items-center gap-3">
                   <RowIcon>
                     <ACPRegistryIcon className="size-4" />
                   </RowIcon>
                   <span className="min-w-0 flex-1 text-sm text-muted-foreground">
                     <T>More agents in the ACP Registry</T>
                   </span>
-                  <Button
-                    size="xs"
-                    variant="outline"
+                  <button
+                    type="button"
+                    className={styles.small}
                     disabled={!canManageProviders}
                     onClick={() => setAddingProvider(true)}
                   >
                     <T>Browse</T>
-                  </Button>
+                  </button>
                 </div>
               ) : null}
             </CollapsiblePanel>
           </Collapsible>
-          {isPrimary ? <CliPathSetup /> : null}
-          {terminalSession !== null ? (
-            <AgentInstallTerminal
-              key={`${terminalSession.environmentId}:${terminalSession.providerInstanceId}:${terminalSession.command}`}
-              session={terminalSession}
-              onCommandFinished={() =>
-                void refreshProviders({
-                  environmentId,
-                  input: { instanceId: terminalSession.providerInstanceId },
-                })
-              }
-              onClose={() => closeTerminalFor(terminalSession.providerInstanceId)}
-            />
-          ) : null}
-          {addingProvider ? (
-            <AddProviderInstanceDialog
-              open
-              environmentId={environmentId}
-              environmentLabel={label}
-              showMoreProviders
-              onOpenChange={setAddingProvider}
-              offerChatGptAccount={false}
-              onCreated={(_instanceId, driver) => {
-                void refreshProviders({ environmentId, input: {} });
-                // A new Claude Code, Codex, or Pi instance can bring more history to import.
-                if (isImportSource(driver)) onImportSourceEnabled();
-              }}
-            />
-          ) : null}
-        </WelcomeSection>
-      </div>
+        </div>
+        {terminalSession !== null ? (
+          <AgentInstallTerminal
+            key={`${terminalSession.environmentId}:${terminalSession.providerInstanceId}:${terminalSession.command}`}
+            session={terminalSession}
+            onCommandFinished={() =>
+              void refreshProviders({
+                environmentId,
+                input: { instanceId: terminalSession.providerInstanceId },
+              })
+            }
+            onClose={() => closeTerminalFor(terminalSession.providerInstanceId)}
+          />
+        ) : null}
+        {addingProvider ? (
+          <AddProviderInstanceDialog
+            open
+            environmentId={environmentId}
+            environmentLabel={label}
+            showMoreProviders
+            onOpenChange={setAddingProvider}
+            offerChatGptAccount={false}
+            onCreated={(_instanceId, driver) => {
+              void refreshProviders({ environmentId, input: {} });
+              // A new Claude Code, Codex, or Pi instance can bring more history to import.
+              if (isImportSource(driver)) onImportSourceEnabled();
+            }}
+          />
+        ) : null}
+      </WelcomeSection>
     </>
   );
 }
@@ -920,16 +903,16 @@ function AgentLogoStack({
 }) {
   if (providers.length === 0 && !acp) return null;
   return (
-    <span className="flex items-center gap-2 opacity-60 grayscale" aria-hidden>
+    <span className={styles.stack} aria-hidden>
       {providers.slice(0, 6).map((provider) => (
         <ProviderInstanceIcon
           key={provider.instanceId}
           driverKind={provider.driver}
           displayName={agentName(provider)}
-          iconClassName="size-3.5"
+          iconClassName="size-4.25"
         />
       ))}
-      {acp ? <ACPRegistryIcon className="size-3.5" /> : null}
+      {acp && providers.length === 0 ? <ACPRegistryIcon className="size-4" /> : null}
     </span>
   );
 }
@@ -976,10 +959,7 @@ function FindProjectsSection({
   if (importSourceCount === 0) return null;
   return (
     <WelcomeSection title={gt`Projects`}>
-      <div className="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-2 py-1">
-        <RowIcon>
-          <FolderSearchIcon className="size-4" />
-        </RowIcon>
+      <div className={styles.line}>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-medium text-foreground">
             <T>Bring in your projects</T>
@@ -991,11 +971,19 @@ function FindProjectsSection({
             </T>
           </span>
         </span>
-        <Button size="sm" variant="outline" disabled={disabled} onClick={() => void find()}>
+        <button
+          type="button"
+          className={styles.small}
+          disabled={disabled}
+          onClick={() => void find()}
+        >
           <T>Find my projects</T>
-        </Button>
+        </button>
       </div>
-      <label htmlFor={usageCheckboxId} className="flex items-center gap-3 py-1 ps-8 text-xs">
+      <label
+        htmlFor={usageCheckboxId}
+        className={cn(styles.line, "cursor-pointer border-t border-(--edge)")}
+      >
         <RowIcon>
           <Checkbox
             id={usageCheckboxId}
@@ -1004,7 +992,7 @@ function FindProjectsSection({
             onCheckedChange={(checked) => setIncludeUsage(Boolean(checked))}
           />
         </RowIcon>
-        <span className="text-muted-foreground">
+        <span className={cn(styles.detail, "min-w-0 flex-1")}>
           <T>
             Also show my usage stats from these agents, which can read their sign-in to check limits
           </T>
@@ -1125,9 +1113,9 @@ function ProjectsSection({
           </span>
         </label>
         {canWrite ? (
-          <Button
-            variant="ghost-muted"
-            size="xs"
+          <button
+            type="button"
+            className={styles.small}
             aria-expanded={reviewing}
             onClick={() => setReviewing((open) => !open)}
           >
@@ -1140,8 +1128,7 @@ function ProjectsSection({
                     other: part`Review all ${{ count: candidates.length }}`,
                   },
                 )}`}
-            <ChevronDownIcon className={cn("size-3.5", reviewing && "rotate-180")} />
-          </Button>
+          </button>
         ) : null}
       </div>
       {reviewing && canWrite ? (
@@ -1214,21 +1201,17 @@ function PhoneSection({ environmentId }: { readonly environmentId: EnvironmentId
   return (
     <WelcomeSection title={gt`Phone`}>
       <Collapsible open={open} onOpenChange={setOpen}>
-        <div className="flex min-h-10 items-center gap-3 py-1">
-          <RowIcon>
-            <SmartphoneIcon className="size-4" />
-          </RowIcon>
+        <div className={styles.line}>
           <span className="min-w-0 flex-1 text-sm font-medium text-foreground">
             <T>Use NiloCode on your phone</T>
           </span>
-          <CollapsibleTrigger render={<Button variant="ghost-muted" size="xs" />}>
+          <CollapsibleTrigger render={<button type="button" className={styles.small} />}>
             {open ? gt`Hide` : gt`Set up`}
-            <ChevronDownIcon className={cn("size-3.5", open && "rotate-180")} />
           </CollapsibleTrigger>
         </div>
         <CollapsiblePanel>
-          <div className="flex items-center gap-8 pt-2 pb-3 pl-8">
-            <ol className="min-w-0 flex-1 space-y-5">
+          <div className="flex flex-wrap items-center gap-3 border-t border-(--edge) py-3">
+            <ol className="min-w-40 flex-1 space-y-5">
               <PhoneStep step={1}>
                 <p className="text-sm text-foreground">
                   <T>Scan with your phone to get the app.</T>
@@ -1369,16 +1352,16 @@ function TerminalAction({
   const gt = useGT();
   const label = signIn ? gt`Sign in` : gt`Install`;
   return (
-    <Button
-      size="xs"
-      variant="outline"
+    <button
+      type="button"
+      className={cn(styles.small, "gap-1")}
       aria-label={gt`${{ action: label }}: ${{ agent: name }}`}
       disabled={disabled}
       onClick={onClick}
     >
       <TerminalIcon className="size-3.5" />
       {label}
-    </Button>
+    </button>
   );
 }
 
@@ -2166,27 +2149,35 @@ function CliPathSetup() {
   const setup = state?.pathSetup;
   if (!setup) return null;
   return (
-    <div className="flex min-h-10 items-center gap-3">
-      <RowIcon>
-        <TerminalIcon className="size-4" />
-      </RowIcon>
-      <p className="min-w-0 flex-1 text-sm text-muted-foreground">
+    <div className={styles.path}>
+      <p className="min-w-0 flex-1 wrap-anywhere">
         {setup.added ? (
           <T>
-            Added to <Var>{setup.file}</Var>. Open a new terminal to use{" "}
-            <code className="font-mono">t3</code>.
+            Added to{" "}
+            <Var>
+              <code>{setup.file}</code>
+            </Var>
+            . Open a new terminal to use <code className="font-mono">t3</code>.
           </T>
         ) : (
           <T>
-            Use <code className="font-mono">t3</code> from any terminal. Adds one line to{" "}
-            <Var>{setup.file}</Var>.
+            Use <code className="font-mono">t3</code> in any terminal. Adds a line to{" "}
+            <Var>
+              <code>{setup.file}</code>
+            </Var>
+            .
           </T>
         )}
       </p>
       {setup.added ? null : (
-        <Button size="xs" variant="outline" disabled={busy} onClick={() => run("addToPath")}>
+        <button
+          type="button"
+          className={styles.small}
+          disabled={busy}
+          onClick={() => run("addToPath")}
+        >
           <T>Add to PATH</T>
-        </Button>
+        </button>
       )}
     </div>
   );

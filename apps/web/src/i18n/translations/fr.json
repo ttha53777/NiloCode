@@ -9401,7 +9401,7 @@
   "7cb779231e4f820f": "Appairage avec cet environnement",
   "99858026f977832b": "Validation du lien d’appairage et préparation de votre session.",
   "fc03a0237e29235f": "Appairer avec cet environnement",
-  "4135d4b702fde4fb": "Collez un jeton à usage unique ou un secret d’appairage",
+  "2103e4ef1085431b": "Jeton d’appairage",
   "e9e3ed9c04e0efe7": "Appairage...",
   "05327c6d878240e2": "Ce jeton d’appairage à usage unique a déjà été envoyé. Demandez un nouveau lien d’appairage.",
   "82a09ed05494de55": "Connexion à ce backend.",
@@ -9415,7 +9415,6 @@
   "62c756d18cdfaa1a": "Échec de l’appairage",
   "d3d17822e1244e3f": "Ajouter ce backend ?",
   "a27785e04cae4305": "Backend d’appairage",
-  "8049e9ba2e8b4867": "Jeton d’appairage",
   "4f7aa9206a014532": [
     "Hôte :",
     " ",
@@ -13195,6 +13194,7 @@
   "be77eeb30301c795": "Copier le code",
   "334f545e31230af8": "Autres moyens de se connecter",
   "082d6b5048cbd8b4": "Utiliser un terminal",
+  "e064306a7df01b15": "Retour",
   "d3552539c76d387a": "Limite d’analyse atteinte. Certains projets ou certaines conversations peuvent manquer.",
   "27e2c59b9e59f246": "Cette connexion ne peut pas importer de projets ni d’historique de fils.",
   "6ac430698dc9d51d": "Finalisation de la configuration",
@@ -13213,7 +13213,9 @@
   "b56e9401514cd4dd": "Impossible de terminer la configuration",
   "33d42c9d59f5feb3": "Impossible d’enregistrer vos paramètres. Réessayez.",
   "271368293f28803c": "Bienvenue",
-  "6736fa884520a914": "Projets · après votre premier agent prêt",
+  "da55f6746c32a579": "Mode sombre",
+  "5a61d2e3049f88ed": "Adresse e-mail",
+  "5cc8a72654d365e9": "Continuer avec une adresse e-mail",
   "20ef7845b99603bb": "Import…",
   "e15b25bd53fb80a4": [
     [
@@ -13227,8 +13229,8 @@
   ],
   "642ecfa8af2c8496": "Importer les fils et commencer",
   "ac9167d5a510730a": "Commencer",
-  "6bb4f61dd7ada5b5": "C’est prêt.",
-  "7d5509b89344d487": [
+  "5305bbc5e369b63b": ["Configurez vos agents sur ", ["computer"], "."],
+  "39abe04ad82770ec": [
     [
       "count",
       "plural",
@@ -13238,9 +13240,6 @@
       }
     ]
   ],
-  "43849f5989514f7f": "Configurez vos agents.",
-  "5305bbc5e369b63b": ["Configurez vos agents sur ", ["computer"], "."],
-  "379879dcccc4b8de": "Installez, connectez-vous, collez un code.",
   "1c91c20dd24869e1": ["Impossible d’activer ", ["agent"]],
   "3389f948f6b748a9": [["action"], " : ", ["agent"]],
   "1f0fe4c400e5f57d": ["Activer : ", ["agent"]],
@@ -13336,7 +13335,25 @@
     ]
   ],
   "e91952ce5869d80c": "maintenant",
+  "ffbe82977ac985b8": "Les projets seront accessibles dès que votre premier agent sera prêt.",
   "216ab7514aea1d61": "Commencer sans agent",
+  "e05f499da3643347": [
+    "Tout est ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "prêt."
+    }
+  ],
+  "ea9ff1591202d672": [
+    "Configurez vos ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "agents"
+    }
+  ],
+  "90879d5d34aeca54": "Installez un agent et connectez-vous pour commencer.",
   "128a03d869e31d79": [
     "NiloCode collecte des données d’utilisation du produit pseudonymisées pour améliorer l’app. Pour vous désinscrire, consultez la",
     " ",
@@ -13347,7 +13364,6 @@
     },
     "."
   ],
-  "3ea437f214bc0c1d": "Retour",
   "b33f35083757b42c": [
     "Consultez la",
     " ",
@@ -13418,7 +13434,7 @@
     "dans ce terminal."
   ],
   "9d9b9624c7bd95df": "Autres dossiers",
-  "cf0f6af764c149e2": [
+  "a5b0187b7eaf4657": [
     "Ajouté à ",
     {
       "i": 1,
@@ -13433,7 +13449,7 @@
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "35f7006723c9164b": [
     "Utilisez ",
     {
       "t": "code",
@@ -18512,7 +18528,26 @@
   "5970e844f127f37f": "Supprimer l’environnement d’exécution téléchargé",
   "b539d9ac22f1d10e": "Revérifier le statut de la configuration",
   "47707c446d5d4f6b": "Passer pour l’instant",
-  "ded16254216379cf": "Bienvenue dans NiloCode",
+  "3a47965cf2f753a6": "Connectez-vous à votre espace de travail",
+  "516637ea4c604cd7": "Continuer avec GitHub",
+  "64954452ec7312dc": "Continuer avec Google",
+  "25e5fbe77d7cc75c": "ou",
+  "3329d72bed6d2288": "Utiliser une clé d’accès",
+  "e6c3fbf1acc7f2e6": [
+    "En continuant, vous acceptez nos ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "Conditions d’utilisation"
+    },
+    " et notre ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Politique de confidentialité"
+    },
+    "."
+  ],
   "b745d481a18e6108": "Désactivé",
   "66767f7dc1521327": "Lire les PR",
   "37db37a785bc7fb1": "Lire et agir",
@@ -20026,10 +20061,6 @@
   "2cc1ee6977e4b43a": "Approuvez l’app sur GitHub pour terminer la connexion.",
   "7979a498bb621ce5": "Une limite de débit de l’API GitHub bien plus élevée qu’avec un jeton personnel ou gh login.",
   "f3884f4e29e50718": "Se connecter avec GitHub",
-  "f932a5c20cca3fa7": "Connectez-vous ci-dessous pour une expérience optimale",
-  "4ce0ed431793c08c": "Se connecter avec Google",
-  "ac1c9d60f51adb0b": "Se connecter par e-mail",
-  "02b46c0369b573ca": "Se connecter avec une clé d’accès",
   "0bf62ec4a057e34d": "Connexion impossible",
   "32597d36fc24d5f2": "Réessayez ou passez cette étape pour l’instant.",
   "c97e21dd6897fa79": [

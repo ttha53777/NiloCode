@@ -42,6 +42,7 @@ import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { waitForQuerySettled } from "../../state/waitForQuerySettled";
+import styles from "./WelcomePage.module.css";
 import { CommandBlock } from "../CommandBlock";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { ProviderAuthCredentialsForm } from "../settings/ProviderAuthenticationSection";
@@ -89,41 +90,56 @@ export function AgentRowLayout({
   provider,
   detail,
   trailing,
+  install = null,
   compact = false,
 }: {
   readonly provider: ServerProvider;
   readonly detail: ReactNode;
   readonly trailing: ReactNode;
+  readonly install?: ProviderInstallState | null;
   readonly compact?: boolean;
 }) {
   const name = agentName(provider);
   return (
-    <div className={cn("flex items-center gap-3", compact ? "min-h-9" : "min-h-10 py-1")}>
-      <RowIcon>
+    <div className={cn(styles.agent, compact && styles.compact)}>
+      <div className="relative grid shrink-0 place-items-center" aria-hidden>
         <ProviderInstanceIcon
           driverKind={provider.driver}
           displayName={name}
-          iconClassName={compact ? "size-4" : "size-[18px]"}
+          iconClassName={cn(styles.logo)}
         />
-      </RowIcon>
+        {isInstallRunning(install) && (
+          <svg className={styles.meter} viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="20" />
+            <circle
+              cx="22"
+              cy="22"
+              r="20"
+              pathLength="100"
+              strokeDasharray="100"
+              strokeDashoffset={
+                install?.totalBytes
+                  ? 100 - Math.min(100, (100 * install.downloadedBytes) / install.totalBytes)
+                  : 72
+              }
+            />
+          </svg>
+        )}
+      </div>
       <div className="min-w-0 flex-1">
-        <span className={cn("block truncate text-sm text-foreground", !compact && "font-medium")}>
+        <span data-agent-name className={styles.name}>
           {name}
         </span>
-        {detail ? (
-          <div className="line-clamp-2 text-xs leading-relaxed break-words text-muted-foreground">
-            {detail}
-          </div>
-        ) : null}
+        {detail && <div className={styles.detail}>{detail}</div>}
       </div>
-      <div className="shrink-0">{trailing}</div>
+      {trailing}
     </div>
   );
 }
 
 export function ReadyMark() {
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-success-foreground">
+    <span className={styles.ready}>
       <CheckIcon className="size-3.5" />
       <T context="agent status">Ready</T>
     </span>
@@ -580,10 +596,7 @@ export function SetupAgentRow({
         : gt({ context: "agent setup status" })`Up next`;
     const detail =
       state === "ready" ? (
-        <span className="inline-flex items-center gap-1.5">
-          <ReadyMark />
-          {provider.auth.label ? <span>· {provider.auth.label}</span> : null}
-        </span>
+        provider.auth.label
       ) : installing ? (
         <InstallProgressText install={install} />
       ) : phase === "done" ? (
@@ -599,24 +612,37 @@ export function SetupAgentRow({
         gt`Not set up`
       );
     const trailing =
-      state === "ready" || waiting ? null : phase === "done" ? (
+      state === "ready" ? (
+        <ReadyMark />
+      ) : waiting ? (
+        <button
+          type="button"
+          className={styles.plain}
+          aria-label={gt`Cancel setup: ${{ agent: name }}`}
+          onClick={() => setup.cancel(instanceId)}
+        >
+          <T>Cancel</T>
+        </button>
+      ) : phase === "done" ? (
         settingsLink(
           provider.installed && provider.compatibilityAdvisory?.status === "broken"
             ? gt({ context: "verb, updates an agent CLI" })`Update`
             : gt`Details`,
         )
       ) : phase === "wait" ? null : (
-        <Button
-          size="xs"
-          variant={primary ? "default" : "outline"}
+        <button
+          type="button"
+          className={cn(styles.small, primary && styles.solid)}
           aria-label={gt`Set up ${{ agent: name }}`}
           disabled={!canSetUp}
           onClick={() => setup.start([instanceId])}
         >
           <T>Set up</T>
-        </Button>
+        </button>
       );
-    return <AgentRowLayout provider={provider} detail={detail} trailing={trailing} />;
+    return (
+      <AgentRowLayout provider={provider} detail={detail} install={install} trailing={trailing} />
+    );
   }
 
   return (
@@ -688,20 +714,17 @@ function OpenAgentSetup({
     <div>
       <AgentRowLayout
         provider={provider}
+        install={install}
         detail={
           <span className="inline-flex items-center gap-2">
             {gt`Step ${{ step: shown + 1 }} of ${{ total: steps.length }}`}
-            <span className="inline-flex gap-0.5" aria-hidden>
+            <span className="inline-flex gap-0.75" aria-hidden>
               {steps.map((step, index) => (
                 <span
                   key={step.kind}
                   className={cn(
-                    "h-0.5 w-4 rounded-full",
-                    index < current
-                      ? "bg-success"
-                      : index === current
-                        ? "bg-foreground"
-                        : "bg-border",
+                    "h-[3px] w-[15px] max-[520px]:w-[9px] rounded-full",
+                    index <= current ? "bg-foreground" : "bg-border",
                   )}
                 />
               ))}
@@ -709,17 +732,17 @@ function OpenAgentSetup({
           </span>
         }
         trailing={
-          <Button
-            size="xs"
-            variant="outline"
+          <button
+            type="button"
+            className={styles.plain}
             aria-label={gt`Cancel setup: ${{ agent: name }}`}
             onClick={() => setup.cancel(instanceId)}
           >
             <T>Cancel</T>
-          </Button>
+          </button>
         }
       />
-      <ol className="mb-3 ml-8 grid gap-3 pt-1">
+      <ol className={styles.steps}>
         {steps.map((step, index) => (
           <StepItem
             key={step.kind}
@@ -958,16 +981,6 @@ function StepBody({
       return (
         <>
           {title}
-          {running && install?.totalBytes ? (
-            <div className="mt-2 h-0.5 w-48 max-w-full rounded-full bg-border">
-              <div
-                className="h-0.5 rounded-full bg-foreground"
-                style={{
-                  width: `${Math.min(100, Math.round((install.downloadedBytes / install.totalBytes) * 100))}%`,
-                }}
-              />
-            </div>
-          ) : null}
           {failed ? (
             <p role="alert" className="mt-0.5 text-destructive">
               {startError ?? install?.message ?? gt`Could not install.`}

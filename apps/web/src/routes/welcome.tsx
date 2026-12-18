@@ -61,27 +61,29 @@ function WelcomeRouteView() {
   return (
     // Plain first-run setup only: a shortcut into one part of setup goes straight there.
     <DesktopSignInStep enabled={!reviewProjects && !resumeAgents && setupInstanceId === undefined}>
-      <WelcomePage
-        key={environmentId}
-        environmentId={environmentId}
-        reviewProjects={reviewProjects}
-        setupInstanceId={setupForEnvironment}
-        onCancel={
-          reviewProjects
-            ? () => void navigate({ to: "/settings/projects", replace: true })
-            : undefined
-        }
-        onDone={async (projectRef) => {
-          setDismissed(true);
-          if (projectRef !== undefined) {
-            await openNewThread(projectRef, { replace: true }).catch(() =>
-              navigate({ to: "/", replace: true }),
-            );
-            return;
+      {(backToSignIn) => (
+        <WelcomePage
+          key={environmentId}
+          environmentId={environmentId}
+          reviewProjects={reviewProjects}
+          setupInstanceId={setupForEnvironment}
+          onCancel={
+            reviewProjects
+              ? () => void navigate({ to: "/settings/projects", replace: true })
+              : backToSignIn
           }
-          await navigate({ to: "/", replace: true });
-        }}
-      />
+          onDone={async (projectRef) => {
+            setDismissed(true);
+            if (projectRef !== undefined) {
+              await openNewThread(projectRef, { replace: true }).catch(() =>
+                navigate({ to: "/", replace: true }),
+              );
+              return;
+            }
+            await navigate({ to: "/", replace: true });
+          }}
+        />
+      )}
     </DesktopSignInStep>
   );
 }
