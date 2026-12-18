@@ -3,6 +3,8 @@ import { create } from "zustand";
 export interface ThreadSelectionState {
   selectedThreadKeys: ReadonlySet<string>;
   anchorThreadKey: string | null;
+  /** Set by a long press: plain clicks toggle rows until the selection empties. */
+  selecting: boolean;
 }
 
 interface ThreadSelectionStore extends ThreadSelectionState {
@@ -14,6 +16,7 @@ interface ThreadSelectionStore extends ThreadSelectionState {
     orderedThreadKeys: readonly string[],
     openThreadKey?: string | null,
   ) => void;
+  holdSelectThread: (threadKey: string) => void;
   clearSelection: () => void;
   removeFromSelection: (threadKeys: readonly string[]) => void;
   hasSelection: () => boolean;
@@ -32,6 +35,7 @@ export function getThreadKeysToDeselectAfterDelete(
 export const useThreadSelectionStore = create<ThreadSelectionStore>((set, get) => ({
   selectedThreadKeys: EMPTY_SET,
   anchorThreadKey: null,
+  selecting: false,
 
   toggleThread: (threadKey, openThreadKey = null) => {
     set((state) => {
@@ -48,6 +52,20 @@ export const useThreadSelectionStore = create<ThreadSelectionStore>((set, get) =
       return {
         selectedThreadKeys: next,
         anchorThreadKey: next.has(threadKey) ? threadKey : keptAnchor,
+        selecting: state.selecting && next.size > 0,
+      };
+    });
+  },
+
+  holdSelectThread: (threadKey) => {
+    set((state) => {
+      const next = new Set(state.selectedThreadKeys);
+      if (next.has(threadKey)) next.delete(threadKey);
+      else next.add(threadKey);
+      return {
+        selectedThreadKeys: next,
+        anchorThreadKey: next.has(threadKey) ? threadKey : state.anchorThreadKey,
+        selecting: next.size > 0,
       };
     });
   },
@@ -85,7 +103,7 @@ export const useThreadSelectionStore = create<ThreadSelectionStore>((set, get) =
   clearSelection: () => {
     const state = get();
     if (state.selectedThreadKeys.size === 0 && state.anchorThreadKey === null) return;
-    set({ selectedThreadKeys: EMPTY_SET, anchorThreadKey: null });
+    set({ selectedThreadKeys: EMPTY_SET, anchorThreadKey: null, selecting: false });
   },
 
   removeFromSelection: (threadKeys) => {
@@ -105,7 +123,11 @@ export const useThreadSelectionStore = create<ThreadSelectionStore>((set, get) =
         state.anchorThreadKey !== null && toRemove.has(state.anchorThreadKey)
           ? null
           : state.anchorThreadKey;
-      return { selectedThreadKeys: next, anchorThreadKey: newAnchor };
+      return {
+        selectedThreadKeys: next,
+        anchorThreadKey: newAnchor,
+        selecting: state.selecting && next.size > 0,
+      };
     });
   },
 
