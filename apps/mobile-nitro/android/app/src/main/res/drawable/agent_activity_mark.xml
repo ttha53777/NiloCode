@@ -1,12 +1,12 @@
-<!-- The T3 mark, full bleed, so it renders as large as other apps' status bar icons. -->
+<!-- The NiloCode mark, full bleed, so it renders as large as other apps' status bar icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="120"
-    android:viewportHeight="120">
-    <group android:translateX="-2.5" android:translateY="-6">
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+    <group android:translateX="-22" android:translateY="-22">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M29.73,93V37H43.73L81.73,71.5V37H95.73V93H81.73L43.73,58.5V93Z" />
+            android:pathData="M34 56C34 48 41 38 48 41C55 45 58 43 64 35C77 18 102 25 102 52C102 76 78 104 52 104C31 104 17 86 28 67C31 62 34 61 34 56ZM80 56A4 4 0 1 0 72 56A4 4 0 1 0 80 56ZM96 50A4 4 0 1 0 88 50A4 4 0 1 0 96 50Z" />
     </group>
 </vector>

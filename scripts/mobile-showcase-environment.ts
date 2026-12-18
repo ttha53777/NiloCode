@@ -87,7 +87,7 @@ export function RemoteHandoffCard(props: { machine: string; latencyMs: number })
 const PROJECT_FAVICONS = {
   t3code: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <rect width="128" height="128" rx="10" fill="#000"/>
-  <path d="M29.73 93V37H43.73L81.73 71.5V37H95.73V93H81.73L43.73 58.5V93Z" fill="#fff"/>
+  <path d="M34 56C34 48 41 38 48 41C55 45 58 43 64 35C77 18 102 25 102 52C102 76 78 104 52 104C31 104 17 86 28 67C31 62 34 61 34 56ZM80 56A4 4 0 1 0 72 56A4 4 0 1 0 80 56ZM96 50A4 4 0 1 0 88 50A4 4 0 1 0 96 50Z" fill="#fff"/>
 </svg>`,
   react: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="15" fill="#20232a"/>

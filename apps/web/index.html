@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
@@ -439,10 +439,18 @@
         height: 96px;
       }
 
+      /* The doodle is black ink on white: multiply drops the white, and dark themes invert it. */
       #boot-shell-logo {
-        width: 64px;
-        height: 64px;
+        width: 92px;
+        height: 88px;
         object-fit: contain;
+        filter: grayscale(1) contrast(1.12);
+        mix-blend-mode: multiply;
+      }
+
+      html.dark #boot-shell-logo {
+        filter: grayscale(1) contrast(1.12) invert(1);
+        mix-blend-mode: screen;
       }
 
       #boot-shell-progress {
@@ -741,7 +749,7 @@
     <div id="root">
       <div id="boot-shell">
         <div id="boot-shell-card" aria-label="NiloCode splash screen">
-          <img id="boot-shell-logo" src="/apple-touch-icon.png" alt="NiloCode" />
+          <img id="boot-shell-logo" src="/nilo-mascot.png" alt="NiloCode" />
           <div id="boot-shell-progress" hidden>
             <p id="boot-shell-progress-title">Finishing update</p>
             <div id="boot-shell-progress-track" aria-hidden="true">
