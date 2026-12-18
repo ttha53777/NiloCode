@@ -19244,6 +19244,7 @@
   "87925bc70e6eb4fb": "Restablecer clonar en carpetas del host al valor predeterminado",
   "487cb8e319034ca3": "Posponer",
   "c83302e59dd9c71f": "Resolver",
+  "dda0b75fc5854fda": "Eliminar",
   "537b13fd9a0e132a": "Reanuda automáticamente los hilos cuando se restablecen sus límites de uso. Puedes cancelar la reanudación automática en cada hilo.",
   "a2311e0445c5d648": "Pospone los hilos hasta que se restablezcan sus límites de uso. Activa la reanudación automática para que el agente continúe tras el restablecimiento.",
   "c3f360650bc87130": "Resolver automáticamente",

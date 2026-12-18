@@ -19025,6 +19025,7 @@
   "87925bc70e6eb4fb": "Reset clone into host folders to default",
   "487cb8e319034ca3": "Snooze",
   "c83302e59dd9c71f": "Settle",
+  "dda0b75fc5854fda": "Delete",
   "537b13fd9a0e132a": "Automatically resume threads when their usage limits reset. You can cancel auto-resume in each thread.",
   "a2311e0445c5d648": "Snooze threads until their usage limits reset. Enable auto-resume to continue the agent after the reset.",
   "c3f360650bc87130": "Auto-settle",

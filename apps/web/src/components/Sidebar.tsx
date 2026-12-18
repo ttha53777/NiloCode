@@ -79,7 +79,15 @@ import {
 } from "@t3tools/contracts";
 import { resolveListedAncestorThreadRef } from "@t3tools/client-runtime/state/threads";
 
-import { CheckIcon, ChevronDownIcon, ClockIcon, EllipsisIcon, PlusIcon, XIcon } from "lucide-react";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  ClockIcon,
+  EllipsisIcon,
+  PlusIcon,
+  Trash2Icon,
+  XIcon,
+} from "lucide-react";
 import { contextMenuSourceOf } from "../contextMenuSource";
 import { Button } from "./ui/button";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
@@ -997,13 +1005,15 @@ function selectionActions(
   };
 }
 
+type SelectionBarAction = "snooze" | "settle" | "delete";
+
 function SidebarSelectionBar(props: {
   threadByKey: ReadonlyMap<string, EnvironmentThreadShell>;
   configs: ReadonlyMap<EnvironmentId, EnvironmentServerConfig>;
   onAction: (
     position: { x: number; y: number },
     source: ContextMenuSource,
-    action?: "snooze" | "settle",
+    action?: SelectionBarAction,
   ) => void;
 }) {
   const gt = useGT();
@@ -1011,7 +1021,7 @@ function SidebarSelectionBar(props: {
   const clear = useThreadSelectionStore((state) => state.clearSelection);
   const threads = [...selected].flatMap((key) => props.threadByKey.get(key) ?? []);
   const count = threads.length;
-  if (count < 2) return null;
+  if (count === 0) return null;
   const { canSettle, canSnoozeSelection } = selectionActions(threads, props.configs);
   const actions = [
     {
@@ -1021,13 +1031,19 @@ function SidebarSelectionBar(props: {
       disabled: !canSnoozeSelection || !canOperateThreads(threads, true),
     },
     { action: "settle", label: gt`Settle`, Icon: CheckIcon, disabled: !canSettle },
+    {
+      action: "delete",
+      label: gt`Delete`,
+      Icon: Trash2Icon,
+      disabled: !canOperateThreads(threads),
+    },
     { action: undefined, label: gt`More`, Icon: EllipsisIcon, disabled: false },
     { action: "clear", label: gt`Clear selection`, Icon: XIcon, disabled: false },
   ] as const;
   return (
     <div
       data-thread-selection-safe
-      className="z-10 mx-2.5 mb-2.75 flex shrink-0 items-center gap-0.5 rounded-xl bg-(--sidebar-menu) px-1.5 py-1.25 ps-3 shadow-(--sidebar-menu-shadow)"
+      className="z-10 mx-2.5 mb-2.75 flex shrink-0 items-center gap-0.5 rounded-xl bg-(--sidebar-menu) px-1.5 py-1.25 ps-3 shadow-(--sidebar-menu-shadow) motion-safe:animate-step-in"
     >
       <span className="min-w-0 flex-1 truncate text-thread-control font-semibold tabular-nums">
         {gt`${plural({ count }, { one: part`${{ count }} selected`, other: part`${{ count }} selected` })}`}
@@ -1038,7 +1054,7 @@ function SidebarSelectionBar(props: {
           label={label}
           render={
             <Button
-              variant="ghost"
+              variant={action === "delete" ? "ghost-destructive" : "ghost"}
               size="icon-sm"
               aria-label={label}
               disabled={disabled}
@@ -1852,6 +1868,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     if (isModClick) {
       event.preventDefault();
       toggleThreadSelection(threadKey, openThreadKey);
+      return;
+    }
+    const selection = useThreadSelectionStore.getState();
+    // Selected threads can vanish (deleted elsewhere), leaving nothing on screen to show the mode.
+    if (
+      selection.selecting &&
+      [...selection.selectedThreadKeys].some((key) => threadByKeyRef.current.has(key))
+    ) {
+      event.preventDefault();
+      toggleThreadSelection(threadKey);
       return;
     }
     if (event.shiftKey) {
@@ -3037,7 +3063,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     async (
       position: { x: number; y: number },
       source: ContextMenuSource,
-      action?: "snooze" | "settle",
+      action?: SelectionBarAction,
     ) => {
       const api = readLocalApi();
       if (!api) return;
@@ -3112,74 +3138,82 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         },
       ];
       const groups = joinableGroups(selectedThreads);
-      const clicked = await settlePromise(() =>
-        api.contextMenu.show(
-          // Same groups as the single-thread menu: status, edit and organize, remove.
-          action === "snooze"
-            ? snoozeItems
-            : joinMenuGroups([
-                [
-                  ...(unpinMenuItem
-                    ? [{ ...unpinMenuItem, disabled: !canOperateThreads(pinnedSelectedThreads) }]
-                    : []),
-                  ...(canSnoozeSelection
-                    ? [
-                        {
-                          id: "snooze",
-                          label: gt`Snooze (${{ count }})`,
-                          disabled: !canOperateThreads(selectedThreads, true),
-                          children: snoozeItems,
-                        },
-                      ]
-                    : []),
-                  {
-                    id: "settle",
-                    label: gt`Settle (${{ count: settlingThreads.length }})`,
-                    disabled: !canSettle,
-                  },
-                  ...(markUnreadThreads.length > 0
-                    ? [
-                        {
-                          id: "mark-unread",
-                          label: gt`Mark unread (${{ count: markUnreadThreads.length }})`,
-                        },
-                      ]
-                    : []),
-                ],
-                [
-                  ...(titleRegenerationMenuItem
-                    ? [
-                        {
-                          ...titleRegenerationMenuItem,
-                          disabled:
-                            titleRegenerationMenuItem.disabled ||
-                            !canOperateThreads(regeneratableTitleThreads),
-                        },
-                      ]
-                    : []),
-                  ...(groups
-                    ? buildGroupMenuItems(
-                        {
-                          grouped: selectedThreads.some((thread) => thread.group),
-                          groups,
-                          disabled: !canOperateThreads(selectedThreads),
-                        },
-                        messages,
-                      )
-                    : []),
-                ],
-                [
-                  {
-                    id: "delete",
-                    label: gt`Delete (${{ count }})`,
-                    destructive: true,
-                    disabled: !canOperateThreads(selectedThreads),
-                  },
-                ],
-              ]),
-          position,
-          source,
-        ),
+      // The bar's Delete goes straight to the menu's delete path.
+      const clicked = await settlePromise(async () =>
+        action === "delete"
+          ? "delete"
+          : api.contextMenu.show(
+              // Same groups as the single-thread menu: status, edit and organize, remove.
+              action === "snooze"
+                ? snoozeItems
+                : joinMenuGroups([
+                    [
+                      ...(unpinMenuItem
+                        ? [
+                            {
+                              ...unpinMenuItem,
+                              disabled: !canOperateThreads(pinnedSelectedThreads),
+                            },
+                          ]
+                        : []),
+                      ...(canSnoozeSelection
+                        ? [
+                            {
+                              id: "snooze",
+                              label: gt`Snooze (${{ count }})`,
+                              disabled: !canOperateThreads(selectedThreads, true),
+                              children: snoozeItems,
+                            },
+                          ]
+                        : []),
+                      {
+                        id: "settle",
+                        label: gt`Settle (${{ count: settlingThreads.length }})`,
+                        disabled: !canSettle,
+                      },
+                      ...(markUnreadThreads.length > 0
+                        ? [
+                            {
+                              id: "mark-unread",
+                              label: gt`Mark unread (${{ count: markUnreadThreads.length }})`,
+                            },
+                          ]
+                        : []),
+                    ],
+                    [
+                      ...(titleRegenerationMenuItem
+                        ? [
+                            {
+                              ...titleRegenerationMenuItem,
+                              disabled:
+                                titleRegenerationMenuItem.disabled ||
+                                !canOperateThreads(regeneratableTitleThreads),
+                            },
+                          ]
+                        : []),
+                      ...(groups
+                        ? buildGroupMenuItems(
+                            {
+                              grouped: selectedThreads.some((thread) => thread.group),
+                              groups,
+                              disabled: !canOperateThreads(selectedThreads),
+                            },
+                            messages,
+                          )
+                        : []),
+                    ],
+                    [
+                      {
+                        id: "delete",
+                        label: gt`Delete (${{ count }})`,
+                        destructive: true,
+                        disabled: !canOperateThreads(selectedThreads),
+                      },
+                    ],
+                  ]),
+              position,
+              source,
+            ),
       );
       if (clicked._tag === "Failure" || clicked.value === null) return;
       const actionTargets =
@@ -3398,7 +3432,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         // Search results are not selectable rows, so they always act on their own thread.
         if (
           !fromSearch &&
-          selectionState.hasSelection() &&
+          selectionState.selectedThreadKeys.size > 1 &&
           selectionState.selectedThreadKeys.has(threadKey)
         ) {
           await handleMultiSelectContextMenu(position, source);
@@ -3658,6 +3692,24 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       })();
     },
   );
+  // One selected thread gets its full menu rather than the bulk one.
+  const handleSelectionBarAction = useStableCallback(
+    (
+      position: { x: number; y: number },
+      source: ContextMenuSource,
+      action?: SelectionBarAction,
+    ) => {
+      const keys = [...useThreadSelectionStore.getState().selectedThreadKeys].filter((key) =>
+        threadByKeyRef.current.has(key),
+      );
+      const onlyRef =
+        keys.length === 1 && action === undefined ? parseScopedThreadKey(keys[0]!) : null;
+      if (onlyRef === null) return void handleMultiSelectContextMenu(position, source, action);
+      clearSelection();
+      handleThreadContextMenu(onlyRef, position, source);
+    },
+  );
+
   const handleSearchResultContextMenu = useStableCallback(
     (threadRef: ScopedThreadRef, position: { x: number; y: number }, source: ContextMenuSource) =>
       handleThreadContextMenu(threadRef, position, source, true),
@@ -4511,7 +4563,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         <SidebarSelectionBar
           threadByKey={threadByKey}
           configs={serverConfigs}
-          onAction={handleMultiSelectContextMenu}
+          onAction={handleSelectionBarAction}
         />
       )}
       <SidebarChromeFooter isElectron={isElectron} />
