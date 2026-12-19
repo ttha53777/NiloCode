@@ -1,3 +1,4 @@
+import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import type { EnvironmentId } from "@t3tools/contracts";
 import { type RefObject, useEffect, useEffectEvent, useSyncExternalStore } from "react";
 
@@ -62,6 +63,16 @@ export function useThreadContextDragGhost(): ThreadContextDragGhost | null {
   );
 }
 
+export type ThreadPaneDrop = { x: number; y: number; key: string; commit: boolean };
+let paneDrop: ((drop: ThreadPaneDrop | null) => void) | null = null;
+
+export function registerThreadPaneDrop(handler: NonNullable<typeof paneDrop>) {
+  paneDrop = handler;
+  return () => {
+    if (paneDrop === handler) paneDrop = null;
+  };
+}
+
 let overTarget: HTMLElement | null = null;
 
 function findDropTarget(point: { x: number; y: number }): HTMLElement | null {
@@ -74,7 +85,7 @@ function findDropTarget(point: { x: number; y: number }): HTMLElement | null {
 
 export function moveThreadContextDrag(
   point: { x: number; y: number },
-  label: { title: string; count: number },
+  label: { title: string; count: number; threadKey?: string },
 ) {
   const target = findDropTarget(point);
   if (target !== overTarget) {
@@ -82,12 +93,18 @@ export function moveThreadContextDrag(
     target?.setAttribute(DROP_OVER_ATTRIBUTE, "true");
     overTarget = target;
   }
+  paneDrop?.(
+    !target && label.threadKey && label.count === 1
+      ? { ...point, key: label.threadKey, commit: false }
+      : null,
+  );
   setGhost({ x: point.x, y: point.y, ...label });
 }
 
 export function endThreadContextDrag() {
   overTarget?.removeAttribute(DROP_OVER_ATTRIBUTE);
   overTarget = null;
+  paneDrop?.(null);
   setGhost(null);
 }
 
@@ -96,6 +113,10 @@ export function dropThreadContext(
   threads: ReadonlyArray<ThreadContextDropRef>,
 ): boolean {
   const target = findDropTarget(point);
+  if (!target && threads.length === 1 && paneDrop) {
+    paneDrop({ ...point, key: scopedThreadKey(threads[0]!), commit: true });
+    return true;
+  }
   if (!target || threads.length === 0) return false;
   target.dispatchEvent(new CustomEvent(THREAD_CONTEXT_DROP_EVENT, { detail: threads }));
   return true;

@@ -1,5 +1,6 @@
 import type { ComposerHandleRef } from "../composerHandleContext";
 import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { filterSearchableThreads } from "@t3tools/client-runtime/state/thread-search";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import {
@@ -15,6 +16,8 @@ import { ComposerHandleContext, useComposerHandleContext } from "../composerHand
 import { useStableCallback } from "../hooks/useStableCallback";
 import { observeResize } from "../lib/observeResize";
 import { cn } from "../lib/utils";
+import { readThreadShell } from "../state/entities";
+import { isThreadPoppedOut } from "../threadPopoutStore";
 import { buildThreadRouteParams, type ThreadRouteTarget } from "../threadRoutes";
 import { SidebarInset } from "./ui/sidebar";
 import { Button } from "./ui/button";
@@ -30,6 +33,7 @@ import {
   type Side,
   type ThreadLayout,
 } from "./chat/threadLayout";
+import { registerThreadPaneDrop, type ThreadPaneDrop } from "./chat/threadContextDrag";
 import { savePanePositions } from "./chat/timelineScrollAnchoring";
 import { ESCAPE_LAYER_SELECTOR } from "./chat/composerFocusRedirect";
 
@@ -45,6 +49,32 @@ function bounds(layout: ThreadLayout, index: number) {
 
 function ratios(layout: ThreadLayout) {
   return { "--pane-x": layout.x * 100 + "%", "--pane-y": layout.y * 100 + "%" } as CSSProperties;
+}
+
+function hit(drop: ThreadPaneDrop, layout: ThreadLayout) {
+  const target = document
+    .elementFromPoint(drop.x, drop.y)
+    ?.closest<HTMLElement>("[data-thread-pane]");
+  if (!target?.dataset.threadPane) return null;
+  const rect = target.getBoundingClientRect();
+  const x = (drop.x - rect.left) / rect.width;
+  const y = (drop.y - rect.top) / rect.height;
+  const side: Side =
+    Math.min(y, 1 - y) < Math.min(x, 1 - x) && (y < 0.3 || y > 0.7)
+      ? y < 0.5
+        ? "top"
+        : "bottom"
+      : x < 0.3
+        ? "left"
+        : "right";
+  const workspace = target.parentElement!.getBoundingClientRect();
+  return {
+    key: target.dataset.threadPane,
+    side,
+    quadrant:
+      (drop.x < workspace.left + workspace.width * layout.x ? 0 : 1) +
+      (drop.y < workspace.top + workspace.height * layout.y ? 0 : 2),
+  };
 }
 
 function clampRatio(value: number, extent: number, vertical: boolean) {
@@ -186,6 +216,8 @@ export function ThreadWorkspace({ target, background, children }: Props) {
     setState({ route, active: route, layout: next });
   }
   const [size, setSize] = useState({ narrow: false, short: false });
+  const [preview, setPreview] = useState<{ layout: ThreadLayout; index: number } | null>(null);
+  const frame = useRef<number | null>(null);
   const container = useRef<HTMLDivElement | null>(null);
   const count = layout.keys.length;
   const multi = count > 1;
@@ -235,6 +267,70 @@ export function ThreadWorkspace({ target, background, children }: Props) {
     }
     update(next, key === active ? next.keys[0]! : active);
   };
+  const drop = useStableCallback((event: ThreadPaneDrop | null) => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    frame.current = null;
+    if (
+      !event ||
+      background ||
+      !route ||
+      compact ||
+      (multi && (size.short || size.narrow) && !layout.keys.includes(event.key))
+    ) {
+      setPreview(null);
+      return;
+    }
+    const resolve = () => {
+      const destination = hit(event, layout);
+      const ref = parseScopedThreadKey(event.key);
+      const shell = ref && readThreadShell(ref);
+      if (
+        !destination ||
+        !ref ||
+        isThreadPoppedOut(ref) ||
+        (!layout.keys.includes(event.key) &&
+          (!shell || filterSearchableThreads([shell]).length === 0))
+      ) {
+        setPreview(null);
+        return;
+      }
+      const side =
+        count === 1 && size.narrow
+          ? "bottom"
+          : count === 1 && size.short
+            ? "right"
+            : destination.side;
+      const next = addThread(layout, event.key, destination.key, side, destination.quadrant);
+      if (event.commit) {
+        setPreview(null);
+        if (next !== layout) {
+          if (!layout.keys.includes(event.key)) setEntering(event.key);
+          update(next, event.key);
+        }
+      } else {
+        const index = next.keys.indexOf(event.key);
+        setPreview((previous) =>
+          next === layout
+            ? null
+            : previous?.index === index &&
+                previous.layout.stacked === next.stacked &&
+                previous.layout.splitLeft === next.splitLeft
+              ? previous
+              : { layout: next, index },
+        );
+      }
+    };
+    if (event.commit) resolve();
+    else frame.current = requestAnimationFrame(resolve);
+  });
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- connect the sidebar pointer sensor to the mounted workspace
+  useEffect(() => {
+    const release = registerThreadPaneDrop(drop);
+    return () => {
+      release();
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+    };
+  }, [drop]);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the available width changes with the sidebar as well as the window
   useEffect(() => {
     const el = container.current;
@@ -256,6 +352,20 @@ export function ThreadWorkspace({ target, background, children }: Props) {
     window.addEventListener("pagehide", flush);
     return () => window.removeEventListener("pagehide", flush);
   }, [layout, route, multi]);
+  const dragHeader = useRef<{
+    id: number;
+    key: string;
+    x: number;
+    y: number;
+    moving: boolean;
+  } | null>(null);
+  const headerPointer = (e: PointerEvent<HTMLDivElement>, commit: boolean) => {
+    const drag = dragHeader.current;
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moving && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) drag.moving = true;
+    if (drag.moving) drop({ x: e.clientX, y: e.clientY, key: drag.key, commit });
+    if (commit) dragHeader.current = null;
+  };
   const escape = useStableCallback((e: KeyboardEvent) => {
     if (
       e.key !== "Escape" ||
@@ -264,7 +374,11 @@ export function ThreadWorkspace({ target, background, children }: Props) {
       document.querySelector(ESCAPE_LAYER_SELECTOR)
     )
       return;
-    if (layout.focus) {
+    if (dragHeader.current) {
+      dragHeader.current = null;
+      drop(null);
+      e.preventDefault();
+    } else if (layout.focus) {
       e.preventDefault();
       focus();
     }
@@ -302,7 +416,8 @@ export function ThreadWorkspace({ target, background, children }: Props) {
                 "absolute min-h-0 min-w-0 flex-col overflow-hidden group/pane",
                 hidden ? "hidden" : "flex",
                 !split && "inset-0",
-                split && "rounded-lg border [contain:layout_paint]",
+                split &&
+                  "rounded-lg border [contain:layout_paint] [&_[data-chat-header]]:cursor-grab [&_[data-chat-header]]:select-none [&_[data-chat-header]]:[-webkit-app-region:no-drag]",
                 split && !inactive && "border-foreground/25",
                 entering === key &&
                   "motion-safe:transition-opacity motion-safe:duration-150 motion-safe:starting:opacity-0",
@@ -322,6 +437,33 @@ export function ThreadWorkspace({ target, background, children }: Props) {
               onFocusCapture={(e) => {
                 if (e.currentTarget.contains(e.target) && !e.target.closest("[data-close-pane]"))
                   activate();
+              }}
+              onPointerDown={(e) => {
+                if (
+                  !split ||
+                  e.button !== 0 ||
+                  !(e.target instanceof Element) ||
+                  !e.target.closest("[data-chat-header]") ||
+                  e.target.closest("button,input,a,[role=button]")
+                )
+                  return;
+                dragHeader.current = {
+                  id: e.pointerId,
+                  key,
+                  x: e.clientX,
+                  y: e.clientY,
+                  moving: false,
+                };
+                e.currentTarget.setPointerCapture(e.pointerId);
+                e.preventDefault();
+              }}
+              onPointerMove={split ? (e) => headerPointer(e, false) : undefined}
+              onPointerUp={split ? (e) => headerPointer(e, true) : undefined}
+              onLostPointerCapture={(e) => {
+                if (dragHeader.current?.id === e.pointerId) {
+                  dragHeader.current = null;
+                  drop(null);
+                }
               }}
               onDoubleClickCapture={(e) => {
                 if (
@@ -388,6 +530,13 @@ export function ThreadWorkspace({ target, background, children }: Props) {
             {...(count === 3
               ? { partial: layout.splitLeft ? ("left" as const) : ("right" as const) }
               : {})}
+          />
+        )}
+        {preview && (
+          <div
+            data-thread-split-preview=""
+            className="pointer-events-none absolute z-50 rounded-lg border border-primary/50 bg-primary/10"
+            style={{ ...ratios(preview.layout), ...bounds(preview.layout, preview.index) }}
           />
         )}
       </div>
