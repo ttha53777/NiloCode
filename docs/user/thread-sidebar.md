@@ -130,6 +130,14 @@ An agent can also designate a PR for review when it launches a dedicated thread.
 - **Running dev servers** (web/desktop): The thread details card lists local servers started by the thread's terminals or Claude agent with their ports. Click one to open it in the browser panel, or **Stop** to end it (macOS/Linux only).
 - **Customize thread details**: Right-click the thread details card or open **Settings → Appearance → Thread details** to show or hide rows. [Git actions](./source-control.md#show-git-actions) is hidden by default on web and desktop.
 
+## View multiple threads
+
+On web and desktop, drag a sidebar thread onto an open conversation. Drop it on the left or right for columns, or near the top or bottom to stack the chats. Dropping on the composer still adds a thread reference. You can also open **Thread layout** in the header and search for a thread.
+
+Add up to four threads. Drag a divider to resize, double-click it to reset, or drag a header onto another pane to swap their positions. Clicking a thread in the sidebar switches the active pane. If the thread is already open, it selects that pane.
+
+Double-click an empty part of the header to focus one chat. Press **Esc** to bring the other views back. **Close view** removes a pane without archiving the thread or stopping its agent. Each browser tab keeps its own layout across reloads. Numbers beside open threads show their positions.
+
 ## Open a thread beside the one you are in
 
 On web and desktop, subagents, side chats, and [threads on linked machines](./remote-access.md#read-a-linked-machines-threads) open as a tab in the right panel by default so your main thread stays visible.
