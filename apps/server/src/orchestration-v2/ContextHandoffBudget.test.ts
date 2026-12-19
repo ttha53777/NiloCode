@@ -174,6 +174,35 @@ describe("handoff budget", () => {
     assert.equal(historyResponseItems([command!], "Activity")[1]?.type, "message");
   });
 
+  it("keeps a mid-thread correction ahead of a long reply", () => {
+    const correction = message("item:fix", "user", "Use Supabase instead of Firebase.");
+    const candidates = [
+      message("item:first", "user", "Build auth with Firebase."),
+      correction,
+      message("item:reply", "assistant", "x".repeat(2_400)),
+      message("item:latest", "user", "Continue."),
+    ];
+    const selected = selectHistory({ messages: candidates, coverage: "runs 1-3", budget: 4_096 });
+    assert.include(selected.messages, correction);
+    assert.isAtMost(historyCost(selected.messages, selected.context), 4_096);
+  });
+
+  it("excerpts an oversized instruction instead of dropping it", () => {
+    const spec = `Spec start.\n${"界🧪".repeat(10_000)}\nSpec end: ship behind a flag.`;
+    const selected = selectHistory({
+      messages: [message("item:spec", "user", spec)],
+      coverage: "runs 1-1",
+      budget: 16_000,
+    });
+    const text = selected.messages[0]!.text;
+    assert.isTrue(text.startsWith("Spec start."));
+    assert.isTrue(text.endsWith("ship behind a flag."));
+    assert.include(text, "characters of this item omitted");
+    assert.isTrue(text.isWellFormed());
+    assert.include(selected.context, "1 excerpted");
+    assert.isAtMost(historyCost(selected.messages, selected.context), 16_000);
+  });
+
   it("omits oversized multilingual items whole, preserves original constraints and recent work", () => {
     const candidates = [
       messages[0]!,
@@ -527,7 +556,10 @@ describe("handoff delivery", () => {
     ({ native }) =>
       Effect.gen(function* () {
         const omittedBeforeDelivery = TurnItemId.make("item:omitted-during-preparation");
-        const oversized = message("item:oversized", "user", "x".repeat(20_000));
+        const oversized: OrchestrationV2HistoricalMessage = {
+          ...message("item:oversized", "assistant", "x".repeat(20_000)),
+          kind: "command_execution",
+        };
         let durable: OrchestrationV2ContextHandoff = {
           ...handoff,
           history: {

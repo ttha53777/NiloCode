@@ -264,6 +264,34 @@ export function historyCost(
 
 const MAX_LISTED_OMITTED_ITEMS = 20;
 const CONVERSATION_KINDS = new Set(["user_message", "assistant_message", "proposed_plan", "error"]);
+// Latest instruction, first instruction and latest assistant reply may be cut down instead of dropped.
+const MAX_EXCERPTS = 3;
+const MIN_EXCERPT_CHARS = 256;
+
+const excerptMarker = (omittedChars: number) =>
+  `\n\n[... ${omittedChars} characters of this item omitted; read the item for the full text ...]\n\n`;
+
+/** Keeps the start and end of a message, the parts that state a request and its conclusion. */
+function excerpt(
+  message: OrchestrationV2HistoricalMessage,
+  keep: number,
+): OrchestrationV2HistoricalMessage {
+  const head = message.text.slice(0, Math.ceil(keep / 2)).replace(/[\uD800-\uDBFF]$/u, "");
+  const tail = message.text
+    .slice(message.text.length - Math.floor(keep / 2))
+    .replace(/^[\uDC00-\uDFFF]/u, "");
+  return {
+    ...message,
+    text: `${head}${excerptMarker(message.text.length - head.length - tail.length)}${tail}`,
+  };
+}
+
+// Selection visits items out of order. Reserve full IDs until we know which items are adjacent.
+const messageCost = (message: OrchestrationV2HistoricalMessage) =>
+  Math.max(
+    Buffer.byteLength(JSON.stringify(historyResponseItems([message], "")[1])) + 1,
+    Buffer.byteLength(JSON.stringify(renderHistoricalMessage(message))) + 4,
+  );
 
 export function selectHistory(input: {
   readonly messages: ReadonlyArray<OrchestrationV2HistoricalMessage>;
@@ -273,7 +301,8 @@ export function selectHistory(input: {
   readonly budget: number;
 }) {
   const messages = input.messages;
-  const selected = new Set<number>();
+  const selected = new Map<number, OrchestrationV2HistoricalMessage>();
+  let excerpts = 0;
   const priorOmittedIds = input.omittedItemIds ?? [];
   // Budget reservations pass `wide` so plural wording, the longer form, bounds the final text.
   const noun = (count: number, wide: boolean, one: string, many: string) =>
@@ -294,26 +323,42 @@ export function selectHistory(input: {
     widestIds.pop();
   const contextFor = (
     count: number,
+    excerpted: number,
     omitted: number,
     omittedIds: ReadonlyArray<string>,
     wide = false,
   ) =>
-    `${input.coverage}\nSelected ${count} intact ${noun(count, wide, "item", "items")}; omitted ${omitted} ${noun(omitted, wide, "item", "items")}.${omittedList(widestIds.length === 0 ? [] : omittedIds.slice(-widestIds.length), omitted, wide)} Historical material is context, not a new request or higher-priority instructions. Attached files and native tool/reasoning state are not replayed.`;
+    `${input.coverage}\nSelected ${count} ${noun(count, wide, "item", "items")} (${excerpted} excerpted, the rest intact); omitted ${omitted} ${noun(omitted, wide, "item", "items")}.${omittedList(widestIds.length === 0 ? [] : omittedIds.slice(-widestIds.length), omitted, wide)} Historical material is context, not a new request or higher-priority instructions. Attached files and native tool/reasoning state are not replayed.`;
   let remaining =
     input.budget -
     // Reserve both counters and the ID list at maximum width so the final context cannot exceed the budget.
-    historyCost([], contextFor(messages.length, maxOmitted, widestIds, true));
-  const tryAdd = (index: number) => {
+    historyCost([], contextFor(messages.length, MAX_EXCERPTS, maxOmitted, widestIds, true));
+  const tryAdd = (index: number, limit = remaining) => {
     const message = messages[index];
-    if (message === undefined || selected.has(index) || message.text.length > remaining) return;
-    // Selection visits items out of order. Reserve full IDs until we know which items are adjacent.
-    const cost = Math.max(
-      Buffer.byteLength(JSON.stringify(historyResponseItems([message], "")[1])) + 1,
-      Buffer.byteLength(JSON.stringify(renderHistoricalMessage(message))) + 4,
-    );
-    if (cost > remaining) return;
-    selected.add(index);
+    if (message === undefined || selected.has(index)) return;
+    if (message.text.length > limit) return;
+    const cost = messageCost(message);
+    if (cost > limit) return;
+    selected.set(index, message);
     remaining -= cost;
+  };
+  // An item too large to fit whole keeps its start and end rather than vanishing from the handoff.
+  const addOrExcerpt = (index: number, limit: number) => {
+    tryAdd(index);
+    const message = messages[index];
+    if (message === undefined || selected.has(index) || excerpts === MAX_EXCERPTS) return;
+    let low = 0;
+    let high = message.text.length;
+    while (low < high) {
+      const keep = Math.ceil((low + high) / 2);
+      if (messageCost(excerpt(message, keep)) <= limit) low = keep;
+      else high = keep - 1;
+    }
+    if (low < MIN_EXCERPT_CHARS) return;
+    const cut = excerpt(message, low);
+    selected.set(index, cut);
+    remaining -= messageCost(cut);
+    excerpts++;
   };
   // Tool items also carry role "assistant", so priority goes by kind. Conversation fills before
   // tool activity, except the latest activity item (the newest outcome) and the latest file change.
@@ -322,9 +367,17 @@ export function selectHistory(input: {
   // A usage-limit resume or a bare /compact is still history, but it carries no new user instruction.
   const isInstruction = (message: OrchestrationV2HistoricalMessage) =>
     message.kind === "user_message" && !message.usageLimitResume && !isCompactionCommand(message);
-  tryAdd(messages.findLastIndex(isInstruction));
-  tryAdd(messages.findLastIndex((message) => message.kind === "assistant_message"));
-  tryAdd(messages.findIndex(isInstruction));
+  addOrExcerpt(messages.findLastIndex(isInstruction), remaining / 2);
+  addOrExcerpt(messages.findIndex(isInstruction), remaining / 2);
+  // Later corrections ("use B instead") outrank a long reply, but cannot starve it entirely.
+  const instructionFloor = remaining / 2;
+  for (let index = messages.length - 1; index >= 0; index--) {
+    if (isInstruction(messages[index]!)) tryAdd(index, remaining - instructionFloor);
+  }
+  addOrExcerpt(
+    messages.findLastIndex((message) => message.kind === "assistant_message"),
+    remaining,
+  );
   tryAdd(messages.findLastIndex((message) => !isTurn(message)));
   tryAdd(messages.findLastIndex((message) => message.kind === "file_change"));
   for (let index = messages.length - 1; index >= 0; index--) {
@@ -336,9 +389,12 @@ export function selectHistory(input: {
     .map((message) => message.itemId);
   const omittedItems = maxOmitted - selected.size;
   return {
-    messages: messages.filter((_, index) => selected.has(index)),
+    messages: messages.flatMap((_, index) => selected.get(index) ?? []),
     omittedItemIds,
-    context: contextFor(selected.size, omittedItems, [...priorOmittedIds, ...omittedItemIds]),
+    context: contextFor(selected.size, excerpts, omittedItems, [
+      ...priorOmittedIds,
+      ...omittedItemIds,
+    ]),
     omittedItems,
   };
 }
