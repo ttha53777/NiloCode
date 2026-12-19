@@ -7369,7 +7369,15 @@
   "bbf9419b8e6f5802": "Hem",
   "1077226a93f293de": "Lägg till ett projekt för att starta din första tråd.",
   "816f1f01719edfb5": "Lägg till ett projekt eller starta utan.",
-  "c5b11890aa7f406f": "Vad ska vi jobba med?",
+  "604abbbd68c1a7e0": [
+    "Vad ska vi",
+    " ",
+    {
+      "t": "em",
+      "i": 1,
+      "c": "jobba med?"
+    }
+  ],
   "01059eb93804de5a": "Lägg till projekt",
   "dd2ac2de2ccbf08b": "Starta utan projekt",
   "b811b5f23bd8c714": ["Behörigheterna har ändrats för ", ["label"]],
