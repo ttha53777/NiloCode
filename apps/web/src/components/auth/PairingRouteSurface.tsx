@@ -132,6 +132,7 @@ export function PairingRouteSurface({
           onChange={(event) => setCredential(event.currentTarget.value)}
           placeholder={gt`Pairing token`}
           spellCheck={false}
+          data-broadcast-field
           value={credential}
           className="min-w-0 flex-1 truncate bg-transparent text-(--ink) outline-none placeholder:text-(--soft)"
         />
