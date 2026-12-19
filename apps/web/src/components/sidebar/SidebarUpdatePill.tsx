@@ -585,7 +585,10 @@ function SidebarUpdateControl() {
               : "w-8",
             isInteractionDisabled ? "cursor-not-allowed" : "cursor-pointer",
             showUpdateIconState
-              ? cn("bg-info/13 text-info", !isInteractionDisabled && "hover:bg-info/19")
+              ? cn(
+                  "bg-primary text-primary-foreground",
+                  !isInteractionDisabled && "hover:bg-primary/88",
+                )
               : cn(
                   "text-(--sidebar-icon-color)",
                   !isInteractionDisabled &&
