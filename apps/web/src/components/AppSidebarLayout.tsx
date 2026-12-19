@@ -393,7 +393,7 @@ function SidebarControl({ showSidebar }: { readonly showSidebar: boolean }) {
       className={cn(
         "pointer-events-none fixed left-[var(--workspace-controls-left)] top-[var(--workspace-controls-top)] z-50 flex h-[var(--workspace-topbar-height)] items-center",
         isSidebarVisible &&
-          "md:h-14 wco:md:h-[var(--workspace-topbar-height)] md:left-[calc(var(--sidebar-width)-var(--workspace-titlebar-control-size)-var(--workspace-controls-left-inset))] md:[[data-sidebar-drag-state=collapsed]_&]:left-[var(--workspace-controls-left)]",
+          "md:h-10 wco:md:h-[var(--workspace-topbar-height)] md:left-[calc(var(--sidebar-width)-var(--workspace-titlebar-control-size)-var(--workspace-controls-left-inset))] md:[[data-sidebar-drag-state=collapsed]_&]:left-[var(--workspace-controls-left)]",
         mobileSidebarSheetMounted && "hidden",
       )}
       data-sidebar-control=""
