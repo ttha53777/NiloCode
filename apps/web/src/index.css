@@ -1414,6 +1414,8 @@ html:not([data-theme-id]) {
 }
 
 html:not([data-theme-id]) [data-app-sidebar] {
+  --sidebar-row-active-edge: #e4e4e4;
+  --sidebar-row-active-shadow: 0 1px 3px rgb(0 0 0 / 4%);
   --sidebar-icon-color: #5d5d5d;
   --sidebar-read: #5d5d5d;
   --sidebar-menu: #fff;
@@ -1427,6 +1429,8 @@ html:not([data-theme-id]) [data-app-sidebar] {
   --success: #1f9d63;
   --success-foreground: #0f6e42;
   @variant dark {
+    --sidebar-row-active-edge: #2c2c2c;
+    --sidebar-row-active-shadow: 0 0 #0000;
     --sidebar-icon-color: #b4b4b4;
     --sidebar-read: #b4b4b4;
     --sidebar-menu: #2a2a2a;
@@ -1461,9 +1465,9 @@ html:not([data-theme-id]) [data-app-sidebar] {
   --sidebar-foreground: #0d0d0d;
   --sidebar-muted-foreground: #8f8f8f;
   --sidebar-control-surface: var(--color-zinc-100);
-  --sidebar-row-hover: #eeeeee;
-  --sidebar-row-active: #ececec;
-  --sidebar-row-selected: #ececec;
+  --sidebar-row-hover: #f0f0f0;
+  --sidebar-row-active: #fff;
+  --sidebar-row-selected: #fff;
   --sidebar-border: rgb(0 0 0 / 7%);
   --sidebar-stage-fade: var(--sidebar);
   --secondary-label: #8f8f8f;
@@ -1483,9 +1487,9 @@ html:not([data-theme-id]) [data-app-sidebar] {
     --sidebar-foreground: var(--foreground);
     --sidebar-muted-foreground: #7c7c7c;
     --sidebar-control-surface: var(--muted);
-    --sidebar-row-hover: #232323;
-    --sidebar-row-active: #2a2a2a;
-    --sidebar-row-selected: #2a2a2a;
+    --sidebar-row-hover: #1f1f1f;
+    --sidebar-row-active: #101010;
+    --sidebar-row-selected: #101010;
     --sidebar-border: rgb(255 255 255 / 7%);
     --sidebar-stage-fade: var(--card);
     --secondary-label: #7c7c7c;
@@ -1787,9 +1791,22 @@ html[data-theme-id] [data-app-sidebar] {
   --sidebar-row-selected: var(--app-theme-sidebar-row-selected);
   --sidebar-border: var(--app-theme-sidebar-border);
   --sidebar-stage-fade: var(--app-theme-sidebar);
+  /* The Nilo lifted row, tinted from each theme's own ink. */
+  --sidebar-row-active-edge: color-mix(
+    in srgb,
+    var(--contrast-sidebar-foreground) 11%,
+    transparent
+  );
+  --sidebar-row-active-shadow: 0 1px 3px rgb(0 0 0 / 6%);
   border-color: color-mix(in srgb, var(--contrast-sidebar-foreground) 10%, transparent);
 
   @variant dark {
+    --sidebar-row-active-edge: color-mix(
+      in srgb,
+      var(--contrast-sidebar-foreground) 13%,
+      transparent
+    );
+    --sidebar-row-active-shadow: 0 0 #0000;
     border-color: color-mix(in srgb, var(--contrast-sidebar-foreground) 8%, transparent);
   }
 }

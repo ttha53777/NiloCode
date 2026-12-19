@@ -1478,7 +1478,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     isSelected || props.sweepAction !== null
       ? "bg-sidebar-row-selected text-sidebar-foreground ring-1 ring-inset ring-info/55"
       : props.isActive
-        ? "bg-sidebar-row-active text-sidebar-foreground forced-colors:outline-2 forced-colors:outline-solid forced-colors:-outline-offset-2"
+        ? "bg-sidebar-row-active text-sidebar-foreground shadow-(--sidebar-row-active-shadow,0_0_#0000) ring-1 ring-(--sidebar-row-active-edge,transparent) ring-inset forced-colors:outline-2 forced-colors:outline-solid forced-colors:-outline-offset-2"
         : hasUnsentDraft && !props.defaultLayout
           ? cn(draftSurfaceClassName, "text-sidebar-foreground")
           : shouldRecede
