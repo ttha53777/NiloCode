@@ -6,33 +6,39 @@ You can think of NiloCode as an open source "bring-your-own-subscription" altern
 
 For work on this fork, read the [agent guide](CODEBASE.md) for the system map, a message trace, and isolated development setup.
 
-## What makes NiloCode special?
+## Where NiloCode comes from
 
-We have over 500,000 users who love NiloCode. It's important we maintain the things they love as we continue to iterate on the product. Here's a brief list of the things we can never compromise on.
+NiloCode is an unofficial fork of the MIT-licensed [T3 Code](https://github.com/pingdotgg/t3code) source code. It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
 
-### 1. Open at the core
+The rebrand is in progress, so much of the code still says `t3`/`T3` (the `t3` CLI and websocket layer, `@t3tools/*` packages, `com.t3tools.*` app IDs, `~/.t3`, "T3 Connect", `t3.codes` URLs). Treat those as inherited identifiers:
 
-NiloCode is truly open. We share our roadmap, we share how we think about things, and of course we share all our code. A large number of our users run forks (our MIT license covers source code only, not NiloCode's trademarks or branding; see [TRADEMARK.md](TRADEMARK.md)). We work in the open, and should strive to stay that way.
+- Don't rename them in passing. Renames are deliberate, scoped changes.
+- Never add new T3 names, logos, icons, or domains. New user-facing copy and assets say NiloCode.
+- Don't assume T3's hosted services (`app.t3.codes`, the T3 Connect relay, install scripts, update feeds, analytics) are ours to depend on. Ask before building on them.
 
-### 2. Performance without compromise
+## What we care about
 
-Lots of apps have gotten bogged down with bad tech decisions and "slop". We have not, and we're proud of the performance of NiloCode. We regularly audit for performance regressions, often caused by sending too much data over websockets, css animations causing gpu spikes, lists being hard to render, and more. Make sure all changes are considerate of performance impact.
+### 1. Open source
+
+The code is MIT-licensed and developed in the open. Keep it that way: no closed dependencies or hidden services without the maintainer's sign-off.
+
+### 2. Performance
+
+Keep NiloCode fast. Common regressions are sending too much data over websockets, CSS animations that cause GPU spikes, and lists that are expensive to render. Consider the performance impact of every change.
 
 ### 3. Remote ready
 
-The architecture of NiloCode's websocket layer (`t3`) enables a lot of awesome remote features. These have become core to the product. Whether users are connecting directly over their local network, using Tailscale, or leaning in fully with T3 Connect (our tunnel solution, also in this repo), we need to make sure new features are properly supported.
+The websocket layer lets clients drive a server from elsewhere: over the local network, Tailscale, or the relay/tunnel (T3 Connect in the inherited code). New features should work across these connection modes, not just on localhost.
 
 ### 4. Multi-surface
 
-NiloCode has 3 key app surfaces: **web**, **desktop**, and **mobile**.
+NiloCode has three app surfaces: **web**, **desktop**, and **mobile**.
 
-**Web** is kind of two surfaces, as we have the public facing "app.t3.codes" as well as locally hosting the web app through the `t3` command. Both need to be supported by all new features where reasonable.
+- **Web** is the React app, served locally by the CLI and optionally from a hosted origin. Features should work in both where reasonable.
+- **Desktop** is an Electron app that bundles the server. It can also act as the host for remote web and mobile clients.
+- **Mobile** is a React Native app for iOS and Android that connects to any NiloCode server to control work remotely.
 
-**Desktop** is the main surface most users install first. It's a full Electron app that bundles the server runner as well. The desktop app can also be used as the host server, allowing remote connections from app.t3.codes or the mobile app.
-
-**Mobile** is a React Native app for both iOS and Android, available on the App Store and Google Play. The mobile app allows for connecting to any NiloCode server to control work remotely.
-
-## A note from Theo
+## How to work here
 
 I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
 
@@ -40,11 +46,11 @@ Channel both "measure twice, cut once" and "yagni". Fight scope creep. Try to ho
 
 The rest of this document is meant to help you navigate the codebase and make changes effectively. Think of these instructions less as "hard rules", more as "good defaults". The developer's preferences should be able to override anything here.
 
-Of note: Most NiloCode contributions will come from NiloCode itself, often controlled remotely. This means you should be careful about accessing data, killing dev servers, and other things that may damage the NiloCode instance that the contributor is using.
+Of note: NiloCode work is often done from inside NiloCode itself, sometimes controlled remotely. Be careful about accessing data, killing dev servers, and anything else that could damage the NiloCode instance the developer is using.
 
 ## Terminology
 
-- **you** = the agent reading this file. **we / us / maintainers** = Theo, Julius, and the people building NiloCode. **user** = person driving coding agents in NiloCode. **agent** = coding agent running inside NiloCode.
+- **you** = the agent reading this file. **we / us / maintainers** = the people building NiloCode. **user** = person driving coding agents in NiloCode. **agent** = coding agent running inside NiloCode.
 - Domain terms (environment, project, thread, turn, provider, checkpoint, etc.): [00_glossary.md](docs/internals/00_glossary.md).
 
 ## The three ways to hurt yourself
