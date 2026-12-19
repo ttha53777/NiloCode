@@ -213,6 +213,18 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --text-thread-meta: 0.71875rem;
   --text-thread-control: 0.78125rem;
   --tracking-thread-heading: 0.02em;
+  /* Nilo display type: heavy, tightly tracked sans headlines with a serif accent. */
+  --font-weight-display: 650;
+  --font-weight-brand: 720;
+  --tracking-display: -0.06em;
+  --tracking-brand: -0.08em;
+  --tracking-nilo-accent: -0.04em;
+  --text-nilo-accent: 1.14em;
+  --text-display-sm: 1.75rem;
+  --text-display: 2.5rem;
+  --text-hero: clamp(2.1875rem, 4.1vw, 3.375rem);
+  --text-hero--line-height: 1.14;
+  --text-brand-accent: 1.375rem;
   --shadow-working: 0 6px 16px -8px rgb(0 0 0 / 28%);
   --ease-working: cubic-bezier(0.33, 1, 0.68, 1);
   --font-sans:
@@ -431,6 +443,18 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
       scale: 2;
     }
   }
+}
+
+/* The upright, slanted serif that accents a word inside Nilo display type. */
+@utility nilo-accent {
+  display: inline-block;
+  font-family: var(--font-nilo-serif);
+  font-size: var(--text-nilo-accent);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: var(--tracking-nilo-accent);
+  line-height: 1;
+  transform: skewX(-10deg);
 }
 
 @utility surface-glass {

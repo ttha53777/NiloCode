@@ -186,30 +186,22 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
 
 function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
   return (
-    <span aria-hidden dir="ltr" className="inline-flex items-center select-none">
-      <span className="relative top-px font-nilo-serif text-wordmark leading-none italic">
-        {"N"}
-        <span className="relative">
-          {"ı"}
-          <span
-            className={cn(
-              "absolute top-[0.06em] left-[0.11em] size-[0.15em] rounded-full",
-              onBackdrop ? "bg-white" : "bg-info",
-            )}
-          />
-        </span>
-        {"lo"}
-      </span>
-      <span
-        className={cn(
-          "ms-2.5 border-s ps-2.5 font-nilo-mono text-wordmark-tag leading-3.5 font-medium tracking-wordmark",
-          onBackdrop
-            ? "border-white/30 text-white/85"
-            : "border-sidebar-border text-sidebar-muted-foreground",
-        )}
-      >
-        {"CODE"}
-      </span>
+    <span
+      aria-hidden
+      dir="ltr"
+      lang="en"
+      translate="no"
+      className={cn(
+        "inline-flex items-baseline gap-px text-lg leading-none font-brand tracking-brand select-none",
+        onBackdrop ? "text-white" : "text-sidebar-foreground",
+      )}
+    >
+      {/* oxlint-disable-next-line t3code/no-untranslated-copy -- Fixed lettering of the two-part NiloCode wordmark. */}
+      Nilo
+      <em className="inline-block -skew-x-10 font-nilo-serif text-brand-accent leading-none font-normal tracking-nilo-accent not-italic">
+        {/* oxlint-disable-next-line t3code/no-untranslated-copy -- Fixed lettering of the two-part NiloCode wordmark. */}
+        Code
+      </em>
     </span>
   );
 }
