@@ -1,3 +1,4 @@
+import * as Schema from "effect/Schema";
 import type { MessageId, RunId } from "@t3tools/contracts";
 
 export interface TimelineRunObservation {
@@ -107,7 +108,45 @@ export interface RememberedTimelinePosition {
   };
 }
 
-const rememberedTimelinePositions = new Map<string, RememberedTimelinePosition>();
+const positionKey = "nilocode.pane-positions.v1";
+const Positions = Schema.Array(
+  Schema.Struct({
+    key: Schema.String,
+    rowId: Schema.String,
+    offsetWithinRow: Schema.Finite,
+    scrollOffset: Schema.Finite,
+    atEnd: Schema.Boolean,
+  }),
+);
+const decodePositions = Schema.decodeSync(Schema.fromJsonString(Positions));
+function initialPositions() {
+  const positions = new Map<string, RememberedTimelinePosition>();
+  try {
+    for (const { key, ...position } of decodePositions(
+      sessionStorage.getItem(positionKey) ?? "[]",
+    ) ?? [])
+      positions.set(key, position);
+  } catch {
+    // Storage is optional, including when a browser blocks it.
+  }
+  return positions;
+}
+const rememberedTimelinePositions = initialPositions();
+
+export function savePanePositions(keys: readonly string[]) {
+  const positions = keys.flatMap((key) => {
+    const position = rememberedTimelinePositions.get(key);
+    if (!position || position.atEnd) return [];
+    const { rowId, offsetWithinRow, scrollOffset, atEnd } = position;
+    return [{ key, rowId, offsetWithinRow, scrollOffset, atEnd }];
+  });
+  try {
+    if (positions.length) sessionStorage.setItem(positionKey, JSON.stringify(positions));
+    else sessionStorage.removeItem(positionKey);
+  } catch {
+    // In-memory restoration still works for this session.
+  }
+}
 
 export function readTimelinePosition(threadKey: string) {
   return rememberedTimelinePositions.get(threadKey);

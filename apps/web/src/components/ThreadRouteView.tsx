@@ -10,14 +10,15 @@ import type { ScopedThreadRef } from "@t3tools/contracts";
 import * as Option from "effect/Option";
 import { Link, Navigate, useNavigate, useRouterState } from "@tanstack/react-router";
 import { T, useMessages } from "gt-react";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 import ChatView from "./ChatView";
 import { PoppedOutThreadState } from "./ThreadPopoutHost";
 import { BackgroundThreadContext, HiddenThreadContext } from "./chat/backgroundThread";
 import { Button } from "./ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "./ui/empty";
-import { SidebarInset } from "./ui/sidebar";
+import { ThreadPaneContext } from "./chat/ThreadPaneControls";
+import { ThreadWorkspace } from "./ThreadWorkspace";
 import { useComposerDraftStore } from "../composerDraftStore";
 import { useSidebarPendingFileDropStore } from "../sidebarPendingFileDropStore";
 import { useThreadPopout } from "../threadPopoutStore";
@@ -87,6 +88,26 @@ export function ThreadRouteView({
 }: {
   target: ThreadRouteTarget;
   background?: boolean;
+}) {
+  return (
+    <ThreadWorkspace target={target} background={background}>
+      {(shown, inactive, hidden) => (
+        <ThreadView target={shown} background={background} inactive={inactive} hidden={hidden} />
+      )}
+    </ThreadWorkspace>
+  );
+}
+
+function ThreadView({
+  target,
+  background,
+  inactive,
+  hidden,
+}: {
+  target: ThreadRouteTarget;
+  background: boolean;
+  inactive: boolean;
+  hidden: boolean;
 }) {
   const navigate = useNavigate();
   // Matches still name the thread being left while a navigation away from it loads.
@@ -178,7 +199,13 @@ export function ThreadRouteView({
     unlistedThreadDetail.error,
   );
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- clears pending file drops and navigates the router home once a server thread is confirmed missing
+  const pane = use(ThreadPaneContext);
+  const blocked = hiddenByTagFilter || (offShellBlocked && unlistedThread !== null);
+  const removePane =
+    pane && pane.layout.keys.length > 1 && (blocked || renderState === "missing")
+      ? pane.close
+      : null;
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- reconcile the workspace or home route after the server confirms a missing or filtered thread
   useEffect(() => {
     if (target.kind !== "server" || !bootstrapComplete) {
       return;
@@ -186,12 +213,21 @@ export function ThreadRouteView({
     if (renderState === "missing") {
       const { clearPendingFileDropsForThread } = useSidebarPendingFileDropStore.getState();
       clearPendingFileDropsForThread(target.threadRef);
-      // A navigation under way, such as archive opening the project's draft, is not replaced.
-      if (!background && !navigating) {
-        void navigate({ to: "/", replace: true });
-      }
     }
-  }, [background, bootstrapComplete, navigate, navigating, renderState, target]);
+    // A navigation under way, such as archive opening the project's draft, is not replaced.
+    if (background || navigating) return;
+    if (removePane) removePane();
+    else if (!inactive && renderState === "missing") void navigate({ to: "/", replace: true });
+  }, [
+    background,
+    bootstrapComplete,
+    inactive,
+    navigate,
+    navigating,
+    renderState,
+    target,
+    removePane,
+  ]);
 
   let view: React.ReactNode = null;
   let redirect: React.ReactNode = null;
@@ -270,15 +306,12 @@ export function ThreadRouteView({
   }
 
   return (
-    <SidebarInset
-      className="h-svh min-h-0 overflow-hidden overscroll-y-none md:h-dvh"
-      inert={background}
-    >
-      <BackgroundThreadContext value={background}>
-        <HiddenThreadContext value={background}>{view}</HiddenThreadContext>
+    <>
+      <BackgroundThreadContext value={background || inactive}>
+        <HiddenThreadContext value={background || hidden}>{view}</HiddenThreadContext>
       </BackgroundThreadContext>
-      {background ? null : redirect}
-    </SidebarInset>
+      {background || inactive || removePane ? null : redirect}
+    </>
   );
 }
 
