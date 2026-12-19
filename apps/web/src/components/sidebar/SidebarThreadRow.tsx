@@ -1,3 +1,4 @@
+import { useThreadPaneSlots } from "../chat/threadPaneSlots";
 import { formatModelSlugName } from "@t3tools/shared/model";
 import { useIsClientHostEnvironment } from "~/state/clientHostEnvironment";
 import { useSharedThreadPullRequestBadge } from "~/state/pullRequests";
@@ -1179,6 +1180,22 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   } = props;
   const threadRef = scopeThreadRef(thread.environmentId, thread.id);
   const threadKey = scopedThreadKey(threadRef);
+  const slot = useThreadPaneSlots((keys) => keys.indexOf(threadKey) + 1);
+  const paneBadge =
+    slot > 0 ? (
+      <span
+        aria-hidden
+        data-pane-slot={slot}
+        className={cn(
+          "inline-grid size-4 shrink-0 place-items-center rounded-sm text-3xs font-medium tabular-nums",
+          props.isActive
+            ? "bg-sidebar-foreground text-sidebar"
+            : "bg-sidebar-foreground/8 text-sidebar-foreground/70",
+        )}
+      >
+        {slot}
+      </span>
+    ) : null;
   const canOperateThread = useEnvironmentScope(thread.environmentId, AuthOrchestrationOperateScope);
   const canTriageThread = !useEnvironmentScopeDenied(
     thread.environmentId,
@@ -2228,6 +2245,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             {outline ? projectFavicon : null}
             {draftIndicator}
             {title}
+            {paneBadge}
             {outline ? (
               // The title keeps most of the line: a long machine name truncates first.
               <span className="flex max-w-[40%] min-w-0 items-center gap-1.5">
@@ -2467,6 +2485,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               {(!props.defaultLayout || topStatus || pendingSync || variantAction !== "settle") &&
                 draftIndicator}
               {renderLine("top", topTokens.slice(0, leadingTopTokens))}
+              {paneBadge}
               {!showPinButton && pinIndicator}
               {hostPressureIcon}
               {renderLine("top", topTokens.slice(leadingTopTokens))}

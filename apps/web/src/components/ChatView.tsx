@@ -176,7 +176,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ThreadPaneContext } from "./chat/ThreadPaneControls";
+import { ThreadPaneControls, ThreadPaneContext } from "./chat/ThreadPaneControls";
 import { BackgroundThreadContext } from "./chat/backgroundThread";
 import { WorkspaceMutationIdContext } from "./chat/ChatMarkdownMedia";
 import { useLocation, useNavigate } from "@tanstack/react-router";
@@ -4124,6 +4124,7 @@ export default function ChatView(props: ChatViewProps) {
       onToggleMaximized={toggleRightPanelMaximizedStable}
       maximizeShortcutLabel={rightPanelMaximizeShortcutLabel}
     >
+      {isServerThread && !embedded && !poppedOut ? <ThreadPaneControls /> : null}
       {panelToggleControls}
     </WorkspaceTitlebarControls>
   );

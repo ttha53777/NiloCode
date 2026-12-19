@@ -1,3 +1,5 @@
+import { useThreadPaneSlots } from "./chat/threadPaneSlots";
+import { toastManager } from "./ui/toast";
 import type { ComposerHandleRef } from "../composerHandleContext";
 import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { filterSearchableThreads } from "@t3tools/client-runtime/state/thread-search";
@@ -216,11 +218,22 @@ export function ThreadWorkspace({ target, background, children }: Props) {
     setState({ route, active: route, layout: next });
   }
   const [size, setSize] = useState({ narrow: false, short: false });
+  const [limit, setLimit] = useState(false);
   const [preview, setPreview] = useState<{ layout: ThreadLayout; index: number } | null>(null);
   const frame = useRef<number | null>(null);
   const container = useRef<HTMLDivElement | null>(null);
   const count = layout.keys.length;
   const multi = count > 1;
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- publish visible slot numbers to the independently mounted sidebar
+  useEffect(() => {
+    if (!multi) return;
+    const keys = layout.keys;
+    useThreadPaneSlots.setState(
+      count === 3 && layout.splitLeft ? [keys[1]!, keys[0]!, keys[2]!] : keys,
+      true,
+    );
+    return () => useThreadPaneSlots.setState([], true);
+  }, [multi, count, layout.keys, layout.splitLeft]);
   const stacked = count === 2 && (size.narrow || (layout.stacked && !size.short));
   const visibleLayout = count === 2 && layout.stacked !== stacked ? { ...layout, stacked } : layout;
   const compact = count > 2 ? size.narrow || size.short : size.narrow && size.short;
@@ -270,6 +283,7 @@ export function ThreadWorkspace({ target, background, children }: Props) {
   const drop = useStableCallback((event: ThreadPaneDrop | null) => {
     if (frame.current !== null) cancelAnimationFrame(frame.current);
     frame.current = null;
+    if (!event) setLimit(false);
     if (
       !event ||
       background ||
@@ -282,6 +296,14 @@ export function ThreadWorkspace({ target, background, children }: Props) {
     }
     const resolve = () => {
       const destination = hit(event, layout);
+      const full = !!destination && count === 4 && !layout.keys.includes(event.key);
+      setLimit(full && !event.commit);
+      if (full) {
+        if (event.commit)
+          toastManager.add({ type: "info", title: gt`Close a view to add another thread` });
+        setPreview(null);
+        return;
+      }
       const ref = parseScopedThreadKey(event.key);
       const shell = ref && readThreadShell(ref);
       if (
@@ -531,6 +553,12 @@ export function ThreadWorkspace({ target, background, children }: Props) {
               ? { partial: layout.splitLeft ? ("left" as const) : ("right" as const) }
               : {})}
           />
+        )}
+        {limit && (
+          <div
+            role="status"
+            className="pointer-events-none absolute left-1/2 top-4 z-50 -translate-x-1/2 rounded-full border bg-popover px-4 py-2 text-sm text-popover-foreground shadow-md"
+          >{gt`Close a view to add another thread`}</div>
         )}
         {preview && (
           <div
