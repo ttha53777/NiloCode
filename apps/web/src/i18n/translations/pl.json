@@ -9956,6 +9956,8 @@
   "e64864f32abc0e2c": "Przesłanego załącznika nie udało się zweryfikować. Ponów, gdy serwer połączy się ponownie.",
   "b22224bfce87b5d0": "Załącznik nadal przesyłany",
   "7ab0d7609f0957f2": "Załączniki nadal przesyłane",
+  "87c64b0e6c940965": "Jesteś już w nowym wątku",
+  "7443148f1647fc69": "Napisz wiadomość, aby go rozpocząć. Puste szkice są używane ponownie.",
   "28d98f7503ffc06c": ["L", ["start"], " (przed)"],
   "f5891060a52467c2": ["L", ["start"], " do L", ["end"], " (przed)"],
   "f6297a96d28466a3": ["L", ["start"], " do L", ["end"]],

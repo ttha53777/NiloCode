@@ -120,7 +120,7 @@ export function createNewThreadHandler(router: AnyRouter) {
        */
       group?: ThreadGroup;
     },
-  ): Promise<{ draftId: DraftId; threadId: ThreadId } | null> => {
+  ): Promise<{ draftId: DraftId; threadId: ThreadId; alreadyOpen?: boolean } | null> => {
     const projects = readProjects();
     const projectGroupingSettings = selectProjectGroupingSettings(getClientSettings());
     // Read at call time; status pushes replace the config map and would recreate every sidebar handler.
@@ -366,7 +366,7 @@ export function createNewThreadHandler(router: AnyRouter) {
           routeTargetAfterWrites?.kind === "draft" &&
           routeTargetAfterWrites.draftId === emptyStoredDraftThread.draftId
         ) {
-          return opened;
+          return isDraftAlreadyOpen ? { ...opened, alreadyOpen: true } : opened;
         }
         await router.navigate({
           to: "/draft/$draftId",
@@ -405,6 +405,7 @@ export function createNewThreadHandler(router: AnyRouter) {
       return Promise.resolve({
         draftId: currentRouteTarget.draftId,
         threadId: latestActiveDraftThread.threadId,
+        alreadyOpen: true,
       });
     }
 

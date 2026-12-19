@@ -8984,6 +8984,8 @@
   "e64864f32abc0e2c": "No se pudo verificar el adjunto subido. Vuelve a intentarlo cuando el servidor se reconecte.",
   "b22224bfce87b5d0": "El adjunto aún se está subiendo",
   "7ab0d7609f0957f2": "Los adjuntos aún se están subiendo",
+  "87c64b0e6c940965": "Ya estás en un hilo nuevo",
+  "7443148f1647fc69": "Escribe un mensaje para empezarlo. Los borradores vacíos se reutilizan.",
   "28d98f7503ffc06c": ["L", ["start"], " (antes)"],
   "f5891060a52467c2": ["L", ["start"], " a L", ["end"], " (antes)"],
   "f6297a96d28466a3": ["L", ["start"], " a L", ["end"]],

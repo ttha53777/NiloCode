@@ -166,6 +166,7 @@ import { hasAnyThreadSubagents } from "@t3tools/client-runtime/state/thread-suba
 import { filterSearchableThreads } from "@t3tools/client-runtime/state/thread-search";
 import {
   resolveThreadActionProjectRef,
+  announceIfAlreadyOnNewThread,
   startNewThreadFromContext,
   threadHasStarted,
 } from "../lib/chatThreadActions";
@@ -1122,10 +1123,12 @@ function OpenCommandPaletteDialog(props: {
                 member.id === contextualProjectRef.projectId &&
                 isPickableProjectMember(member),
             );
-          await handleNewThread(
-            contextualProjectIsEligible
-              ? contextualProjectRef
-              : scopeProjectRef(project.environmentId, project.id),
+          announceIfAlreadyOnNewThread(
+            await handleNewThread(
+              contextualProjectIsEligible
+                ? contextualProjectRef
+                : scopeProjectRef(project.environmentId, project.id),
+            ),
           );
         },
       });

@@ -9041,6 +9041,8 @@
   "e64864f32abc0e2c": "La pièce jointe envoyée n’a pas pu être vérifiée. Réessayez quand le serveur sera reconnecté.",
   "b22224bfce87b5d0": "Pièce jointe en cours d’envoi",
   "7ab0d7609f0957f2": "Pièces jointes en cours d’envoi",
+  "87c64b0e6c940965": "Vous êtes déjà sur un nouveau fil",
+  "7443148f1647fc69": "Écrivez un message pour le démarrer. Les brouillons vides sont réutilisés.",
   "28d98f7503ffc06c": ["L", ["start"], " (avant)"],
   "f5891060a52467c2": ["L", ["start"], " à L", ["end"], " (avant)"],
   "f6297a96d28466a3": ["L", ["start"], " à L", ["end"]],

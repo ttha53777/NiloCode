@@ -9069,6 +9069,8 @@
   "e64864f32abc0e2c": "Hochgeladener Anhang konnte nicht überprüft werden. Versuche es erneut, wenn der Server wieder verbunden ist.",
   "b22224bfce87b5d0": "Anhang wird noch hochgeladen",
   "7ab0d7609f0957f2": "Anhänge werden noch hochgeladen",
+  "87c64b0e6c940965": "Du bist schon in einem neuen Thread",
+  "7443148f1647fc69": "Schreib eine Nachricht, um ihn zu starten. Leere Entwürfe werden wiederverwendet.",
   "28d98f7503ffc06c": ["Z. ", ["start"], " (vorher)"],
   "f5891060a52467c2": ["Z. ", ["start"], " bis Z. ", ["end"], " (vorher)"],
   "f6297a96d28466a3": ["Z. ", ["start"], " bis Z. ", ["end"]],

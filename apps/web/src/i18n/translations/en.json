@@ -8839,6 +8839,8 @@
   "e64864f32abc0e2c": "Uploaded attachment could not be verified. Retry when the server reconnects.",
   "b22224bfce87b5d0": "Attachment still uploading",
   "7ab0d7609f0957f2": "Attachments still uploading",
+  "87c64b0e6c940965": "You're already on a new thread",
+  "7443148f1647fc69": "Type a message to start it. Empty drafts are reused.",
   "28d98f7503ffc06c": ["L", ["start"], " (before)"],
   "f5891060a52467c2": ["L", ["start"], " to L", ["end"], " (before)"],
   "f6297a96d28466a3": ["L", ["start"], " to L", ["end"]],

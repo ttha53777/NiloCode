@@ -6,6 +6,7 @@ import type {
   ProjectId,
   ScopedProjectRef,
 } from "@t3tools/contracts";
+import { getMessages, msg } from "gt-react";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
 
 type ComposerModelSelectionState = Pick<
@@ -27,7 +28,7 @@ interface NewThreadHandler {
       envMode?: DraftThreadEnvMode;
       startFromOrigin?: boolean;
     },
-  ): Promise<unknown>;
+  ): Promise<{ readonly alreadyOpen?: boolean } | null | void>;
 }
 
 export interface ChatThreadActionContext {
@@ -109,6 +110,27 @@ export async function startNewThreadFromContext(
     return false;
   }
 
-  await context.handleNewThread(projectRef);
+  announceIfAlreadyOnNewThread(await context.handleNewThread(projectRef));
   return true;
+}
+
+/**
+ * New thread keeps an empty open draft rather than stacking blank ones. Say so when a
+ * user asks for one, or the click looks like it did nothing.
+ */
+export function announceIfAlreadyOnNewThread(
+  opened: { readonly alreadyOpen?: boolean } | null | void,
+): void {
+  if (!opened?.alreadyOpen) return;
+  // Loaded lazily: the toast module's import graph leads back here.
+  void Promise.all([getMessages(), import("~/components/ui/toast")]).then(
+    ([m, { toastManager }]) => {
+      toastManager.add({
+        id: "already-on-new-thread",
+        type: "info",
+        title: m(msg("You're already on a new thread")),
+        description: m(msg("Type a message to start it. Empty drafts are reused.")),
+      });
+    },
+  );
 }
